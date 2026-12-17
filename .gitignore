@@ -5,6 +5,8 @@ node_modules
 
 frontend/dist
 backend/backend-sa.json
+# Created by go run -mod=mod in godestone/, which deploys from go.mod alone
+godestone/go.sum
 scripts/db.json
 
 # Local env files
