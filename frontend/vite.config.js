@@ -16,6 +16,7 @@ const staticRoutes = [
   { path: "/help", sitemap: true },
   { path: "/privacy", sitemap: true },
   { path: "/auth" },
+  { path: "/signin" },
   { path: "/profile" },
   { path: "/settings" },
   { path: "/signout" },

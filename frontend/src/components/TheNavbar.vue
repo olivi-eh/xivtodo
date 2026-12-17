@@ -225,7 +225,7 @@
 
             <!-- Sign-in -->
             <li v-if="!this.appStore.isSignedIn" class="nav-item">
-              <a class="nav-link" :href="this.appStore.discordAuthURI">
+              <a class="nav-link" :href="this.appStore.signInURL">
                 <span class="d-inline-block d-md-none fa-fw fas fa-sign-in me-2"></span>
                 <span>{{ $t("home.signInDiscord") }}</span>
               </a>

@@ -575,7 +575,7 @@ export default {
     },
     globalError() {
       if (this.appStore.signingIn?.sessionExpired) {
-        return this.$t("message.sessionExpired", { url: this.appStore.discordAuthURI });
+        return this.$t("message.sessionExpired", { url: this.appStore.signInURL });
       } else if (this.appStore.signingIn?.status == 401) {
         return this.$t("message.signingUnauthorizedError");
       } else if (this.appStore.signingIn?.status == 500) {
