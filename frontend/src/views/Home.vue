@@ -1,9 +1,18 @@
 <template>
+<<<<<<< Updated upstream
   <!-- <template v-if="this.appStore.isSignedIn && this.appStore.hasCharacter"> -->
   <template v-if="false">
     <PageHeader title="page.home" :hideNotSignedInAlert="true" :hideNoCharactersAlert="true">
       <router-link to="/settings">
         <button type="button" class="btn btn-outline-success">
+=======
+  <template v-if="this.$store.getters.isSignedIn && this.$store.getters.hasCharacter">
+  <!-- <template v-if="false"> -->
+    <PageHeader title="settings.myCharacters" :hideNotSignedInAlert="true" :hideNoCharactersAlert="true">
+      <router-link to="/settings/">
+        <button type="button" class="btn btn-outline-primary">
+          <i class="fa-regular fa-user-plus"></i>
+>>>>>>> Stashed changes
           {{ $t("home.addCharacter") }}
         </button>
       </router-link>
@@ -22,38 +31,38 @@
             :alt="$t('shared.portraitAlt')"
           />
           {{ item.lodestoneData.Character.Name }}
+          <span class="fs-4 fw-light d-block d-lg-inline">({{ item.lodestoneData.Character.World }})</span>
         </h2>
-        <p>
-          {{ $t("checklist.weeklies") }}
-        </p>
-        <div class="progress">
-          <div
-            class="progress-bar"
-            role="progressbar"
-            :style="{ width: taskCompletionPercentage(item.checklistData.weeklyChecklist) }"
-          >
+        <div class="mb-2">
+          <b>{{ $t("checklist.weeklies") }}</b>
+          <div class="float-end">
             {{ item.checklistData.weeklyChecklist.filter((x) => !x.hidden && x.checked).length }} /
             {{ item.checklistData.weeklyChecklist.filter((x) => !x.hidden).length }}
-            ({{ taskCompletionPercentage(item.checklistData.weeklyChecklist) }})
           </div>
         </div>
-        <br />
-        <p>
-          {{ $t("checklist.dailies") }}
-        </p>
-        <div class="progress">
+        <div class="progress" role="progressbar" style="height: 3px">
           <div
             class="progress-bar"
-            role="progressbar"
-            :style="{ width: taskCompletionPercentage(item.checklistData.dailyChecklist) }"
-          >
+            :style="{ width: taskCompletionPercentage(item.checklistData.weeklyChecklist) }"
+          ></div>
+        </div>
+        <br />
+        <div class="mb-2">
+          <b>{{ $t("checklist.dailies") }}</b>
+          <div class="float-end">
             {{ item.checklistData.dailyChecklist.filter((x) => !x.hidden && x.checked).length }} /
             {{ item.checklistData.dailyChecklist.filter((x) => !x.hidden).length }}
-            ({{ taskCompletionPercentage(item.checklistData.dailyChecklist) }})
           </div>
+        </div>
+        <div class="progress" role="progressbar" style="height: 3px">
+          <div
+            class="progress-bar"
+            :style="{ width: taskCompletionPercentage(item.checklistData.dailyChecklist) }"
+          ></div>
         </div>
         <br />
       </div>
+      <img src="@/assets/img/minions_all.png" style="width: 1000px; margin-right: auto; margin-left: auto; margin-top: 250px" />
     </div>
   </template>
 
@@ -71,6 +80,7 @@
 
         <!-- Buttons -->
         <div class="d-grid gap-2 d-sm-flex mb-5 justify-content-center">
+<<<<<<< Updated upstream
           <!-- First button -->
           <router-link v-if="this.appStore.hasCharacter" to="/checklist">
             <button type="button" class="btn btn-outline-primary btn-lg px-4 gap-3">
@@ -92,11 +102,27 @@
           <router-link v-if="this.appStore.isSignedIn" to="/settings">
             <button type="button" class="btn btn-outline-secondary btn-lg px-4 gap-3">
               {{ $t("page.settings") }}
+=======
+          <template v-if="this.$store.getters.isSignedIn">
+            <router-link to="/settings/">
+              <button type="button" class="btn btn-primary btn-lg px-4 gap-3">
+                <i class="fa-regular fa-user-plus"></i>
+                {{ $t("home.addCharacter") }}
+              </button>
+            </router-link>
+          </template>
+          <template v-else>
+            <a :href="this.$store.getters.discordAuthURI">
+              <button type="button" class="btn btn-primary btn-lg px-4 gap-3">
+                <i class="fa-regular fa-right-to-bracket"></i>
+                {{ $t("home.signInDiscord") }}
+              </button>
+            </a>
+            <button type="button" class="btn btn-outline-secondary btn-lg px-4" @click="goto('features')">
+              {{ $t("home.learnMore") }}
+>>>>>>> Stashed changes
             </button>
-          </router-link>
-          <button v-else type="button" class="btn btn-outline-secondary btn-lg px-4" @click="goto('features')">
-            {{ $t("home.learnMore") }}
-          </button>
+          </template>
         </div>
       </div>
 
@@ -183,7 +209,7 @@
     </div>
 
     <!-- About -->
-    <div class="container col-xxl-8 px-4 pb-5">
+    <div class="container col-xxl-8 px-4 pb-3">
       <div class="row align-items-center g-5 pb-5">
         <div class="d-none d-md-block col-md-3 col-lg-3">
           <img
@@ -206,12 +232,18 @@
           </p>
           <div class="d-grid gap-2 d-md-flex justify-content-md-start">
             <a href="https://ko-fi.com/olivi_eh" target="_blank" rel="noopener noreferrer">
-              <button type="button" class="btn btn-primary btn-lg px-4 me-md-2">
+              <button type="button" class="btn btn-primary btn-lg px-4 mt-2 me-md-2">
                 <i class="fa-fw fal fa-heart"></i> {{ $t("page.donate") }}
               </button>
             </a>
           </div>
         </div>
+      </div>
+    </div>
+
+    <div class="container col-xxl-8 px-4 pb-1 pt-3">
+      <div class="row align-items-center g-5 pb-4">
+        <img src="@/assets/img/minions_all.png" />
       </div>
     </div>
   </template>
@@ -227,18 +259,6 @@
   border-radius: 50%;
   height: 35px;
   margin-top: -8px;
-}
-
-.progress {
-  background-color: #292c2f; // @TODO: replace with var
-}
-
-.progress-bar {
-  background-color: #3ca577; // @TODO: replace with var
-  color: #ffffff; // @TODO: replace with var
-  overflow: unset;
-  padding-left: 5px;
-  padding-right: 5px;
 }
 </style>
 
