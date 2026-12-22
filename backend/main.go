@@ -6,6 +6,7 @@ import (
 	"net/url"
 	"os"
 	"server/handlers"
+	"server/store"
 	"time"
 )
 
@@ -49,6 +50,9 @@ func withHeaders(handler http.Handler, origin string) http.Handler {
 }
 
 func main() {
+	store.Init()
+	handlers.InitAuth()
+
 	origin := allowedOrigin()
 	log.Println("allowing CORS requests from", origin)
 
