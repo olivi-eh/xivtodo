@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from "vue-router";
 import { useAppStore } from "../store/app";
 import Home from "../views/Home.vue";
 import { authenticate } from "../utilities/backend";
+import { consumeState, discordAuthURL } from "../utilities/oauth";
 
 // Static routes must also be listed in staticRoutes in vite.config.js to be served directly
 const routes = [
@@ -18,10 +19,34 @@ const routes = [
     },
   },
   {
+    // Sign-in links point here via <a href> (not <router-link>) rather than directly to Discord, so every sign-in gets
+    // a fresh OAuth state and /signin gets its own history entry for replace() below to overwrite
+    path: "/signin",
+    component: Home,
+    beforeEnter: () => {
+      // Replace, so going back from Discord doesn't land here and start another sign-in
+      window.location.replace(discordAuthURL());
+      return false;
+    },
+  },
+  {
     path: "/auth",
     component: Home,
     beforeEnter: (_to) => {
       const store = useAppStore();
+
+      // The state is missing or doesn't match when this sign-in wasn't started from this browser (or expired), so
+      // the code is never sent to the backend. The session-expired message asks to sign in again.
+      if (!consumeState(_to.query.state)) {
+        store.setSigningIn({ sessionExpired: true });
+        return "/";
+      }
+
+      // Discord returns without a code (e.g. ?error=access_denied) when the user cancels consent
+      if (typeof _to.query.code !== "string" || _to.query.code === "") {
+        return "/";
+      }
+
       authenticate(_to.query.code)
         .then((userData) => {
           store.setUserData(userData);

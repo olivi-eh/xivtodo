@@ -28,7 +28,7 @@
   <AlertMsg
     v-if="!this.hideNotSignedInAlert && !this.appStore.isSignedIn"
     type="normal"
-    :msg="$t('message.notSignedIn', { url: this.appStore.discordAuthURI })"
+    :msg="$t('message.notSignedIn', { url: this.appStore.signInURL })"
   />
 
   <!-- Alert: No characters -->
