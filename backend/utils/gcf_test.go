@@ -7,7 +7,53 @@ import (
 	"testing"
 )
 
+func restoreLodestoneFunction(t *testing.T) {
+	t.Helper()
+	prevURL := lodestoneFunctionURL
+	prevClient := lodestoneFunctionClient
+	t.Cleanup(func() {
+		lodestoneFunctionURL = prevURL
+		lodestoneFunctionClient = prevClient
+	})
+}
+
+func TestInitLodestoneFunctionInvalidURL(t *testing.T) {
+	restoreLodestoneFunction(t)
+	tests := []struct {
+		name string
+		url  string
+	}{
+		{name: "missing scheme", url: "localhost:8383"},
+		{name: "missing host", url: "http://"},
+		{name: "unsupported scheme", url: "ftp://localhost:8383"},
+		{name: "malformed url", url: "://bad"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Setenv("LODESTONE_FUNCTION_URL", tt.url)
+			if err := InitLodestoneFunction(context.Background()); err == nil {
+				t.Errorf("InitLodestoneFunction(%q) = nil, want error", tt.url)
+			}
+		})
+	}
+}
+
+func TestGetLodestoneProfileUninitialized(t *testing.T) {
+	restoreLodestoneFunction(t)
+	lodestoneFunctionURL = ""
+	lodestoneFunctionClient = nil
+
+	rec := httptest.NewRecorder()
+	if _, err := GetLodestoneProfile(rec, "123", true); err == nil {
+		t.Fatal("GetLodestoneProfile error = nil, want error")
+	}
+	if rec.Code != http.StatusInternalServerError {
+		t.Errorf("response status = %d, want %d", rec.Code, http.StatusInternalServerError)
+	}
+}
+
 func TestGetLodestoneProfileFromLocalFunction(t *testing.T) {
+	restoreLodestoneFunction(t)
 	tests := []struct {
 		name       string
 		status     int

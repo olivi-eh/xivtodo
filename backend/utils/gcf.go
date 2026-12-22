@@ -33,6 +33,10 @@ var (
 // Setting LODESTONE_FUNCTION_URL points the backend at a locally run function instead, which is called without one.
 func InitLodestoneFunction(ctx context.Context) error {
 	if localURL := os.Getenv("LODESTONE_FUNCTION_URL"); localURL != "" {
+		parsed, err := url.Parse(localURL)
+		if err != nil || (parsed.Scheme != "http" && parsed.Scheme != "https") || parsed.Host == "" {
+			return fmt.Errorf("LODESTONE_FUNCTION_URL is not a valid HTTP(S) URL: %q", localURL)
+		}
 		lodestoneFunctionURL = localURL
 		lodestoneFunctionClient = &http.Client{Timeout: lodestoneFunctionTimeout}
 		log.Println("calling the Lodestone function at", localURL, "without authentication")
