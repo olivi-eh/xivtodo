@@ -6,7 +6,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test": "vitest run"
   },
   "dependencies": {
     "@unhead/vue": "^3.4.3",
@@ -26,7 +27,8 @@
     "globals": "^17.14.0",
     "prettier": "^3.10.1",
     "sass": "^1.108.2",
-    "vite": "^8.3.8"
+    "vite": "^8.3.8",
+    "vitest": "^4.1.12"
   },
   "type": "module",
   "engines": {
