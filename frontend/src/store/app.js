@@ -27,17 +27,8 @@ export const useAppStore = defineStore("app", {
     isSignedIn() {
       return this.userData != null && this.userData != {};
     },
-    discordAuthURI() {
-      return (
-        "https://discord.com/api/oauth2/authorize" +
-        "?response_type=code" +
-        "&client_id=" +
-        this.env.VITE_DISCORD_CLIENT_ID +
-        "&scope=identify" +
-        "&redirect_uri=" +
-        encodeURIComponent(this.env.VITE_DISCORD_REDIRECT_URI) +
-        "&prompt=consent"
-      );
+    signInURL() {
+      return "/signin";
     },
     discordUser() {
       return this.userData?.discordUser || {};

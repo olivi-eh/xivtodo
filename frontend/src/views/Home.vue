@@ -82,7 +82,7 @@
               {{ $t("home.addCharacter") }}
             </button>
           </router-link>
-          <a v-else :href="this.appStore.discordAuthURI">
+          <a v-else :href="this.appStore.signInURL">
             <button type="button" class="btn btn-primary btn-lg px-4 gap-3">
               {{ $t("home.signInDiscord") }}
             </button>
