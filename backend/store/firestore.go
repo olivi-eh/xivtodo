@@ -13,7 +13,8 @@ var (
 	Client *firestore.Client
 )
 
-func init() {
+// Init initializes the Firestore client. Called from main so importing store in tests does not require GCP credentials.
+func Init() {
 	var err error
 	Ctx = context.Background()
 

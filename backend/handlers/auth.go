@@ -30,7 +30,8 @@ var (
 	discordClient = &http.Client{Timeout: 10 * time.Second}
 )
 
-func init() {
+// InitAuth loads required Discord OAuth environment variables. Called from main so tests do not require them.
+func InitAuth() {
 	discordClientID = os.Getenv("DISCORD_CLIENT_ID")
 	if discordClientID == "" {
 		log.Fatalln("fatal: The DISCORD_CLIENT_ID env is not set")
