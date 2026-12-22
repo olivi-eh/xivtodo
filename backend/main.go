@@ -1,12 +1,14 @@
 package main
 
 import (
+	"context"
 	"log"
 	"net/http"
 	"net/url"
 	"os"
 	"server/handlers"
 	"server/store"
+	"server/utils"
 	"time"
 )
 
@@ -55,6 +57,10 @@ func main() {
 
 	origin := allowedOrigin()
 	log.Println("allowing CORS requests from", origin)
+
+	if err := utils.InitLodestoneFunction(context.Background()); err != nil {
+		log.Fatalln("fatal: failed to configure the Lodestone function client:", err)
+	}
 
 	mux := http.NewServeMux()
 	mux.Handle("/version", withHeaders(handlers.VersionHandler(), origin))

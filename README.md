@@ -86,15 +86,23 @@ The frontend uses a local backend (`localhost:8181`), which you need to run as d
    gcloud emulators firestore start --host-port=localhost:8282
    ```
 
-5. Set the following environment variables. All three `DISCORD_*` variables are required, and the server exits on startup if any is missing. The backend also only accepts CORS requests from the origin of `DISCORD_REDIRECT_URI`, so it must match where the frontend is served:
+5. Start the Lodestone function locally in another separate terminal, from the repository root. It listens on `localhost:8383` (set `-addr` to change it). The deployed function only accepts calls from the production backend, so a local backend can't use it:
+   ```sh
+   cd godestone/
+   go run -mod=mod ./cmd/local
+   ```
+   `-mod=mod` writes a `godestone/go.sum`, which git ignores.
+
+6. Set the following environment variables. All three `DISCORD_*` variables are required, and the server exits on startup if any is missing. The backend also only accepts CORS requests from the origin of `DISCORD_REDIRECT_URI`, so it must match where the frontend is served:
    ```sh
    export FIRESTORE_EMULATOR_HOST=localhost:8282
+   export LODESTONE_FUNCTION_URL=http://localhost:8383
    export DISCORD_CLIENT_ID=<discord_client_id>
    export DISCORD_CLIENT_SECRET=<discord_client_secret>
    export DISCORD_REDIRECT_URI=http://localhost:8080/auth
    ```
 
-6. Run the backend server, which listens on `localhost:8181` by default (set `PORT` to change it):
+7. Run the backend server, which listens on `localhost:8181` by default (set `PORT` to change it):
    ```sh
    go run .
    ```
@@ -108,7 +116,12 @@ Prefer this over a downloaded service account key, as it avoids keeping a long-l
 
 ### Lodestone function
 
-The `godestone/` directory holds the `lodestone-character` Cloud Run function (entry point `LodestoneCharacter`, region `asia-northeast1`), which scrapes character data from the Lodestone using [godestone](https://github.com/xivapi/godestone). It is deployed from source, so it has no build script or `go.sum`. The backend always calls the deployed function (see `backend/utils/gcf.go`), including when it runs locally.
+The `godestone/` directory holds the `lodestone-character` Cloud Run function (entry point `LodestoneCharacter`, region `asia-northeast1`), which scrapes character data from the Lodestone using [godestone](https://github.com/xivapi/godestone). It is deployed from source, so it has no build script or committed `go.sum`.
+
+The deployed function requires authentication: only principals with the Cloud Run Invoker role on it, which should be just the backend's service account, can call it. The backend sends a Google ID token for it with every request (see `backend/utils/gcf.go`). Minting one needs service account credentials, such as the metadata server on Cloud Run, so the backend exits on startup without them unless `LODESTONE_FUNCTION_URL` is set. Locally, run the function with `go run -mod=mod ./cmd/local` as described above. To call the deployed function from a local backend instead, leave `LODESTONE_FUNCTION_URL` unset and impersonate the backend's service account, which needs the Service Account Token Creator role on it:
+```sh
+gcloud auth application-default login --impersonate-service-account=<backend_service_account_email>
+```
 
 ### Data scripts
 

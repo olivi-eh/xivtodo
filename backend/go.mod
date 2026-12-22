@@ -2,7 +2,10 @@ module server
 
 go 1.27.0
 
-require cloud.google.com/go/firestore v1.29.2
+require (
+	cloud.google.com/go/firestore v1.29.2
+	google.golang.org/api v0.316.0
+)
 
 require (
 	cloud.google.com/go v0.123.0 // indirect
@@ -31,7 +34,6 @@ require (
 	golang.org/x/sys v0.50.0 // indirect
 	golang.org/x/text v0.44.0 // indirect
 	golang.org/x/time v0.16.0 // indirect
-	google.golang.org/api v0.316.0 // indirect
 	google.golang.org/genproto v0.0.0-20261116203732-fd2c7689a808 // indirect
 	google.golang.org/genproto/googleapis/api v0.0.0-20261116203732-fd2c7689a808 // indirect
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20261116203732-fd2c7689a808 // indirect
