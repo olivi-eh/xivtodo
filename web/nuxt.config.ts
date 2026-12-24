@@ -6,12 +6,36 @@ export default defineNuxtConfig({
   telemetry: false,
   devtools: { enabled: true },
 
-  modules: ["@nuxt/ui", "nuxt-security"],
+  modules: ["@nuxt/ui", "nuxt-security", "nuxt-auth-utils"],
 
   css: ["~/assets/css/main.css"],
 
   typescript: {
     strict: true,
+  },
+
+  runtimeConfig: {
+    session: {
+      password: "",
+      maxAge: 60 * 60 * 24 * 90, // 90-day rolling session window
+      cookie: {
+        httpOnly: true,
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
+        path: "/",
+      },
+    },
+    oauth: {
+      discord: {
+        clientId: "",
+        clientSecret: "",
+      },
+    },
+  },
+
+  routeRules: {
+    "/api/**": { headers: { "Cache-Control": "no-store" } },
+    "/auth/**": { headers: { "Cache-Control": "no-store" } },
   },
 
   icon: {
@@ -33,6 +57,17 @@ export default defineNuxtConfig({
 
   security: {
     nonce: true,
+    // Rate limiting is enforced via Cloudflare Workers Rate Limiting bindings, not per-isolate LRU
+    rateLimiter: false,
+    // Keep structured JSON server logs intact for Cloudflare Workers Logs
+    removeLoggers: false,
+    // Input validation is handled via strict Zod schemas and Vue escaping (avoids false positives on FFXIV text)
+    xssValidator: false,
+    requestSizeLimiter: {
+      maxRequestSizeInBytes: 262144, // 256 KiB
+      maxUploadFileRequestInBytes: 262144,
+      throwError: true,
+    },
     ssg: {
       meta: true,
       hashScripts: true,
@@ -45,7 +80,7 @@ export default defineNuxtConfig({
         "font-src": ["'self'", "data:"],
         "form-action": ["'self'"],
         "frame-ancestors": ["'none'"],
-        "img-src": ["'self'", "data:"],
+        "img-src": ["'self'", "data:", "https://img2.finalfantasyxiv.com"],
         "object-src": ["'none'"],
         "connect-src": ["'self'"],
         "style-src": ["'self'", "'unsafe-inline'"],

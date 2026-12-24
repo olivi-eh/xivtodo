@@ -13,20 +13,25 @@
     "db:migrate:local": "wrangler d1 migrations apply xivtodo-staging --local",
     "db:migrate:staging": "wrangler d1 migrations apply xivtodo-staging --env staging --remote",
     "cf-typegen": "wrangler types",
-    "typecheck": "nuxt typecheck"
+    "typecheck": "nuxt typecheck",
+    "test": "vitest run"
   },
   "dependencies": {
     "@nuxt/ui": "^4.13.3",
     "@xivtodo/db": "*",
     "drizzle-orm": "^0.45.1",
     "nuxt": "^4.7.1",
+    "nuxt-auth-utils": "^0.5.25",
     "nuxt-security": "^2.7.0",
     "tailwindcss": "^4.3.5",
     "zod": "^4.5.0"
   },
   "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.0.0",
     "@iconify-json/lucide": "^1.2.169",
+    "@types/node": "^26.0.0",
     "typescript": "^6.0.3",
+    "vitest": "^5.1.2",
     "vue-tsc": "^3.4.4",
     "wrangler": "^4.177.0"
   }
