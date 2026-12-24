@@ -1,3 +1,12 @@
+import {
+  characterCollections,
+  characters,
+  createDb,
+  scrapeJobs,
+  type Database,
+} from "@xivtodo/db";
+import type { BatchItem } from "drizzle-orm/batch";
+import { eq } from "drizzle-orm";
 import type { StoredCollections } from "../core/merge.js";
 import type { CharacterScrapeResult } from "../core/types.js";
 
@@ -11,10 +20,8 @@ export interface JobFailureInfo {
 /**
  * Persistence boundary for ScrapeWorkflow.
  *
- * Today `litestone` ships with NoopScrapeStorage (standalone / spike) and MemoryScrapeStorage
- * (tests). Once the v2 D1 Drizzle schema (`characters`, `character_collections`,
- * `scrape_jobs`), plug in a `D1ScrapeStorage` implementing this interface without touching any
- * scraper or workflow code.
+ * Uses `D1ScrapeStorage` when `env.DB` is bound (local dev, staging, production),
+ * `MemoryScrapeStorage` in unit tests, and `NoopScrapeStorage` in spike/standalone mode.
  */
 export interface ScrapeStorage {
   markJobRunning(jobId: string, workflowInstanceId: string): Promise<void>;
@@ -30,6 +37,247 @@ export class NoopScrapeStorage implements ScrapeStorage {
   }
   async saveCharacterScrape(_jobId: string, _result: CharacterScrapeResult): Promise<void> {}
   async markJobFailed(_jobId: string, _characterId: number, _error: JobFailureInfo): Promise<void> {}
+}
+
+export class D1ScrapeStorage implements ScrapeStorage {
+  private readonly db: Database;
+
+  constructor(d1: D1Database) {
+    this.db = createDb(d1);
+  }
+
+  async markJobRunning(jobId: string, workflowInstanceId: string): Promise<void> {
+    const now = Math.floor(Date.now() / 1000);
+    await this.db
+      .update(scrapeJobs)
+      .set({
+        status: "running",
+        workflowInstanceId,
+        updatedAt: now,
+      })
+      .where(eq(scrapeJobs.id, jobId));
+  }
+
+  async getStoredCollections(characterId: number): Promise<StoredCollections | null> {
+    const [charRows, collectionRows] = await Promise.all([
+      this.db
+        .select({
+          lastScrapedAt: characters.lastScrapedAt,
+          achievementsPrivate: characters.achievementsPrivate,
+          totalAchievements: characters.totalAchievements,
+          totalAchievementPoints: characters.totalAchievementPoints,
+          playingSince: characters.playingSince,
+        })
+        .from(characters)
+        .where(eq(characters.lodestoneId, characterId)),
+      this.db
+        .select({
+          kind: characterCollections.kind,
+          data: characterCollections.data,
+        })
+        .from(characterCollections)
+        .where(eq(characterCollections.lodestoneId, characterId)),
+    ]);
+
+    const charRow = charRows[0];
+    if (!charRow || charRow.lastScrapedAt === null) {
+      return null;
+    }
+
+    let mounts: number[] = [];
+    let minions: number[] = [];
+    let achievementMap: Record<string, number> | null = null;
+
+    for (const row of collectionRows) {
+      if (row.kind === "mounts" && Array.isArray(row.data)) {
+        mounts = row.data;
+      } else if (row.kind === "minions" && Array.isArray(row.data)) {
+        minions = row.data;
+      } else if (row.kind === "achievements" && !Array.isArray(row.data)) {
+        achievementMap = row.data;
+      }
+    }
+
+    return {
+      achievements:
+        achievementMap !== null || charRow.achievementsPrivate
+          ? {
+              private: charRow.achievementsPrivate,
+              totalAchievements: charRow.totalAchievements,
+              totalAchievementPoints: charRow.totalAchievementPoints,
+              achievements: achievementMap ?? {},
+              playingSince: charRow.playingSince,
+            }
+          : null,
+      mounts,
+      minions,
+    };
+  }
+
+  async saveCharacterScrape(jobId: string, result: CharacterScrapeResult): Promise<void> {
+    const now = Math.floor(Date.now() / 1000);
+    const { profile, jobLevels, achievements, mounts, minions, scrapedAt } = result;
+
+    const characterValues = {
+      lodestoneId: profile.lodestoneId,
+      name: profile.name,
+      world: profile.world,
+      dc: profile.dc,
+      avatar: profile.avatar,
+      portrait: profile.portrait,
+      bio: profile.bio,
+      nameday: profile.nameday,
+      gender: profile.gender,
+      raceId: profile.raceId,
+      tribeId: profile.tribeId,
+      guardianId: profile.guardianId,
+      townId: profile.townId,
+      freeCompanyId: profile.freeCompanyId,
+      freeCompanyName: profile.freeCompanyName,
+      grandCompanyId: profile.grandCompanyId,
+      grandCompanyRankId: profile.grandCompanyRankId,
+      jobLevels,
+      profilePublic: profile.profilePublic,
+      ...(achievements
+        ? {
+            achievementsPrivate: achievements.private,
+            totalAchievements: achievements.totalAchievements,
+            totalAchievementPoints: achievements.totalAchievementPoints,
+            playingSince: achievements.playingSince,
+          }
+        : {}),
+      lastScrapedAt: scrapedAt,
+      isInvalid: false,
+    };
+
+    const upsertCharacter = this.db
+      .insert(characters)
+      .values(characterValues)
+      .onConflictDoUpdate({
+        target: characters.lodestoneId,
+        set: {
+          name: characterValues.name,
+          world: characterValues.world,
+          dc: characterValues.dc,
+          avatar: characterValues.avatar,
+          portrait: characterValues.portrait,
+          bio: characterValues.bio,
+          nameday: characterValues.nameday,
+          gender: characterValues.gender,
+          raceId: characterValues.raceId,
+          tribeId: characterValues.tribeId,
+          guardianId: characterValues.guardianId,
+          townId: characterValues.townId,
+          freeCompanyId: characterValues.freeCompanyId,
+          freeCompanyName: characterValues.freeCompanyName,
+          grandCompanyId: characterValues.grandCompanyId,
+          grandCompanyRankId: characterValues.grandCompanyRankId,
+          jobLevels: characterValues.jobLevels,
+          profilePublic: characterValues.profilePublic,
+          ...(achievements
+            ? {
+                achievementsPrivate: achievements.private,
+                totalAchievements: achievements.totalAchievements,
+                totalAchievementPoints: achievements.totalAchievementPoints,
+                playingSince: achievements.playingSince,
+              }
+            : {}),
+          lastScrapedAt: characterValues.lastScrapedAt,
+          isInvalid: false,
+        },
+      });
+
+    const collectionUpserts: BatchItem<"sqlite">[] = [];
+
+    if (mounts) {
+      collectionUpserts.push(
+        this.db
+          .insert(characterCollections)
+          .values({
+            lodestoneId: profile.lodestoneId,
+            kind: "mounts",
+            data: mounts.ids,
+            updatedAt: now,
+          })
+          .onConflictDoUpdate({
+            target: [characterCollections.lodestoneId, characterCollections.kind],
+            set: { data: mounts.ids, updatedAt: now },
+          }),
+      );
+    }
+
+    if (minions) {
+      collectionUpserts.push(
+        this.db
+          .insert(characterCollections)
+          .values({
+            lodestoneId: profile.lodestoneId,
+            kind: "minions",
+            data: minions.ids,
+            updatedAt: now,
+          })
+          .onConflictDoUpdate({
+            target: [characterCollections.lodestoneId, characterCollections.kind],
+            set: { data: minions.ids, updatedAt: now },
+          }),
+      );
+    }
+
+    if (achievements) {
+      collectionUpserts.push(
+        this.db
+          .insert(characterCollections)
+          .values({
+            lodestoneId: profile.lodestoneId,
+            kind: "achievements",
+            data: achievements.achievements,
+            updatedAt: now,
+          })
+          .onConflictDoUpdate({
+            target: [characterCollections.lodestoneId, characterCollections.kind],
+            set: { data: achievements.achievements, updatedAt: now },
+          }),
+      );
+    }
+
+    const markJobDone = this.db
+      .update(scrapeJobs)
+      .set({
+        status: "done",
+        errorCode: null,
+        errorMessage: null,
+        updatedAt: now,
+        completedAt: now,
+      })
+      .where(eq(scrapeJobs.id, jobId));
+
+    await this.db.batch([upsertCharacter, ...collectionUpserts, markJobDone]);
+  }
+
+  async markJobFailed(jobId: string, characterId: number, error: JobFailureInfo): Promise<void> {
+    const now = Math.floor(Date.now() / 1000);
+    const markJob = this.db
+      .update(scrapeJobs)
+      .set({
+        status: "failed",
+        errorCode: error.code,
+        errorMessage: error.message,
+        updatedAt: now,
+        completedAt: now,
+      })
+      .where(eq(scrapeJobs.id, jobId));
+
+    if (error.isInvalid) {
+      const markInvalid = this.db
+        .update(characters)
+        .set({ isInvalid: true })
+        .where(eq(characters.lodestoneId, characterId));
+      await this.db.batch([markJob, markInvalid]);
+      return;
+    }
+
+    await markJob;
+  }
 }
 
 export interface MemoryJobRecord {
@@ -86,6 +334,9 @@ export class MemoryScrapeStorage implements ScrapeStorage {
   }
 }
 
-export function createScrapeStorage(_env: Env): ScrapeStorage {
+export function createScrapeStorage(env: Env): ScrapeStorage {
+  if (env.DB) {
+    return new D1ScrapeStorage(env.DB);
+  }
   return new NoopScrapeStorage();
 }

@@ -1,6 +1,7 @@
 {
-  "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "xivtodo",
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  // Top-level config is safe local development only (no production routes; production is deferred until cutover)
+  "name": "xivtodo-dev",
   "main": ".output/server/index.mjs",
   "compatibility_date": "2026-12-24",
   "assets": {
@@ -19,6 +20,53 @@
       "enabled": true,
       "head_sampling_rate": 0.1
     }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "xivtodo-staging",
+      "database_id": "9c156780-7e48-4967-9736-c180c20afc77",
+      "migrations_dir": "../packages/db/migrations"
+    }
+  ],
+  "queues": {
+    "producers": [
+      {
+        "binding": "SCRAPE_QUEUE",
+        "queue": "litestone-scrape-jobs-staging"
+      }
+    ]
+  },
+  "services": [
+    {
+      "binding": "LITESTONE",
+      "service": "litestone-staging",
+      "entrypoint": "LitestoneService"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "SCRAPE_RATE_LIMITER",
+      "namespace_id": "1001",
+      "simple": { "limit": 5, "period": 60 }
+    },
+    {
+      "name": "AUTH_RATE_LIMITER",
+      "namespace_id": "1002",
+      "simple": { "limit": 10, "period": 60 }
+    },
+    {
+      "name": "API_WRITE_RATE_LIMITER",
+      "namespace_id": "1003",
+      "simple": { "limit": 60, "period": 60 }
+    }
+  ],
+  "secrets": {
+    "required": [
+      "NUXT_SESSION_PASSWORD",
+      "NUXT_OAUTH_DISCORD_CLIENT_ID",
+      "NUXT_OAUTH_DISCORD_CLIENT_SECRET"
+    ]
   },
   "vars": {
     "APP_ENV": "development"
@@ -44,6 +92,53 @@
           "enabled": true,
           "head_sampling_rate": 1
         }
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "xivtodo-staging",
+          "database_id": "9c156780-7e48-4967-9736-c180c20afc77",
+          "migrations_dir": "../packages/db/migrations"
+        }
+      ],
+      "queues": {
+        "producers": [
+          {
+            "binding": "SCRAPE_QUEUE",
+            "queue": "litestone-scrape-jobs-staging"
+          }
+        ]
+      },
+      "services": [
+        {
+          "binding": "LITESTONE",
+          "service": "litestone-staging",
+          "entrypoint": "LitestoneService"
+        }
+      ],
+      "ratelimits": [
+        {
+          "name": "SCRAPE_RATE_LIMITER",
+          "namespace_id": "1001",
+          "simple": { "limit": 5, "period": 60 }
+        },
+        {
+          "name": "AUTH_RATE_LIMITER",
+          "namespace_id": "1002",
+          "simple": { "limit": 10, "period": 60 }
+        },
+        {
+          "name": "API_WRITE_RATE_LIMITER",
+          "namespace_id": "1003",
+          "simple": { "limit": 60, "period": 60 }
+        }
+      ],
+      "secrets": {
+        "required": [
+          "NUXT_SESSION_PASSWORD",
+          "NUXT_OAUTH_DISCORD_CLIENT_ID",
+          "NUXT_OAUTH_DISCORD_CLIENT_SECRET"
+        ]
       },
       "vars": {
         "APP_ENV": "staging"

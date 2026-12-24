@@ -1,9 +1,9 @@
 {
-  "$schema": "./node_modules/wrangler/config-schema.json",
+  "$schema": "../node_modules/wrangler/config-schema.json",
   "name": "litestone",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-24",
-  // Production scraper is private: no public *.workers.dev or preview URLs
+  // Scraper is private: no public *.workers.dev or preview URLs
   "workers_dev": false,
   "preview_urls": false,
   "limits": {
@@ -21,6 +21,14 @@
       "head_sampling_rate": 0.1
     }
   },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "xivtodo-staging",
+      "database_id": "9c156780-7e48-4967-9736-c180c20afc77",
+      "migrations_dir": "../packages/db/migrations"
+    }
+  ],
   "vars": {
     "LODESTONE_BASE_URL": "https://na.finalfantasyxiv.com",
     "CANARY_CHARACTER_ID": "39761778",
@@ -31,7 +39,7 @@
   "queues": {
     "consumers": [
       {
-        "queue": "litestone-scrape-jobs",
+        "queue": "litestone-scrape-jobs-staging",
         "max_batch_size": 1,
         "max_batch_timeout": 5,
         "max_concurrency": 1,
@@ -41,7 +49,7 @@
   },
   "workflows": [
     {
-      "name": "litestone-scrape-workflow",
+      "name": "litestone-scrape-workflow-staging",
       "binding": "SCRAPE_WORKFLOW",
       "class_name": "ScrapeWorkflow",
       "concurrency": {
@@ -54,6 +62,65 @@
     "crons": ["0 6 * * *"]
   },
   "env": {
+    "staging": {
+      "name": "litestone-staging",
+      "workers_dev": false,
+      "preview_urls": false,
+      "limits": {
+        "cpu_ms": 300000,
+        "subrequests": 10000
+      },
+      "observability": {
+        "enabled": true,
+        "logs": {
+          "enabled": true,
+          "head_sampling_rate": 1
+        },
+        "traces": {
+          "enabled": true,
+          "head_sampling_rate": 1
+        }
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "xivtodo-staging",
+          "database_id": "9c156780-7e48-4967-9736-c180c20afc77",
+          "migrations_dir": "../packages/db/migrations"
+        }
+      ],
+      "vars": {
+        "LODESTONE_BASE_URL": "https://na.finalfantasyxiv.com",
+        "CANARY_CHARACTER_ID": "39761778",
+        "SPIKE_MODE": "false",
+        "ACHIEVEMENT_CONCURRENCY": "2",
+        "BATCH_DELAY_MS": "250"
+      },
+      "queues": {
+        "consumers": [
+          {
+            "queue": "litestone-scrape-jobs-staging",
+            "max_batch_size": 1,
+            "max_batch_timeout": 5,
+            "max_concurrency": 1,
+            "max_retries": 3
+          }
+        ]
+      },
+      "workflows": [
+        {
+          "name": "litestone-scrape-workflow-staging",
+          "binding": "SCRAPE_WORKFLOW",
+          "class_name": "ScrapeWorkflow",
+          "concurrency": {
+            "limit": 2
+          }
+        }
+      ],
+      "triggers": {
+        "crons": ["0 6 * * *"]
+      }
+    },
     // Temporary spike environment for manual live-egress verification; delete when not in use
     "spike": {
       "name": "litestone-spike",

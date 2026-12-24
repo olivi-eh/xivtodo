@@ -10,14 +10,19 @@
     "build": "nuxt build",
     "preview": "npm run build && wrangler dev --env staging",
     "deploy:staging": "npm run build && wrangler deploy --env staging",
+    "db:migrate:local": "wrangler d1 migrations apply xivtodo-staging --local",
+    "db:migrate:staging": "wrangler d1 migrations apply xivtodo-staging --env staging --remote",
     "cf-typegen": "wrangler types",
     "typecheck": "nuxt typecheck"
   },
   "dependencies": {
     "@nuxt/ui": "^4.13.3",
+    "@xivtodo/db": "*",
+    "drizzle-orm": "^0.45.1",
     "nuxt": "^4.7.1",
     "nuxt-security": "^2.7.0",
-    "tailwindcss": "^4.3.5"
+    "tailwindcss": "^4.3.5",
+    "zod": "^4.5.0"
   },
   "devDependencies": {
     "@iconify-json/lucide": "^1.2.169",
