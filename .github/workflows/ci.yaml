@@ -95,6 +95,9 @@ jobs:
       - name: Install workspace packages
         run: npm ci
 
+      - name: Generate Cloudflare binding types
+        run: npm run cf-typegen
+
       - name: Typecheck
         run: npm run typecheck
 

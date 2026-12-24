@@ -43,6 +43,7 @@ jobs:
 
       - name: Verify before deploy
         run: |
+          npm run cf-typegen
           npm run typecheck
           npm run lint
           npm run test
