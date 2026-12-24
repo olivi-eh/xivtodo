@@ -58,13 +58,13 @@ const isHovering = ref(false);
     >
       <UIcon
         v-if="props.interactive"
-        :name="props.item.completed || isHovering ? 'i-lucide-check-circle-2' : 'i-lucide-circle'"
+        :name="props.item.completed || isHovering ? 'i-fa-light-circle-check' : 'i-fa-light-circle'"
         class="size-4.5 shrink-0 transition-colors"
         :class="props.item.completed ? 'text-success' : isHovering ? 'text-primary' : 'text-muted/70'"
       />
       <UIcon
         v-else
-        name="i-lucide-circle"
+        name="i-fa-light-circle"
         class="size-4 shrink-0 text-muted/40"
       />
       <span
@@ -82,7 +82,7 @@ const isHovering = ref(false);
         :class="props.item.hidden ? 'text-muted line-through' : 'text-highlighted'"
       >
         <UIcon
-          name="i-lucide-grip-vertical"
+          name="i-fa-solid-grip-lines"
           class="size-4 shrink-0 text-muted cursor-grab hidden sm:inline-block"
           :title="t('shared.dragToReorder')"
         />
@@ -92,7 +92,7 @@ const isHovering = ref(false);
       <div class="flex items-center gap-1 shrink-0">
         <UTooltip :text="t('checklist.moveUp')">
           <UButton
-            icon="i-lucide-arrow-up"
+            icon="i-fa-solid-arrow-up"
             color="neutral"
             variant="ghost"
             size="xs"
@@ -103,7 +103,7 @@ const isHovering = ref(false);
         </UTooltip>
         <UTooltip :text="t('checklist.moveDown')">
           <UButton
-            icon="i-lucide-arrow-down"
+            icon="i-fa-solid-arrow-down"
             color="neutral"
             variant="ghost"
             size="xs"
@@ -115,7 +115,7 @@ const isHovering = ref(false);
 
         <UTooltip v-if="props.item.custom" :text="t('shared.remove')">
           <UButton
-            icon="i-lucide-trash-2"
+            icon="i-fa-solid-trash-can"
             color="error"
             variant="ghost"
             size="xs"
@@ -125,7 +125,7 @@ const isHovering = ref(false);
         </UTooltip>
         <UTooltip v-else-if="props.item.hidden" :text="t('shared.show')">
           <UButton
-            icon="i-lucide-eye-off"
+            icon="i-fa-solid-eye-slash"
             color="neutral"
             variant="ghost"
             size="xs"
@@ -135,7 +135,7 @@ const isHovering = ref(false);
         </UTooltip>
         <UTooltip v-else :text="t('shared.hide')">
           <UButton
-            icon="i-lucide-eye"
+            icon="i-fa-solid-eye"
             color="primary"
             variant="ghost"
             size="xs"

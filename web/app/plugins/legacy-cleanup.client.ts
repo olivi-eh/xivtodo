@@ -1,5 +1,5 @@
 // Clear legacy v1 localStorage auth/store keys once so users cleanly migrate to httpOnly sessions.
-const LEGACY_KEYS = ["userData", "discordID", "authorizationCode", "store", "pinia"];
+const LEGACY_KEYS = ["userData", "discordID", "authorizationCode", "store", "pinia", "oauthState"];
 const MIGRATION_FLAG = "xivtodo_v2_cleaned";
 
 export default defineNuxtPlugin(() => {

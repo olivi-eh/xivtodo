@@ -11,8 +11,10 @@ interface ActiveSessionItem {
 }
 
 const { t, locale } = useI18n();
+const route = useRoute();
 const toast = useToast();
 const { account, refreshAccount, signOutEverywhere } = useAccount();
+const { providers } = useOAuthProviders();
 
 const {
   data: sessionsData,
@@ -26,15 +28,23 @@ const signOutAllModalOpen = ref(false);
 const signingOutAll = ref(false);
 
 const nowSec = ref(Math.floor(Date.now() / 1000));
-onMounted(() => {
+onMounted(async () => {
   nowSec.value = Math.floor(Date.now() / 1000);
-});
 
-const providers = [
-  { id: "discord" as const, label: "Discord", icon: "i-simple-icons-discord", available: true },
-  { id: "google" as const, label: "Google", icon: "i-simple-icons-google", available: false },
-  { id: "github" as const, label: "GitHub", icon: "i-simple-icons-github", available: false },
-];
+  const linked = typeof route.query.linked === "string" ? route.query.linked : null;
+  if (linked) {
+    await refreshAccount();
+    const providerLabel = providers.value.find((p) => p.id === linked)?.label ?? linked;
+    toast.add({
+      title: t("settings.messages.providerLinked", { provider: providerLabel }),
+      icon: "i-fa-solid-link",
+      color: "success",
+    });
+    const nextQuery = { ...route.query };
+    delete nextQuery.linked;
+    await navigateTo({ path: route.path, query: nextQuery }, { replace: true });
+  }
+});
 
 const linkedAccounts = computed(() => account.value?.linkedAccounts ?? []);
 const sessions = computed(() => sessionsData.value?.sessions ?? []);
@@ -50,7 +60,7 @@ async function handleUnlinkProvider(providerId: "discord" | "google" | "github")
     await refreshAccount();
     toast.add({
       title: t("settings.messages.providerUnlinked"),
-      icon: "i-lucide-unlink",
+      icon: "i-fa-solid-link-slash",
       color: "success",
     });
   } catch (err) {
@@ -58,7 +68,7 @@ async function handleUnlinkProvider(providerId: "discord" | "google" | "github")
     toast.add({
       title: t("settings.messages.providerUnlinkError"),
       description: parsed.message,
-      icon: "i-lucide-alert-circle",
+      icon: "i-fa-solid-circle-exclamation",
       color: "error",
     });
   } finally {
@@ -73,13 +83,13 @@ async function handleRevokeSession(sessionId: string) {
     await refreshSessions();
     toast.add({
       title: t("settings.messages.sessionRevoked"),
-      icon: "i-lucide-shield-off",
+      icon: "i-fa-solid-shield-slash",
       color: "success",
     });
   } catch {
     toast.add({
       title: t("settings.messages.sessionRevokeError"),
-      icon: "i-lucide-alert-circle",
+      icon: "i-fa-solid-circle-exclamation",
       color: "error",
     });
   } finally {
@@ -142,7 +152,13 @@ async function confirmSignOutEverywhere() {
                 }}
               </p>
               <p v-else class="text-xs text-muted">
-                {{ provider.available ? t("settings.account.notConnected") : t("settings.account.comingSoon") }}
+                {{
+                  provider.available
+                    ? t("settings.account.notConnected")
+                    : provider.comingSoon
+                      ? t("settings.account.comingSoon")
+                      : t("settings.account.notConfigured")
+                }}
               </p>
             </div>
           </div>
@@ -157,7 +173,7 @@ async function confirmSignOutEverywhere() {
                   color="error"
                   variant="ghost"
                   size="xs"
-                  icon="i-lucide-unlink"
+                  icon="i-fa-solid-link-slash"
                   :disabled="linkedAccounts.length <= 1"
                   :loading="unlinkingProvider === provider.id"
                   @click="handleUnlinkProvider(provider.id)"
@@ -166,8 +182,23 @@ async function confirmSignOutEverywhere() {
                 </UButton>
               </UTooltip>
             </template>
+            <UButton
+              v-else-if="provider.available"
+              :to="provider.linkPath"
+              external
+              color="primary"
+              variant="soft"
+              size="xs"
+              icon="i-fa-solid-link"
+            >
+              {{ t("settings.account.connect") }}
+            </UButton>
             <UBadge v-else color="neutral" variant="subtle" size="sm">
-              {{ t("settings.account.comingSoon") }}
+              {{
+                provider.comingSoon
+                  ? t("settings.account.comingSoon")
+                  : t("settings.account.notConfigured")
+              }}
             </UBadge>
           </div>
         </li>
@@ -190,7 +221,7 @@ async function confirmSignOutEverywhere() {
             color="error"
             variant="soft"
             size="xs"
-            icon="i-lucide-log-out"
+            icon="i-fa-solid-right-from-bracket"
             @click="signOutAllModalOpen = true"
           >
             {{ t("settings.account.signOutEverywhere") }}
@@ -211,7 +242,7 @@ async function confirmSignOutEverywhere() {
         >
           <div class="flex items-start gap-3 min-w-0">
             <div class="rounded-lg bg-elevated border border-default p-2 shrink-0 mt-0.5">
-              <UIcon name="i-lucide-monitor-smartphone" class="size-4 text-muted" />
+              <UIcon name="i-fa-solid-laptop-mobile" class="size-4 text-muted" />
             </div>
             <div class="min-w-0 space-y-0.5">
               <div class="flex flex-wrap items-center gap-2">
@@ -243,7 +274,7 @@ async function confirmSignOutEverywhere() {
             color="error"
             variant="ghost"
             size="xs"
-            icon="i-lucide-x"
+            icon="i-fa-solid-xmark"
             :loading="revokingSessionId === session.id"
             @click="handleRevokeSession(session.id)"
           >
@@ -271,7 +302,7 @@ async function confirmSignOutEverywhere() {
           </UButton>
           <UButton
             color="error"
-            icon="i-lucide-log-out"
+            icon="i-fa-solid-right-from-bracket"
             :loading="signingOutAll"
             @click="confirmSignOutEverywhere"
           >

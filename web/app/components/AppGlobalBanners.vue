@@ -29,7 +29,13 @@ const authErrorMessage = computed(() => {
   if (authErrorCode.value === "account_already_linked") {
     return t("banners.authAccountLinked");
   }
-  return t("banners.authDiscordFailed");
+  if (authErrorCode.value === "link_session_mismatch") {
+    return t("banners.authLinkSessionMismatch");
+  }
+  if (authErrorCode.value === "discord_oauth_failed") {
+    return t("banners.authDiscordFailed");
+  }
+  return t("banners.authOAuthFailed");
 });
 
 function dismissAuthError() {
@@ -87,7 +93,7 @@ const maintenanceBanner = computed<{ color: "info" | "warning"; message: string 
         v-if="authErrorMessage"
         color="error"
         variant="soft"
-        icon="i-lucide-triangle-alert"
+        icon="i-fa-solid-triangle-exclamation"
         :description="authErrorMessage"
         close
         @update:open="dismissAuthError"
@@ -97,7 +103,7 @@ const maintenanceBanner = computed<{ color: "info" | "warning"; message: string 
         v-if="maintenanceBanner"
         :color="maintenanceBanner.color"
         variant="soft"
-        icon="i-lucide-wrench"
+        icon="i-fa-solid-wrench"
         :description="maintenanceBanner.message"
       />
     </UContainer>

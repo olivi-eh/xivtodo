@@ -19,6 +19,16 @@ const {
 } = useAccount();
 
 const { hasUnreadCountdowns, hasUnreadNews, openCountdowns, openNews } = usePanels();
+const { configuredProviders } = useOAuthProviders();
+
+const signInMenuItems = computed<DropdownMenuItem[][]>(() => [
+  configuredProviders.value.map((provider) => ({
+    label: t("nav.signInWith", { provider: provider.label }),
+    icon: provider.icon,
+    to: provider.loginPath,
+    external: true,
+  })),
+]);
 
 const mobileMenuOpen = ref(false);
 
@@ -28,7 +38,7 @@ const navItems = computed<NavigationMenuItem[]>(() => {
   if (loggedIn.value && hasCharacter.value) {
     items.push({
       label: t("nav.profile"),
-      icon: "i-lucide-user",
+      icon: "i-fa-solid-user",
       to: "/profile",
       active: route.path.startsWith("/profile"),
     });
@@ -37,25 +47,25 @@ const navItems = computed<NavigationMenuItem[]>(() => {
   items.push(
     {
       label: t("nav.encounters"),
-      icon: "i-lucide-swords",
+      icon: "i-fa-solid-swords",
       to: "/encounters",
       active: route.path.startsWith("/encounters"),
     },
     {
       label: t("nav.questlines"),
-      icon: "i-lucide-scroll-text",
+      icon: "i-fa-solid-scroll",
       to: "/questlines",
       active: route.path.startsWith("/questlines"),
     },
     {
       label: t("nav.challenges"),
-      icon: "i-lucide-trophy",
+      icon: "i-fa-solid-trophy",
       to: "/challenges",
       active: route.path.startsWith("/challenges"),
     },
     {
       label: t("nav.checklist"),
-      icon: "i-lucide-list-checks",
+      icon: "i-fa-solid-list-check",
       to: "/checklist",
       active: route.path.startsWith("/checklist"),
     },
@@ -72,7 +82,7 @@ const localeMenuItems = computed<DropdownMenuItem[][]>(() => [
     },
     ...locales.value.map((entry) => ({
       label: entry.name ?? entry.code,
-      icon: entry.code === locale.value ? "i-lucide-check" : undefined,
+      icon: entry.code === locale.value ? "i-fa-solid-check" : undefined,
       active: entry.code === locale.value,
       onSelect: () => {
         setLocale(entry.code);
@@ -82,7 +92,7 @@ const localeMenuItems = computed<DropdownMenuItem[][]>(() => [
   [
     {
       label: t("nav.translateFeedback"),
-      icon: "i-lucide-message-square-heart",
+      icon: "i-fa-solid-comments",
       to: SITE_LINKS.crowdin,
       target: "_blank",
       external: true,
@@ -95,7 +105,7 @@ async function handleSignOut() {
   mobileMenuOpen.value = false;
   toast.add({
     title: t("nav.signOut"),
-    icon: "i-lucide-log-out",
+    icon: "i-fa-solid-right-from-bracket",
     color: "neutral",
   });
   if (route.path === "/settings" || route.path === "/profile") {
@@ -114,7 +124,7 @@ const accountMenuItems = computed<DropdownMenuItem[][]>(() => {
   if (!hasCharacter.value) {
     characterItems.push({
       label: t("nav.noCharacters"),
-      icon: "i-lucide-user-plus",
+      icon: "i-fa-solid-user-plus",
       to: "/settings",
     });
   } else {
@@ -123,8 +133,8 @@ const accountMenuItems = computed<DropdownMenuItem[][]>(() => {
       characterItems.push({
         label: char.name ? `${char.name} · ${char.world}` : `#${char.lodestoneId}`,
         avatar: char.avatar ? { src: char.avatar, alt: char.name || `#${char.lodestoneId}` } : undefined,
-        icon: !char.avatar ? "i-lucide-user" : undefined,
-        trailingIcon: isCurrent ? "i-lucide-check" : undefined,
+        icon: !char.avatar ? "i-fa-solid-user" : undefined,
+        trailingIcon: isCurrent ? "i-fa-solid-check" : undefined,
         active: isCurrent,
         onSelect: () => setActiveCharacter(char.lodestoneId),
       });
@@ -139,19 +149,19 @@ const accountMenuItems = computed<DropdownMenuItem[][]>(() => {
     [
       {
         label: t("nav.settings"),
-        icon: "i-lucide-settings",
+        icon: "i-fa-solid-gear",
         to: "/settings",
       },
       {
         label: t("nav.help"),
-        icon: "i-lucide-circle-help",
+        icon: "i-fa-solid-circle-question",
         to: "/help",
       },
     ],
     [
       {
         label: signOutLabel,
-        icon: "i-lucide-log-out",
+        icon: "i-fa-solid-right-from-bracket",
         color: "error",
         onSelect: handleSignOut,
       },
@@ -210,7 +220,7 @@ function toggleColorMode() {
           <UTooltip :text="t('nav.countdowns')">
             <UChip :show="hasUnreadCountdowns" color="primary" size="xs" inset>
               <UButton
-                icon="i-lucide-hourglass"
+                icon="i-fa-solid-hourglass-clock"
                 color="neutral"
                 variant="ghost"
                 size="sm"
@@ -226,7 +236,7 @@ function toggleColorMode() {
           <UTooltip :text="t('nav.newsUpdates')">
             <UChip :show="hasUnreadNews" color="primary" size="xs" inset>
               <UButton
-                icon="i-lucide-newspaper"
+                icon="i-fa-solid-newspaper"
                 color="neutral"
                 variant="ghost"
                 size="sm"
@@ -240,7 +250,7 @@ function toggleColorMode() {
         <!-- Language switcher -->
         <UDropdownMenu :items="localeMenuItems">
           <UButton
-            icon="i-lucide-languages"
+            icon="i-fa-solid-language"
             color="neutral"
             variant="ghost"
             size="sm"
@@ -254,7 +264,7 @@ function toggleColorMode() {
         <ClientOnly>
           <UTooltip :text="t('nav.theme')">
             <UButton
-              :icon="colorMode.value === 'dark' ? 'i-lucide-sun' : 'i-lucide-moon'"
+              :icon="colorMode.value === 'dark' ? 'i-fa-solid-sun' : 'i-fa-solid-moon'"
               color="neutral"
               variant="ghost"
               size="sm"
@@ -264,7 +274,7 @@ function toggleColorMode() {
           </UTooltip>
           <template #fallback>
             <UButton
-              icon="i-lucide-sun"
+              icon="i-fa-solid-sun"
               color="neutral"
               variant="ghost"
               size="sm"
@@ -284,14 +294,20 @@ function toggleColorMode() {
                 :alt="activeCharacter.name || t('nav.activeCharacter')"
                 size="2xs"
               />
-              <UIcon v-else name="i-lucide-user-cog" class="size-4" />
+              <UIcon v-else name="i-fa-solid-user-gear" class="size-4" />
             </template>
             <span class="hidden md:inline max-w-36 truncate">
               {{ activeCharacter?.name || account?.user.displayName || t("nav.settingsAndCharacters") }}
             </span>
             <template #trailing>
-              <UIcon name="i-lucide-chevron-down" class="size-3.5 text-muted" />
+              <UIcon name="i-fa-solid-chevron-down" class="size-3.5 text-muted" />
             </template>
+          </UButton>
+        </UDropdownMenu>
+
+        <UDropdownMenu v-else-if="configuredProviders.length > 1" :items="signInMenuItems">
+          <UButton color="primary" size="sm" class="ml-1" trailing-icon="i-fa-solid-chevron-down">
+            <span>{{ t("nav.signInGeneric") }}</span>
           </UButton>
         </UDropdownMenu>
 
@@ -299,7 +315,7 @@ function toggleColorMode() {
           v-else
           to="/auth/discord"
           external
-          icon="i-simple-icons-discord"
+          icon="i-fa-brands-discord"
           color="primary"
           size="sm"
           class="ml-1"
@@ -322,7 +338,7 @@ function toggleColorMode() {
 
         <div class="flex flex-col gap-2">
           <UButton
-            icon="i-lucide-hourglass"
+            icon="i-fa-solid-hourglass-clock"
             color="neutral"
             variant="ghost"
             block
@@ -332,7 +348,7 @@ function toggleColorMode() {
             {{ t("nav.countdowns") }}
           </UButton>
           <UButton
-            icon="i-lucide-newspaper"
+            icon="i-fa-solid-newspaper"
             color="neutral"
             variant="ghost"
             block
@@ -344,7 +360,7 @@ function toggleColorMode() {
           <UButton
             v-if="loggedIn"
             to="/settings"
-            icon="i-lucide-settings"
+            icon="i-fa-solid-gear"
             color="neutral"
             variant="ghost"
             block
@@ -354,7 +370,7 @@ function toggleColorMode() {
           </UButton>
           <UButton
             to="/help"
-            icon="i-lucide-circle-help"
+            icon="i-fa-solid-circle-question"
             color="neutral"
             variant="ghost"
             block
@@ -366,20 +382,23 @@ function toggleColorMode() {
 
         <USeparator />
 
-        <div v-if="!loggedIn">
+        <div v-if="!loggedIn" class="space-y-2">
           <UButton
-            to="/auth/discord"
+            v-for="provider in configuredProviders"
+            :key="provider.id"
+            :to="provider.loginPath"
             external
-            icon="i-simple-icons-discord"
-            color="primary"
+            :icon="provider.icon"
+            :color="provider.id === 'discord' ? 'primary' : 'neutral'"
+            :variant="provider.id === 'discord' ? 'solid' : 'outline'"
             block
           >
-            {{ t("nav.signIn") }}
+            {{ t("nav.signInWith", { provider: provider.label }) }}
           </UButton>
         </div>
         <div v-else class="space-y-2">
           <UButton
-            icon="i-lucide-log-out"
+            icon="i-fa-solid-right-from-bracket"
             color="error"
             variant="soft"
             block

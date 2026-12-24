@@ -100,13 +100,13 @@ function startPollingJob(job: AccountScrapeJob) {
           if (syncedChar?.achievementsPrivate) {
             toast.add({
               title: t("settings.messages.characterSyncedPrivate", { name: charLabel }),
-              icon: "i-lucide-triangle-alert",
+              icon: "i-fa-solid-triangle-exclamation",
               color: "warning",
             });
           } else {
             toast.add({
               title: t("settings.messages.characterSynced", { name: charLabel }),
-              icon: "i-lucide-check-circle-2",
+              icon: "i-fa-solid-circle-check",
               color: "success",
             });
           }
@@ -114,7 +114,7 @@ function startPollingJob(job: AccountScrapeJob) {
           toast.add({
             title: t("settings.messages.characterSyncFailed"),
             description: res.job.errorMessage ?? undefined,
-            icon: "i-lucide-alert-circle",
+            icon: "i-fa-solid-circle-exclamation",
             color: "error",
           });
         }
@@ -185,14 +185,14 @@ async function handleAddCharacter() {
     if (res.alreadyTracked && !res.scrapeJob) {
       toast.add({
         title: t("settings.messages.characterAlreadyTracked"),
-        icon: "i-lucide-info",
+        icon: "i-fa-solid-circle-info",
         color: "info",
       });
     } else if (res.scrapeJob) {
       startPollingJob(res.scrapeJob);
       toast.add({
         title: t("settings.messages.characterAdded"),
-        icon: "i-lucide-loader-circle",
+        icon: "i-fa-solid-circle-notch",
         color: "primary",
       });
     } else {
@@ -200,7 +200,7 @@ async function handleAddCharacter() {
         title: t("settings.messages.characterSynced", {
           name: res.character?.name || `#${parsedId}`,
         }),
-        icon: "i-lucide-check-circle-2",
+        icon: "i-fa-solid-circle-check",
         color: "success",
       });
     }
@@ -213,7 +213,7 @@ async function handleAddCharacter() {
     toast.add({
       title,
       description: parsed.code === "MAX_CHARACTERS_REACHED" ? undefined : parsed.message,
-      icon: "i-lucide-alert-circle",
+      icon: "i-fa-solid-circle-exclamation",
       color: "error",
     });
   } finally {
@@ -233,7 +233,7 @@ async function handleRefreshCharacter(char: AccountCharacterSummary) {
       title: t("settings.messages.characterRefreshQueued", {
         name: char.name || `#${char.lodestoneId}`,
       }),
-      icon: "i-lucide-refresh-cw",
+      icon: "i-fa-solid-arrows-rotate",
       color: "primary",
     });
   } catch (err) {
@@ -244,7 +244,7 @@ async function handleRefreshCharacter(char: AccountCharacterSummary) {
           ? t("settings.messages.characterRefreshCooldown")
           : t("settings.messages.characterRefreshError"),
       description: parsed.message,
-      icon: "i-lucide-clock",
+      icon: "i-fa-solid-clock",
       color: parsed.code === "REFRESH_COOLDOWN" ? "warning" : "error",
     });
   } finally {
@@ -270,13 +270,13 @@ async function handleMoveCharacter(index: number, direction: -1 | 1) {
     await refreshAccount();
     toast.add({
       title: t("settings.messages.characterReordered"),
-      icon: "i-lucide-check",
+      icon: "i-fa-solid-check",
       color: "success",
     });
   } catch {
     toast.add({
       title: t("settings.messages.characterReorderError"),
-      icon: "i-lucide-alert-circle",
+      icon: "i-fa-solid-circle-exclamation",
       color: "error",
     });
   } finally {
@@ -298,7 +298,7 @@ async function confirmRemoveCharacter() {
       title: t("settings.messages.characterRemoved", {
         name: target.name || `#${target.lodestoneId}`,
       }),
-      icon: "i-lucide-trash-2",
+      icon: "i-fa-solid-trash-can",
       color: "success",
     });
   } catch {
@@ -306,7 +306,7 @@ async function confirmRemoveCharacter() {
       title: t("settings.messages.characterRemoveError", {
         name: target.name || `#${target.lodestoneId}`,
       }),
-      icon: "i-lucide-alert-circle",
+      icon: "i-fa-solid-circle-exclamation",
       color: "error",
     });
   } finally {
@@ -319,7 +319,7 @@ async function copyText(value: string, successKey: string) {
     await navigator.clipboard.writeText(value);
     toast.add({
       title: t(successKey),
-      icon: "i-lucide-copy-check",
+      icon: "i-fa-solid-clipboard-check",
       color: "success",
     });
   } catch {
@@ -341,13 +341,13 @@ async function handleVerifyClaim(char: AccountCharacterSummary) {
         title: t("settings.messages.claimVerified", {
           name: char.name || `#${char.lodestoneId}`,
         }),
-        icon: "i-lucide-badge-check",
+        icon: "i-fa-solid-badge-check",
         color: "success",
       });
     } else {
       toast.add({
         title: t("settings.messages.claimNotFound"),
-        icon: "i-lucide-search-x",
+        icon: "i-fa-solid-magnifying-glass-minus",
         color: "warning",
       });
     }
@@ -356,7 +356,7 @@ async function handleVerifyClaim(char: AccountCharacterSummary) {
     toast.add({
       title: t("settings.messages.claimError"),
       description: parsed.message,
-      icon: "i-lucide-alert-circle",
+      icon: "i-fa-solid-circle-exclamation",
       color: "error",
     });
   } finally {
@@ -374,7 +374,7 @@ async function handleTogglePublic(char: AccountCharacterSummary, nextPublic: boo
     await refreshAccount();
     toast.add({
       title: t("settings.messages.visibilityUpdated"),
-      icon: nextPublic ? "i-lucide-globe" : "i-lucide-lock",
+      icon: nextPublic ? "i-fa-solid-globe" : "i-fa-solid-lock",
       color: "success",
     });
   } catch (err) {
@@ -382,7 +382,7 @@ async function handleTogglePublic(char: AccountCharacterSummary, nextPublic: boo
     toast.add({
       title: t("settings.messages.visibilityError"),
       description: parsed.message,
-      icon: "i-lucide-alert-circle",
+      icon: "i-fa-solid-circle-exclamation",
       color: "error",
     });
   } finally {
@@ -441,13 +441,13 @@ function publicProfileUrl(lodestoneId: number): string {
               v-model="profileInput"
               :placeholder="`${lodestoneBaseUrl}character/12345/`"
               :disabled="adding || atCharacterLimit"
-              icon="i-lucide-link"
+              icon="i-fa-solid-link"
               class="flex-1"
               @update:model-value="inputError = null"
             />
             <UButton
               type="submit"
-              icon="i-lucide-user-plus"
+              icon="i-fa-solid-user-plus"
               color="primary"
               :loading="adding"
               :disabled="!profileInput.trim() || atCharacterLimit"
@@ -498,7 +498,7 @@ function publicProfileUrl(lodestoneId: number): string {
                 v-else
                 class="size-11 rounded-full bg-elevated border border-default flex items-center justify-center shrink-0"
               >
-                <UIcon name="i-lucide-user" class="size-5 text-muted" />
+                <UIcon name="i-fa-solid-user" class="size-5 text-muted" />
               </div>
 
               <div class="min-w-0 space-y-1">
@@ -534,7 +534,7 @@ function publicProfileUrl(lodestoneId: number): string {
                     v-if="getActiveJob(char.lodestoneId)"
                     class="inline-flex items-center gap-1.5 text-primary font-medium"
                   >
-                    <UIcon name="i-lucide-loader-circle" class="size-3.5 animate-spin" />
+                    <UIcon name="i-fa-solid-circle-notch" class="size-3.5 animate-spin" />
                     {{
                       getActiveJob(char.lodestoneId)?.status === "running"
                         ? t("settings.characters.syncing")
@@ -547,7 +547,7 @@ function publicProfileUrl(lodestoneId: number): string {
                     color="error"
                     variant="subtle"
                     size="xs"
-                    icon="i-lucide-alert-circle"
+                    icon="i-fa-solid-circle-exclamation"
                   >
                     {{ t("settings.characters.notFound") }}
                   </UBadge>
@@ -565,7 +565,7 @@ function publicProfileUrl(lodestoneId: number): string {
                   </span>
 
                   <template v-if="char.achievementsPrivate && !getActiveJob(char.lodestoneId)">
-                    <UBadge color="warning" variant="subtle" size="xs" icon="i-lucide-lock">
+                    <UBadge color="warning" variant="subtle" size="xs" icon="i-fa-solid-lock">
                       {{ t("settings.characters.achievementsNotPublic") }}
                     </UBadge>
                     <a
@@ -586,7 +586,7 @@ function publicProfileUrl(lodestoneId: number): string {
               <template v-if="characters.length > 1">
                 <UTooltip :text="t('settings.characters.moveUp')">
                   <UButton
-                    icon="i-lucide-arrow-up"
+                    icon="i-fa-solid-arrow-up"
                     color="neutral"
                     variant="ghost"
                     size="xs"
@@ -597,7 +597,7 @@ function publicProfileUrl(lodestoneId: number): string {
                 </UTooltip>
                 <UTooltip :text="t('settings.characters.moveDown')">
                   <UButton
-                    icon="i-lucide-arrow-down"
+                    icon="i-fa-solid-arrow-down"
                     color="neutral"
                     variant="ghost"
                     size="xs"
@@ -610,7 +610,7 @@ function publicProfileUrl(lodestoneId: number): string {
 
               <UTooltip :text="t('settings.characters.refresh')">
                 <UButton
-                  icon="i-lucide-refresh-cw"
+                  icon="i-fa-solid-arrows-rotate"
                   color="neutral"
                   variant="ghost"
                   size="xs"
@@ -626,7 +626,7 @@ function publicProfileUrl(lodestoneId: number): string {
                   :to="getLodestoneCharacterUrl(char.lodestoneId, locale)"
                   target="_blank"
                   external
-                  icon="i-lucide-external-link"
+                  icon="i-fa-solid-arrow-up-right-from-square"
                   color="neutral"
                   variant="ghost"
                   size="xs"
@@ -636,7 +636,7 @@ function publicProfileUrl(lodestoneId: number): string {
 
               <UTooltip :text="t('settings.characters.remove')">
                 <UButton
-                  icon="i-lucide-trash-2"
+                  icon="i-fa-solid-trash-can"
                   color="error"
                   variant="ghost"
                   size="xs"
@@ -652,7 +652,7 @@ function publicProfileUrl(lodestoneId: number): string {
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="flex items-center gap-2 text-xs font-medium text-highlighted">
                 <UIcon
-                  :name="char.isVerifiedOwner ? 'i-lucide-badge-check' : 'i-lucide-globe'"
+                  :name="char.isVerifiedOwner ? 'i-fa-solid-badge-check' : 'i-fa-solid-globe'"
                   :class="char.isVerifiedOwner ? 'size-4 text-primary' : 'size-4 text-muted'"
                 />
                 <span>{{ t("settings.characters.claim.heading") }}</span>
@@ -681,7 +681,7 @@ function publicProfileUrl(lodestoneId: number): string {
                 size="xs"
                 color="neutral"
                 variant="outline"
-                :icon="expandedClaimId === char.lodestoneId ? 'i-lucide-chevron-up' : 'i-lucide-shield-check'"
+                :icon="expandedClaimId === char.lodestoneId ? 'i-fa-solid-chevron-up' : 'i-fa-solid-shield-check'"
                 @click="expandedClaimId = expandedClaimId === char.lodestoneId ? null : char.lodestoneId"
               >
                 {{ t("settings.characters.claim.verifyButton") }}
@@ -697,7 +697,7 @@ function publicProfileUrl(lodestoneId: number): string {
               <div class="flex items-center gap-2">
                 <UButton
                   :to="`/character/${char.lodestoneId}`"
-                  icon="i-lucide-external-link"
+                  icon="i-fa-solid-arrow-up-right-from-square"
                   color="primary"
                   variant="soft"
                   size="xs"
@@ -705,7 +705,7 @@ function publicProfileUrl(lodestoneId: number): string {
                   {{ t("settings.characters.claim.viewPublic") }}
                 </UButton>
                 <UButton
-                  icon="i-lucide-copy"
+                  icon="i-fa-solid-copy"
                   color="neutral"
                   variant="ghost"
                   size="xs"
@@ -729,7 +729,7 @@ function publicProfileUrl(lodestoneId: number): string {
                 <div class="flex-1 flex items-center justify-between gap-2 rounded-md border border-default bg-default px-3 py-1.5 font-mono text-highlighted">
                   <span class="truncate">{{ account.user.claimCode }}</span>
                   <UButton
-                    icon="i-lucide-copy"
+                    icon="i-fa-solid-copy"
                     color="neutral"
                     variant="ghost"
                     size="xs"
@@ -738,7 +738,7 @@ function publicProfileUrl(lodestoneId: number): string {
                   />
                 </div>
                 <UButton
-                  icon="i-lucide-badge-check"
+                  icon="i-fa-solid-badge-check"
                   color="primary"
                   size="sm"
                   :loading="verifyingIds.has(char.lodestoneId)"
@@ -787,7 +787,7 @@ function publicProfileUrl(lodestoneId: number): string {
           </UButton>
           <UButton
             color="error"
-            icon="i-lucide-trash-2"
+            icon="i-fa-solid-trash-can"
             :loading="removing"
             @click="confirmRemoveCharacter"
           >

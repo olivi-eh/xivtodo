@@ -32,7 +32,6 @@
   "vars": {
     "LODESTONE_BASE_URL": "https://na.finalfantasyxiv.com",
     "CANARY_CHARACTER_ID": "39761778",
-    "SPIKE_MODE": "false",
     "ACHIEVEMENT_CONCURRENCY": "2",
     "BATCH_DELAY_MS": "250"
   },
@@ -92,7 +91,6 @@
       "vars": {
         "LODESTONE_BASE_URL": "https://na.finalfantasyxiv.com",
         "CANARY_CHARACTER_ID": "39761778",
-        "SPIKE_MODE": "false",
         "ACHIEVEMENT_CONCURRENCY": "2",
         "BATCH_DELAY_MS": "250"
       },
@@ -119,34 +117,6 @@
       ],
       "triggers": {
         "crons": ["0 6 * * *"]
-      }
-    },
-    // Temporary spike environment for manual live-egress verification; delete when not in use
-    "spike": {
-      "name": "litestone-spike",
-      "workers_dev": true,
-      "preview_urls": false,
-      "limits": {
-        "cpu_ms": 300000,
-        "subrequests": 10000
-      },
-      "observability": {
-        "enabled": true,
-        "logs": {
-          "enabled": true,
-          "head_sampling_rate": 1
-        },
-        "traces": {
-          "enabled": true,
-          "head_sampling_rate": 1
-        }
-      },
-      "vars": {
-        "LODESTONE_BASE_URL": "https://na.finalfantasyxiv.com",
-        "CANARY_CHARACTER_ID": "39761778",
-        "SPIKE_MODE": "true",
-        "ACHIEVEMENT_CONCURRENCY": "2",
-        "BATCH_DELAY_MS": "250"
       }
     }
   }

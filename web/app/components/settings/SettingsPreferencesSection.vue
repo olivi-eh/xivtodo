@@ -62,7 +62,7 @@ async function handleSave() {
     });
     toast.add({
       title: t("settings.messages.preferencesSaved"),
-      icon: "i-lucide-check-circle-2",
+      icon: "i-fa-solid-circle-check",
       color: "success",
     });
   } catch (err) {
@@ -70,7 +70,7 @@ async function handleSave() {
     toast.add({
       title: t("settings.messages.preferencesSaveError"),
       description: parsed.message,
-      icon: "i-lucide-alert-circle",
+      icon: "i-fa-solid-circle-exclamation",
       color: "error",
     });
   } finally {
@@ -141,7 +141,7 @@ async function handleSave() {
 
         <UButton
           type="submit"
-          icon="i-lucide-save"
+          icon="i-fa-solid-floppy-disk"
           color="primary"
           :loading="saving"
           :disabled="!isDirty"

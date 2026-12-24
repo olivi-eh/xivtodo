@@ -6,3 +6,8 @@ NUXT_SESSION_PASSWORD="replace-with-a-random-string-at-least-32-characters-long"
 # and https://staging.xivtodo.com/auth/discord in the Discord Developer Portal OAuth2 Redirects)
 NUXT_OAUTH_DISCORD_CLIENT_ID=""
 NUXT_OAUTH_DISCORD_CLIENT_SECRET=""
+
+# Optional: GitHub OAuth App credentials (create separate dev/staging OAuth Apps with
+# http://localhost:3000/auth/github and https://staging.xivtodo.com/auth/github callbacks)
+NUXT_OAUTH_GITHUB_CLIENT_ID=""
+NUXT_OAUTH_GITHUB_CLIENT_SECRET=""

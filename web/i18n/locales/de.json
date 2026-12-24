@@ -22,6 +22,8 @@
     "translateFeedback": "Auf Crowdin übersetzen",
     "theme": "Farbschema wechseln",
     "signIn": "Mit Discord anmelden",
+    "signInGeneric": "Anmelden",
+    "signInWith": "Mit {provider} anmelden",
     "signOut": "Abmelden",
     "activeCharacter": "Aktiver Charakter",
     "settingsAndCharacters": "Einstellungen & Charaktere",
@@ -41,6 +43,8 @@
   "banners": {
     "authAccountLinked": "Dieses Konto ist bereits mit einem anderen XIV ToDo-Konto verknüpft.",
     "authDiscordFailed": "Die Anmeldung mit Discord ist fehlgeschlagen. Bitte versuche es erneut.",
+    "authOAuthFailed": "Die Anmeldung ist fehlgeschlagen. Bitte versuche es erneut.",
+    "authLinkSessionMismatch": "Deine Verknüpfungsanfrage ist abgelaufen oder deine Sitzung hat sich geändert. Bitte versuche es erneut.",
     "lodestoneMaintenanceSoon": "In {timeRemaining} beginnt eine Wartung des Lodestone.",
     "lodestoneMaintenance": "Derzeit findet eine Wartung des Lodestone statt, die in etwa {timeRemaining} endet.",
     "lodestoneMaintenanceNotUpdated": "Die Wartung des Lodestone wurde beendet, jedoch ist XIV ToDo noch nicht vollständig aktualisiert. Vielen Dank für deine Geduld!",
@@ -222,6 +226,8 @@
       "connectedSince": "Verknüpft am {date}",
       "comingSoon": "Demnächst",
       "notConnected": "Nicht verbunden",
+      "notConfigured": "Nicht verfügbar",
+      "connect": "Verknüpfen",
       "unlink": "Trennen",
       "unlinkLastHint": "Mindestens ein Anmeldeanbieter muss verknüpft bleiben.",
       "sessionsHeading": "Aktive Sitzungen",
@@ -261,6 +267,7 @@
       "visibilityError": "Sichtbarkeit konnte nicht geändert werden.",
       "sessionRevoked": "Sitzung widerrufen.",
       "sessionRevokeError": "Sitzung konnte nicht widerrufen werden.",
+      "providerLinked": "{provider}-Konto verknüpft.",
       "providerUnlinked": "Konto getrennt.",
       "providerUnlinkError": "Konto konnte nicht getrennt werden."
     }

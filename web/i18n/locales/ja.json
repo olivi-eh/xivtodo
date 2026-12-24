@@ -22,6 +22,8 @@
     "translateFeedback": "Crowdinで翻訳に協力",
     "theme": "テーマを切り替え",
     "signIn": "Discordでログイン",
+    "signInGeneric": "ログイン",
+    "signInWith": "{provider}でログイン",
     "signOut": "ログアウト",
     "activeCharacter": "アクティブなキャラクター",
     "settingsAndCharacters": "設定・キャラクター",
@@ -41,6 +43,8 @@
   "banners": {
     "authAccountLinked": "このアカウントはすでに別のXIV ToDoアカウントに連携されています。",
     "authDiscordFailed": "Discordでのログインを完了できませんでした。もう一度お試しください。",
+    "authOAuthFailed": "ログインを完了できませんでした。もう一度お試しください。",
+    "authLinkSessionMismatch": "連携リクエストの有効期限が切れたか、セッションが変更されました。もう一度お試しください。",
     "lodestoneMaintenanceSoon": "あと{timeRemaining}でLodestoneのメンテナンスが開始されます。",
     "lodestoneMaintenance": "現在Lodestoneのメンテナンス中です。終了まで約{timeRemaining}です。",
     "lodestoneMaintenanceNotUpdated": "Lodestoneのメンテナンスは終了しましたが、XIV ToDoのデータ更新はまだ完了していません。今しばらくお待ちください。",
@@ -222,6 +226,8 @@
       "connectedSince": "{date} に連携",
       "comingSoon": "近日対応",
       "notConnected": "未連携",
+      "notConfigured": "利用不可",
+      "connect": "連携する",
       "unlink": "連携解除",
       "unlinkLastHint": "最低1つのログイン方法を連携しておく必要があります。",
       "sessionsHeading": "アクティブなセッション",
@@ -261,6 +267,7 @@
       "visibilityError": "公開設定を更新できませんでした。",
       "sessionRevoked": "セッションを終了しました。",
       "sessionRevokeError": "セッションを終了できませんでした。",
+      "providerLinked": "{provider}アカウントを連携しました。",
       "providerUnlinked": "連携を解除しました。",
       "providerUnlinkError": "連携を解除できませんでした。"
     }

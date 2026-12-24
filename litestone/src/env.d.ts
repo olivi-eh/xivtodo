@@ -5,14 +5,12 @@ import type { D1Migration } from "@cloudflare/vitest-plugin";
 declare global {
   namespace Cloudflare {
     interface Env {
-      SPIKE_TOKEN?: string;
       CANARY_WEBHOOK_URL?: string;
       TEST_MIGRATIONS?: D1Migration[];
     }
   }
 
   interface Env {
-    SPIKE_TOKEN?: string;
     CANARY_WEBHOOK_URL?: string;
     TEST_MIGRATIONS?: D1Migration[];
   }

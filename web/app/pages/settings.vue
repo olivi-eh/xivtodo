@@ -4,6 +4,25 @@ import type { TabsItem } from "@nuxt/ui";
 const { t } = useI18n();
 const route = useRoute();
 const { loggedIn, characters } = useAccount();
+const { configuredProviders } = useOAuthProviders();
+
+const signInActions = computed(() => [
+  ...configuredProviders.value.map((provider) => ({
+    label: t("nav.signInWith", { provider: provider.label }),
+    to: provider.loginPath,
+    external: true,
+    icon: provider.icon,
+    color: (provider.id === "discord" ? "primary" : "neutral") as "primary" | "neutral",
+    variant: (provider.id === "discord" ? "solid" : "outline") as "solid" | "outline",
+  })),
+  {
+    label: t("error.backHome"),
+    to: "/",
+    icon: "i-fa-solid-house",
+    color: "neutral" as const,
+    variant: "ghost" as const,
+  },
+]);
 
 const VALID_TABS = new Set(["characters", "preferences", "account"]);
 
@@ -27,20 +46,20 @@ const activeTab = computed<string>({
 const tabItems = computed<TabsItem[]>(() => [
   {
     label: t("settings.tabs.characters"),
-    icon: "i-lucide-users",
+    icon: "i-fa-solid-users",
     value: "characters",
     slot: "characters",
     badge: characters.value.length > 0 ? characters.value.length : undefined,
   },
   {
     label: t("settings.tabs.preferences"),
-    icon: "i-lucide-sliders-horizontal",
+    icon: "i-fa-solid-sliders",
     value: "preferences",
     slot: "preferences",
   },
   {
     label: t("settings.tabs.account"),
-    icon: "i-lucide-shield-check",
+    icon: "i-fa-solid-shield-check",
     value: "account",
     slot: "account",
   },
@@ -58,25 +77,10 @@ useSeoMeta({
 
     <UCard v-if="!loggedIn" variant="subtle">
       <UEmpty
-        icon="i-lucide-lock"
+        icon="i-fa-solid-lock"
         :title="t('settings.signInRequiredTitle')"
         :description="t('settings.signInRequiredDescription')"
-        :actions="[
-          {
-            label: t('nav.signIn'),
-            to: '/auth/discord',
-            external: true,
-            icon: 'i-simple-icons-discord',
-            color: 'primary',
-          },
-          {
-            label: t('error.backHome'),
-            to: '/',
-            icon: 'i-lucide-home',
-            color: 'neutral',
-            variant: 'outline',
-          },
-        ]"
+        :actions="signInActions"
       />
     </UCard>
 

@@ -6,6 +6,27 @@ import {
 
 const { t, locale } = useI18n();
 const { loggedIn, hasCharacter, activeCharacter } = useAccount();
+const { configuredProviders } = useOAuthProviders();
+
+const emptyActions = computed(() =>
+  !loggedIn.value
+    ? configuredProviders.value.map((provider) => ({
+        label: t("nav.signInWith", { provider: provider.label }),
+        to: provider.loginPath,
+        external: true,
+        icon: provider.icon,
+        color: (provider.id === "discord" ? "primary" : "neutral") as "primary" | "neutral",
+        variant: (provider.id === "discord" ? "solid" : "outline") as "solid" | "outline",
+      }))
+    : [
+        {
+          label: t("home.dashboard.addCharacter"),
+          to: "/settings",
+          icon: "i-fa-solid-user-plus",
+          color: "primary" as const,
+        },
+      ],
+);
 const {
   detail,
   loading,
@@ -67,7 +88,7 @@ useSeoMeta({
             v-if="autoRefreshing || detail.activeScrapeJob"
             color="primary"
             variant="subtle"
-            icon="i-lucide-loader-circle"
+            icon="i-fa-solid-circle-notch"
           >
             {{ t("settings.characters.syncing") }}
           </UBadge>
@@ -75,7 +96,7 @@ useSeoMeta({
           <UButton
             v-if="detail.character.isPublic"
             :to="`/character/${detail.character.lodestoneId}`"
-            icon="i-lucide-globe"
+            icon="i-fa-solid-globe"
             color="primary"
             variant="soft"
             size="sm"
@@ -88,7 +109,7 @@ useSeoMeta({
             :to="lodestoneCharUrl"
             target="_blank"
             external
-            icon="i-lucide-external-link"
+            icon="i-fa-solid-arrow-up-right-from-square"
             color="neutral"
             variant="outline"
             size="sm"
@@ -102,31 +123,12 @@ useSeoMeta({
     <!-- Not signed in or no character -->
     <UCard v-if="!loggedIn || !hasCharacter" variant="subtle">
       <UEmpty
-        icon="i-lucide-user"
+        icon="i-fa-solid-user"
         :title="!loggedIn ? t('profile.signInTitle') : t('home.dashboard.noCharactersTitle')"
         :description="
           !loggedIn ? t('profile.signInDescription') : t('home.dashboard.noCharactersDescription')
         "
-        :actions="
-          !loggedIn
-            ? [
-                {
-                  label: t('nav.signIn'),
-                  to: '/auth/discord',
-                  external: true,
-                  icon: 'i-simple-icons-discord',
-                  color: 'primary',
-                },
-              ]
-            : [
-                {
-                  label: t('home.dashboard.addCharacter'),
-                  to: '/settings',
-                  icon: 'i-lucide-user-plus',
-                  color: 'primary',
-                },
-              ]
-        "
+        :actions="emptyActions"
       />
     </UCard>
 
@@ -140,14 +142,14 @@ useSeoMeta({
     <!-- Waiting for initial scrape -->
     <UCard v-else-if="detail && !detail.character.lastScrapedAt" variant="subtle">
       <UEmpty
-        icon="i-lucide-loader-circle"
+        icon="i-fa-solid-circle-notch"
         :title="t('home.dashboard.awaitingSync')"
         :description="t('profile.awaitingSyncDescription')"
         :actions="[
           {
             label: t('nav.settings'),
             to: '/settings',
-            icon: 'i-lucide-settings',
+            icon: 'i-fa-solid-gear',
             color: 'primary',
           },
         ]"
@@ -159,7 +161,7 @@ useSeoMeta({
       v-else-if="detail && !detail.character.profilePublic"
       color="warning"
       variant="soft"
-      icon="i-lucide-lock"
+      icon="i-fa-solid-lock"
       :title="t('profile.profilePrivateTitle')"
       :description="t('profile.profileNotPublic')"
       :actions="[
@@ -180,7 +182,7 @@ useSeoMeta({
         v-if="detail.character.achievementsPrivate"
         color="warning"
         variant="soft"
-        icon="i-lucide-lock"
+        icon="i-fa-solid-lock"
         :description="t('profile.achievementsNotPublic')"
         :actions="[
           {

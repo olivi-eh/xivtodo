@@ -105,7 +105,7 @@ const hasBio = computed(
             v-else
             class="w-full rounded-lg aspect-[640/873] bg-elevated flex items-center justify-center"
           >
-            <UIcon name="i-lucide-user" class="size-16 text-muted" />
+            <UIcon name="i-fa-solid-user" class="size-16 text-muted" />
           </div>
 
           <blockquote

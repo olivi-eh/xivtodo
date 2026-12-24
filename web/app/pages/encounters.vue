@@ -84,7 +84,7 @@ useSeoMeta({
             v-if="autoRefreshing || detail?.activeScrapeJob"
             color="primary"
             variant="subtle"
-            icon="i-lucide-loader-circle"
+            icon="i-fa-solid-circle-notch"
           >
             {{ t("settings.characters.syncing") }}
           </UBadge>
@@ -94,7 +94,7 @@ useSeoMeta({
             :color="hideCleared ? 'primary' : 'neutral'"
             :variant="hideCleared ? 'solid' : 'outline'"
             size="sm"
-            :icon="hideCleared ? 'i-lucide-eye-off' : 'i-lucide-filter'"
+            :icon="hideCleared ? 'i-fa-solid-eye-slash' : 'i-fa-solid-filter'"
             :aria-pressed="hideCleared"
             @click="hideCleared = !hideCleared"
           >
@@ -105,7 +105,7 @@ useSeoMeta({
             :color="showMounts ? 'primary' : 'neutral'"
             :variant="showMounts ? 'solid' : 'outline'"
             size="sm"
-            icon="i-lucide-sparkles"
+            icon="i-fa-solid-horse-saddle"
             :loading="loadingMounts"
             :aria-pressed="showMounts"
             @click="toggleMountsFilter"
@@ -117,7 +117,7 @@ useSeoMeta({
             :color="showMinions ? 'primary' : 'neutral'"
             :variant="showMinions ? 'solid' : 'outline'"
             size="sm"
-            icon="i-lucide-paw-print"
+            icon="i-fa-solid-cat-space"
             :loading="loadingMinions"
             :aria-pressed="showMinions"
             @click="toggleMinionsFilter"

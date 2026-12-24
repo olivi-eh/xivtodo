@@ -34,11 +34,11 @@ const showMaintenance = computed(
 function typeIcon(type: CountdownType): string {
   switch (type) {
     case "patch":
-      return "i-lucide-sparkles";
+      return "i-fa-solid-sparkles";
     case "keynote":
-      return "i-lucide-tv";
+      return "i-fa-solid-tv";
     default:
-      return "i-lucide-calendar-days";
+      return "i-fa-solid-calendar-days";
   }
 }
 
@@ -61,7 +61,7 @@ function statusBadgeColor(status: ReturnType<typeof getEventStatus>): "info" | "
         <!-- World maintenance -->
         <UCard v-if="showMaintenance" variant="subtle">
           <div class="flex items-start gap-3">
-            <UIcon name="i-lucide-wrench" class="size-5 text-warning shrink-0 mt-0.5" />
+            <UIcon name="i-fa-solid-wrench" class="size-5 text-warning shrink-0 mt-0.5" />
             <div class="space-y-1 min-w-0">
               <h3 class="font-semibold text-sm text-highlighted">
                 {{ t("countdowns.worldMaintenance") }}
@@ -140,7 +140,7 @@ function statusBadgeColor(status: ReturnType<typeof getEventStatus>): "info" | "
                     class="inline-flex items-center gap-1 text-xs text-primary hover:underline mt-1"
                   >
                     <span>{{ t("countdowns.moreDetails") }}</span>
-                    <UIcon name="i-lucide-external-link" class="size-3" />
+                    <UIcon name="i-fa-solid-arrow-up-right-from-square" class="size-3" />
                   </a>
                 </div>
               </div>

@@ -22,6 +22,8 @@
     "translateFeedback": "Contribuer sur Crowdin",
     "theme": "Changer de thème",
     "signIn": "Se connecter avec Discord",
+    "signInGeneric": "Se connecter",
+    "signInWith": "Se connecter avec {provider}",
     "signOut": "Déconnexion",
     "activeCharacter": "Personnage actif",
     "settingsAndCharacters": "Paramètres et personnages",
@@ -41,6 +43,8 @@
   "banners": {
     "authAccountLinked": "Ce compte est déjà lié à un autre compte XIV ToDo.",
     "authDiscordFailed": "XIV ToDo n'a pas pu terminer la connexion avec Discord. Veuillez réessayer.",
+    "authOAuthFailed": "XIV ToDo n'a pas pu terminer la connexion. Veuillez réessayer.",
+    "authLinkSessionMismatch": "Votre demande de liaison a expiré ou votre session a changé. Veuillez réessayer.",
     "lodestoneMaintenanceSoon": "Une maintenance de Lodestone débutera dans {timeRemaining}.",
     "lodestoneMaintenance": "Une maintenance de Lodestone est en cours et se terminera dans environ {timeRemaining}.",
     "lodestoneMaintenanceNotUpdated": "La maintenance de Lodestone est terminée, mais XIV ToDo n'est pas encore à jour. Merci de bien vouloir patienter !",
@@ -222,6 +226,8 @@
       "connectedSince": "Lié le {date}",
       "comingSoon": "Bientôt disponible",
       "notConnected": "Non connecté",
+      "notConfigured": "Indisponible",
+      "connect": "Associer",
       "unlink": "Dissocier",
       "unlinkLastHint": "Vous devez conserver au moins un mode de connexion lié.",
       "sessionsHeading": "Sessions actives",
@@ -261,6 +267,7 @@
       "visibilityError": "Impossible de mettre à jour la visibilité.",
       "sessionRevoked": "Session révoquée.",
       "sessionRevokeError": "Impossible de révoquer la session.",
+      "providerLinked": "Compte {provider} associé.",
       "providerUnlinked": "Compte dissocié.",
       "providerUnlinkError": "Impossible de dissocier ce compte."
     }

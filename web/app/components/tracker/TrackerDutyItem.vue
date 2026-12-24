@@ -36,14 +36,14 @@ const canToggleManual = computed(
 );
 
 const statusIcon = computed(() => {
-  if (props.status === 1) return "i-lucide-badge-check";
-  if (props.status === 2) return "i-lucide-check-circle-2";
+  if (props.status === 1) return "i-fa-light-badge-check";
+  if (props.status === 2) return "i-fa-light-circle-check";
   if (props.status === -1) {
     return canToggleManual.value && isHovering.value
-      ? "i-lucide-check-circle-2"
-      : "i-lucide-help-circle";
+      ? "i-fa-light-circle-check"
+      : "i-fa-light-circle-question";
   }
-  return "i-lucide-circle";
+  return "i-fa-light-circle";
 });
 
 const statusColorClass = computed(() => {
@@ -158,13 +158,13 @@ function handleActivate() {
               v-if="props.showCharacterStatus && props.ownedMounts.has(mountId)"
               :text="t('encounters.obtained')"
             >
-              <UIcon name="i-lucide-check" class="size-3.5 text-success shrink-0" />
+              <UIcon name="i-fa-light-check" class="size-3.5 text-success shrink-0" />
             </UTooltip>
             <UTooltip
               v-else-if="props.mountsCatalog[String(mountId)]!.tradeable"
               :text="t('encounters.tradeable')"
             >
-              <UIcon name="i-lucide-coins" class="size-3.5 text-warning shrink-0" />
+              <UIcon name="i-fa-light-comments-dollar" class="size-3.5 text-warning shrink-0" />
             </UTooltip>
           </template>
           <span v-else class="text-muted">Mount #{{ mountId }}</span>
@@ -193,13 +193,13 @@ function handleActivate() {
               v-if="props.showCharacterStatus && props.ownedMinions.has(minionId)"
               :text="t('encounters.obtained')"
             >
-              <UIcon name="i-lucide-check" class="size-3.5 text-success shrink-0" />
+              <UIcon name="i-fa-light-check" class="size-3.5 text-success shrink-0" />
             </UTooltip>
             <UTooltip
               v-else-if="props.minionsCatalog[String(minionId)]!.tradeable"
               :text="t('encounters.tradeable')"
             >
-              <UIcon name="i-lucide-coins" class="size-3.5 text-warning shrink-0" />
+              <UIcon name="i-fa-light-comments-dollar" class="size-3.5 text-warning shrink-0" />
             </UTooltip>
           </template>
           <span v-else class="text-muted">Minion #{{ minionId }}</span>

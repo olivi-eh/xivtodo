@@ -21,7 +21,7 @@ function handleBackHome() {
           <template #header>
             <div class="flex items-center gap-2.5">
               <UIcon
-                :name="is404 ? 'i-lucide-compass' : 'i-lucide-alert-circle'"
+                :name="is404 ? 'i-fa-solid-compass' : 'i-fa-solid-circle-exclamation'"
                 class="size-5 text-primary shrink-0"
               />
               <h1 class="text-lg font-semibold">
@@ -36,10 +36,10 @@ function handleBackHome() {
 
           <template #footer>
             <div class="flex items-center gap-2">
-              <UButton icon="i-lucide-home" color="primary" @click="handleBackHome">
+              <UButton icon="i-fa-solid-house" color="primary" @click="handleBackHome">
                 {{ t("error.backHome") }}
               </UButton>
-              <UButton to="/help" icon="i-lucide-circle-help" color="neutral" variant="ghost">
+              <UButton to="/help" icon="i-fa-solid-circle-question" color="neutral" variant="ghost">
                 {{ t("error.openHelp") }}
               </UButton>
             </div>

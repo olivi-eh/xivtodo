@@ -21,25 +21,25 @@ const tocItems = computed(() => [
 const completionStates = computed(() => [
   {
     key: "verified",
-    icon: "i-lucide-badge-check",
+    icon: "i-fa-light-badge-check",
     colorClass: "text-success",
     description: t("help.completions.stateClearedVerified"),
   },
   {
     key: "manual",
-    icon: "i-lucide-check-circle-2",
+    icon: "i-fa-light-circle-check",
     colorClass: "text-success",
     description: t("help.completions.stateCleared"),
   },
   {
     key: "unknown",
-    icon: "i-lucide-help-circle",
+    icon: "i-fa-light-circle-question",
     colorClass: "text-muted",
     description: t("help.completions.stateUnknown"),
   },
   {
     key: "incomplete",
-    icon: "i-lucide-circle",
+    icon: "i-fa-light-circle",
     colorClass: "text-default",
     description: t("help.completions.stateNotCleared"),
   },

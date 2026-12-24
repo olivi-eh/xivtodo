@@ -6,6 +6,7 @@ import jaEncountersImg from "~/assets/screenshots/ja-encounters.png";
 import { SITE_LINKS } from "../../../shared/data/news";
 
 const { t, locale } = useI18n();
+const { configuredProviders } = useOAuthProviders();
 
 const encountersScreenshots: Record<string, string> = {
   en: enEncountersImg,
@@ -21,37 +22,37 @@ const activeEncountersScreenshot = computed(
 const features = computed(() => [
   {
     key: "encountersQuestlines",
-    icon: "i-lucide-swords",
+    icon: "i-fa-solid-swords",
     title: t("home.features.encountersQuestlines.title"),
     description: t("home.features.encountersQuestlines.description"),
   },
   {
     key: "contentCompletion",
-    icon: "i-lucide-pie-chart",
+    icon: "i-fa-solid-chart-pie",
     title: t("home.features.contentCompletion.title"),
     description: t("home.features.contentCompletion.description"),
   },
   {
     key: "dailiesWeeklies",
-    icon: "i-lucide-list-checks",
+    icon: "i-fa-solid-list-check",
     title: t("home.features.dailiesWeeklies.title"),
     description: t("home.features.dailiesWeeklies.description"),
   },
   {
     key: "altFriendly",
-    icon: "i-lucide-users",
+    icon: "i-fa-solid-users",
     title: t("home.features.altFriendly.title"),
     description: t("home.features.altFriendly.description"),
   },
   {
     key: "spoilerFree",
-    icon: "i-lucide-eye-off",
+    icon: "i-fa-solid-eye-slash",
     title: t("home.features.spoilerFree.title"),
     description: t("home.features.spoilerFree.description"),
   },
   {
     key: "customizable",
-    icon: "i-lucide-sliders-horizontal",
+    icon: "i-fa-solid-sliders",
     title: t("home.features.customizable.title"),
     description: t("home.features.customizable.description"),
   },
@@ -93,19 +94,22 @@ const features = computed(() => [
 
           <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
             <UButton
-              to="/auth/discord"
+              v-for="provider in configuredProviders"
+              :key="provider.id"
+              :to="provider.loginPath"
               external
-              icon="i-simple-icons-discord"
-              color="primary"
+              :icon="provider.icon"
+              :color="provider.id === 'discord' ? 'primary' : 'neutral'"
+              :variant="provider.id === 'discord' ? 'solid' : 'outline'"
               size="lg"
             >
-              {{ t("home.signInDiscord") }}
+              {{ t("nav.signInWith", { provider: provider.label }) }}
             </UButton>
             <UButton
               to="#features"
-              icon="i-lucide-arrow-down"
+              icon="i-fa-solid-arrow-down"
               color="neutral"
-              variant="outline"
+              variant="ghost"
               size="lg"
             >
               {{ t("home.learnMore") }}
@@ -227,7 +231,7 @@ const features = computed(() => [
                   :to="SITE_LINKS.kofi"
                   target="_blank"
                   external
-                  icon="i-lucide-heart"
+                  icon="i-fa-solid-heart"
                   color="primary"
                   size="md"
                 >

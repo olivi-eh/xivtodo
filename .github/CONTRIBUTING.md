@@ -35,4 +35,8 @@ If you want to contribute code changes:
 
 ## Development guide
 
-Please refer to the main [README.md](../README.md) for detailed prerequisites and setup instructions.
+Please refer to the main [README.md](../README.md) and [web/README.md](../web/README.md) for detailed prerequisites and setup instructions.
+
+### Icons (Font Awesome Pro fallback)
+
+Production builds bundle Font Awesome Pro 7.1 SVGs from a private repository (`web/vendor/fontawesome/`, gitignored). External contributors without access to that private repository do not need any extra setup: `web/nuxt.config.ts` automatically falls back to `@fortawesome/fontawesome-free` for solid and brand icons, while Pro-only light icons render blank in local contributor builds.

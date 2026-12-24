@@ -9,6 +9,9 @@ backend/backend-sa.json
 godestone/go.sum
 scripts/db.json
 
+# Private Font Awesome Pro SVGs (checked out locally or via CI deploy key)
+web/vendor/fontawesome/
+
 # Local env files
 .env.local
 .env.*.local

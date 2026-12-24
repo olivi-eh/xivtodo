@@ -3,7 +3,12 @@ import { applyD1Migrations, env } from "cloudflare:test";
 import { eq } from "drizzle-orm";
 import { beforeAll, describe, expect, it } from "vitest";
 import { listLinkedAccounts, patchUserSettings, unlinkOAuthAccount } from "../server/services/account";
-import { resolveOAuthUser } from "../server/utils/oauth";
+import {
+  isOAuthProvider,
+  resolveOAuthUser,
+  signLinkIntent,
+  verifyLinkIntent,
+} from "../server/utils/oauth";
 import {
   createSessionRecord,
   LAST_USED_THROTTLE_SECONDS,
@@ -151,5 +156,61 @@ describe("Auth, OAuth linking, and D1 sessions", () => {
     // Global revoke removes remaining sessions
     await revokeAllSessionsForUser(db, created.userId);
     expect(await verifySessionToken(db, s1.token, tLater)).toBeNull();
+  });
+
+  it("signs and verifies short-lived HMAC link-intent tokens and supports Google/GitHub sign-up", async () => {
+    const db = createDb(env.DB);
+    const secret = "test-session-password-at-least-32-chars-long";
+    const now = 1750000500;
+
+    expect(isOAuthProvider("discord")).toBe(true);
+    expect(isOAuthProvider("google")).toBe(true);
+    expect(isOAuthProvider("github")).toBe(true);
+    expect(isOAuthProvider("apple")).toBe(false);
+
+    // Google sign-up and subsequent GitHub link
+    const googleUser = await resolveOAuthUser(
+      db,
+      "google",
+      { providerUserId: "google-sub-123", username: "Google WoL", displayName: "Google WoL" },
+      undefined,
+      now,
+    );
+    expect(googleUser.ok).toBe(true);
+    if (!googleUser.ok) return;
+
+    const token = await signLinkIntent(
+      { userId: googleUser.userId, provider: "github", exp: now + 300 },
+      secret,
+    );
+
+    // Valid token verifies for the matching provider before expiry
+    expect(await verifyLinkIntent(token, "github", secret, now + 60)).toBe(googleUser.userId);
+
+    // Wrong provider, expired, tampered, or wrong secret all return null
+    expect(await verifyLinkIntent(token, "google", secret, now + 60)).toBeNull();
+    expect(await verifyLinkIntent(token, "github", secret, now + 300)).toBeNull();
+    expect(await verifyLinkIntent(`${token}x`, "github", secret, now + 60)).toBeNull();
+    expect(await verifyLinkIntent(token, "github", "different-secret", now + 60)).toBeNull();
+    expect(await verifyLinkIntent(undefined, "github", secret, now + 60)).toBeNull();
+
+    // Link Discord & GitHub onto the Google-created account
+    const linkGh = await resolveOAuthUser(
+      db,
+      "github",
+      { providerUserId: "gh-999", username: "ghwol", displayName: "GH WoL" },
+      googleUser.userId,
+      now + 10,
+    );
+    const linkDisc = await resolveOAuthUser(
+      db,
+      "discord",
+      { providerUserId: "disc-999", username: "discwol", displayName: "Disc WoL" },
+      googleUser.userId,
+      now + 20,
+    );
+    expect(linkGh.ok).toBe(true);
+    expect(linkDisc.ok).toBe(true);
+    expect(await listLinkedAccounts(db, googleUser.userId)).toHaveLength(3);
   });
 });

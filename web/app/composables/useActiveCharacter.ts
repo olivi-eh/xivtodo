@@ -227,7 +227,7 @@ export function useActiveCharacter() {
       const parsed = parseApiError(err, t("error.generic"));
       toast.add({
         title: parsed.message,
-        icon: "i-lucide-alert-circle",
+        icon: "i-fa-solid-circle-exclamation",
         color: "error",
       });
     }
@@ -329,7 +329,7 @@ export function useActiveCharacter() {
       }
       toast.add({
         title: parseApiError(err, t("error.generic")).message,
-        icon: "i-lucide-alert-circle",
+        icon: "i-fa-solid-circle-exclamation",
         color: "error",
       });
     }
@@ -416,7 +416,7 @@ export function useActiveCharacter() {
       }
       toast.add({
         title: parseApiError(err, t("error.generic")).message,
-        icon: "i-lucide-alert-circle",
+        icon: "i-fa-solid-circle-exclamation",
         color: "error",
       });
     }
@@ -455,7 +455,7 @@ export function useActiveCharacter() {
     } catch (err) {
       toast.add({
         title: parseApiError(err, t("error.generic")).message,
-        icon: "i-lucide-alert-circle",
+        icon: "i-fa-solid-circle-exclamation",
         color: "error",
       });
       return false;
@@ -483,7 +483,7 @@ export function useActiveCharacter() {
       }
       toast.add({
         title: parseApiError(err, t("error.generic")).message,
-        icon: "i-lucide-alert-circle",
+        icon: "i-fa-solid-circle-exclamation",
         color: "error",
       });
     }
@@ -559,7 +559,7 @@ export function useActiveCharacter() {
       }
       toast.add({
         title: parseApiError(err, t("error.generic")).message,
-        icon: "i-lucide-alert-circle",
+        icon: "i-fa-solid-circle-exclamation",
         color: "error",
       });
     }

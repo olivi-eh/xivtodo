@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { evaluateCsrfHeaders } from "../server/middleware/csrf";
+import { shouldNoIndex } from "../server/middleware/robots";
+import { buildRobotsTxt } from "../server/routes/robots.txt.get";
 import { parseDeviceLabel } from "../server/utils/crypto";
 import { PutChecklistSchema } from "../shared/schemas/checklist";
 import { PatchSettingsSchema } from "../shared/schemas/settings";
@@ -142,5 +144,18 @@ describe("Shared Zod schemas & device label parser", () => {
       ),
     ).toBe("Chrome on macOS");
     expect(parseDeviceLabel(undefined)).toBe("Unknown device");
+  });
+});
+
+describe("Staging crawl protection", () => {
+  it("disallows indexing and crawling outside production", () => {
+    expect(shouldNoIndex("staging")).toBe(true);
+    expect(shouldNoIndex("development")).toBe(true);
+    expect(shouldNoIndex(undefined)).toBe(true);
+    expect(shouldNoIndex("production")).toBe(false);
+
+    expect(buildRobotsTxt("staging")).toBe("User-agent: *\nDisallow: /\n");
+    expect(buildRobotsTxt(undefined)).toBe("User-agent: *\nDisallow: /\n");
+    expect(buildRobotsTxt("production")).toBe("User-agent: *\nAllow: /\n");
   });
 });

@@ -21,7 +21,7 @@ const trackerCards = computed(() => {
   if (hasCharacter.value) {
     items.push({
       to: "/profile",
-      icon: "i-lucide-user",
+      icon: "i-fa-solid-user",
       title: t("nav.profile"),
       description: t("home.dashboard.card.profileDesc"),
     });
@@ -29,31 +29,31 @@ const trackerCards = computed(() => {
   items.push(
     {
       to: "/encounters",
-      icon: "i-lucide-swords",
+      icon: "i-fa-solid-swords",
       title: t("nav.encounters"),
       description: t("home.dashboard.card.encountersDesc"),
     },
     {
       to: "/questlines",
-      icon: "i-lucide-scroll-text",
+      icon: "i-fa-solid-scroll",
       title: t("nav.questlines"),
       description: t("home.dashboard.card.questlinesDesc"),
     },
     {
       to: "/challenges",
-      icon: "i-lucide-trophy",
+      icon: "i-fa-solid-trophy",
       title: t("nav.challenges"),
       description: t("home.dashboard.card.challengesDesc"),
     },
     {
       to: "/checklist",
-      icon: "i-lucide-list-checks",
+      icon: "i-fa-solid-list-check",
       title: t("nav.checklist"),
       description: t("home.dashboard.card.checklistDesc"),
     },
     {
       to: "/settings",
-      icon: "i-lucide-settings",
+      icon: "i-fa-solid-gear",
       title: t("nav.settings"),
       description: t("home.dashboard.card.settingsDesc"),
     },
@@ -78,7 +78,7 @@ const trackerCards = computed(() => {
       <div class="flex flex-wrap items-center gap-2">
         <UButton
           to="/settings"
-          icon="i-lucide-users"
+          icon="i-fa-solid-users"
           color="neutral"
           variant="outline"
           size="sm"
@@ -100,7 +100,7 @@ const trackerCards = computed(() => {
             class="ring-2 ring-primary/40"
           />
           <div v-else class="size-14 rounded-full bg-elevated border border-default flex items-center justify-center shrink-0">
-            <UIcon name="i-lucide-user" class="size-7 text-muted" />
+            <UIcon name="i-fa-solid-user" class="size-7 text-muted" />
           </div>
 
           <div class="space-y-1 min-w-0">
@@ -133,7 +133,7 @@ const trackerCards = computed(() => {
                 color="warning"
                 variant="subtle"
                 size="xs"
-                icon="i-lucide-lock"
+                icon="i-fa-solid-lock"
               >
                 {{ t("home.dashboard.achievementsPrivate") }}
               </UBadge>
@@ -142,14 +142,14 @@ const trackerCards = computed(() => {
                 color="info"
                 variant="subtle"
                 size="xs"
-                icon="i-lucide-refresh-cw"
+                icon="i-fa-solid-arrows-rotate"
               >
                 {{ t("home.dashboard.dataStale") }}
               </UBadge>
               <UButton
                 v-if="activeCharacter.isPublic"
                 :to="`/character/${activeCharacter.lodestoneId}`"
-                icon="i-lucide-globe"
+                icon="i-fa-solid-globe"
                 color="primary"
                 variant="link"
                 size="xs"
@@ -196,10 +196,10 @@ const trackerCards = computed(() => {
             {{ t("home.dashboard.noCharactersDescription") }}
           </p>
           <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 pt-1">
-            <UButton to="/settings" icon="i-lucide-user-plus" color="primary">
+            <UButton to="/settings" icon="i-fa-solid-user-plus" color="primary">
               {{ t("home.dashboard.addCharacter") }}
             </UButton>
-            <UButton to="/help" icon="i-lucide-circle-help" color="neutral" variant="outline">
+            <UButton to="/help" icon="i-fa-solid-circle-question" color="neutral" variant="outline">
               {{ t("home.dashboard.readHelp") }}
             </UButton>
           </div>
@@ -224,7 +224,7 @@ const trackerCards = computed(() => {
               <UIcon :name="card.icon" class="size-5" />
             </div>
             <UIcon
-              name="i-lucide-arrow-right"
+              name="i-fa-solid-arrow-right"
               class="size-4 text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-primary"
             />
           </div>
@@ -248,7 +248,7 @@ const trackerCards = computed(() => {
           <div class="flex items-start justify-between gap-4">
             <div class="space-y-1 min-w-0">
               <div class="flex items-center gap-2 text-xs text-primary font-medium">
-                <UIcon name="i-lucide-hourglass" class="size-4" />
+                <UIcon name="i-fa-solid-hourglass-clock" class="size-4" />
                 <span>{{ t("countdowns.title") }}</span>
               </div>
               <p class="font-semibold text-highlighted">
@@ -262,7 +262,7 @@ const trackerCards = computed(() => {
               color="neutral"
               variant="ghost"
               size="xs"
-              trailing-icon="i-lucide-chevron-right"
+              trailing-icon="i-fa-solid-chevron-right"
               @click="openCountdowns"
             >
               {{ t("home.dashboard.viewAllCountdowns") }}
@@ -274,7 +274,7 @@ const trackerCards = computed(() => {
           <div class="flex items-start justify-between gap-4">
             <div class="space-y-1 min-w-0">
               <div class="flex items-center gap-2 text-xs text-primary font-medium">
-                <UIcon name="i-lucide-newspaper" class="size-4" />
+                <UIcon name="i-fa-solid-newspaper" class="size-4" />
                 <span>{{ t("news.title") }}</span>
               </div>
               <p class="font-semibold text-highlighted truncate">
@@ -288,7 +288,7 @@ const trackerCards = computed(() => {
               color="neutral"
               variant="ghost"
               size="xs"
-              trailing-icon="i-lucide-chevron-right"
+              trailing-icon="i-fa-solid-chevron-right"
               @click="openNews"
             >
               {{ t("home.dashboard.viewAllNews") }}

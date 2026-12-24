@@ -22,6 +22,8 @@
     "translateFeedback": "Help translate on Crowdin",
     "theme": "Switch color theme",
     "signIn": "Sign in with Discord",
+    "signInGeneric": "Sign in",
+    "signInWith": "Sign in with {provider}",
     "signOut": "Sign out",
     "activeCharacter": "Active character",
     "settingsAndCharacters": "Settings & characters",
@@ -41,6 +43,8 @@
   "banners": {
     "authAccountLinked": "That provider account is already linked to another XIV ToDo account.",
     "authDiscordFailed": "XIV ToDo was unable to complete Discord sign-in. Please try again in a moment.",
+    "authOAuthFailed": "XIV ToDo was unable to complete sign-in. Please try again in a moment.",
+    "authLinkSessionMismatch": "Your linking request expired or your session changed. Please try connecting the account again.",
     "lodestoneMaintenanceSoon": "An upcoming Lodestone maintenance is starting in {timeRemaining}.",
     "lodestoneMaintenance": "There is currently a Lodestone maintenance ending in approximately {timeRemaining}.",
     "lodestoneMaintenanceNotUpdated": "Lodestone maintenance has ended, but XIV ToDo is not yet fully updated. Thank you for your patience!",
@@ -222,6 +226,8 @@
       "connectedSince": "Linked {date}",
       "comingSoon": "Coming soon",
       "notConnected": "Not connected",
+      "notConfigured": "Unavailable",
+      "connect": "Connect",
       "unlink": "Unlink",
       "unlinkLastHint": "You must keep at least one sign-in provider linked.",
       "sessionsHeading": "Active sessions",
@@ -261,6 +267,7 @@
       "visibilityError": "Could not update public profile visibility.",
       "sessionRevoked": "Session revoked.",
       "sessionRevokeError": "Could not revoke session.",
+      "providerLinked": "{provider} account connected.",
       "providerUnlinked": "Account unlinked.",
       "providerUnlinkError": "Could not unlink provider."
     }

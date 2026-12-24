@@ -6,7 +6,6 @@ import {
   LodestoneFetchError,
   LodestoneMaintenanceError,
 } from "../src/core/types.js";
-import worker from "../src/index.js";
 import { runCanary } from "../src/worker/canary.js";
 import { handleScrapeQueue } from "../src/worker/queue.js";
 import { MemoryScrapeStorage } from "../src/worker/storage.js";
@@ -164,36 +163,13 @@ describe("LitestoneScraper end-to-end (mocked Lodestone inside workerd)", () => 
   });
 });
 
-describe("Worker HTTP isolation & spike auth", () => {
-  it("returns 404 on production fetch() when SPIKE_MODE is false", async () => {
-    const res = await SELF.fetch("https://litestone.local/spike?id=39761778");
-    expect(res.status).toBe(404);
-  });
+describe("Worker HTTP isolation", () => {
+  it("always returns 404 on fetch() because the scraper has no public HTTP surface", async () => {
+    const rootRes = await SELF.fetch("https://litestone.local/");
+    expect(rootRes.status).toBe(404);
 
-  it("enforces Bearer SPIKE_TOKEN in spike mode", async () => {
-    const spikeEnvNoSecret: Env = { ...env, SPIKE_MODE: "true", SPIKE_TOKEN: undefined };
-    const noSecretRes = await worker.fetch(new Request("https://spike.local/spike?id=39761778"), spikeEnvNoSecret);
-    expect(noSecretRes.status).toBe(503);
-
-    const spikeEnv: Env = { ...env, SPIKE_MODE: "true", SPIKE_TOKEN: "super-secret-token" };
-    const missingAuth = await worker.fetch(new Request("https://spike.local/spike?id=39761778"), spikeEnv);
-    expect(missingAuth.status).toBe(401);
-
-    const wrongAuth = await worker.fetch(
-      new Request("https://spike.local/spike?id=39761778", {
-        headers: { Authorization: "Bearer wrong-token" },
-      }),
-      spikeEnv,
-    );
-    expect(wrongAuth.status).toBe(401);
-
-    const badId = await worker.fetch(
-      new Request("https://spike.local/spike?id=abc", {
-        headers: { Authorization: "Bearer super-secret-token" },
-      }),
-      spikeEnv,
-    );
-    expect(badId.status).toBe(400);
+    const spikeRes = await SELF.fetch("https://litestone.local/spike?id=39761778");
+    expect(spikeRes.status).toBe(404);
   });
 });
 

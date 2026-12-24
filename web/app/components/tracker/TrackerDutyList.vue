@@ -136,7 +136,7 @@ const visibleRows = computed(() => {
     </ul>
 
     <div v-else class="px-3.5 py-4 text-xs text-muted flex items-center gap-2">
-      <UIcon name="i-lucide-check-circle-2" class="size-4 text-primary shrink-0" />
+      <UIcon name="i-fa-solid-circle-check" class="size-4 text-primary shrink-0" />
       <span>{{ t("encounters.allCleared") }}</span>
     </div>
   </UCard>

@@ -1,8 +1,17 @@
-import { characterCollections, characters, createDb, scrapeJobs } from "@xivtodo/db";
+import {
+  characterCollections,
+  characters,
+  createDb,
+  DEFAULT_USER_SETTINGS,
+  scrapeJobs,
+  sessions,
+  users,
+} from "@xivtodo/db";
 import { applyD1Migrations, env } from "cloudflare:test";
 import { eq } from "drizzle-orm";
 import { beforeAll, describe, expect, it } from "vitest";
 import type { CharacterScrapeResult } from "../src/core/types.js";
+import { runHousekeeping } from "../src/worker/housekeeping.js";
 import { D1ScrapeStorage } from "../src/worker/storage.js";
 
 function makeSampleResult(overrides?: Partial<CharacterScrapeResult>): CharacterScrapeResult {
@@ -150,5 +159,110 @@ describe("D1ScrapeStorage", () => {
       .from(characters)
       .where(eq(characters.lodestoneId, 99999999));
     expect(invalidChar?.isInvalid).toBe(true);
+  });
+
+  it("prunes expired sessions, fails stuck jobs, and deletes old terminal jobs in runHousekeeping", async () => {
+    const d1 = env.DB!;
+    const db = createDb(d1);
+    const now = 1_800_000_000;
+    const userId = "00000000-0000-4000-8000-000000000099";
+
+    await db.insert(users).values({
+      id: userId,
+      displayName: "Housekeeping User",
+      claimCode: "xivtodo-housekeep",
+      settings: DEFAULT_USER_SETTINGS,
+      createdAt: now - 100_000,
+      updatedAt: now - 100_000,
+    });
+
+    await db.insert(sessions).values([
+      {
+        idHash: "expired-session-hash",
+        userId,
+        deviceLabel: "Old Browser",
+        lastUsedAt: now - 10_000,
+        expiresAt: now - 60,
+        createdAt: now - 20_000,
+      },
+      {
+        idHash: "active-session-hash",
+        userId,
+        deviceLabel: "Current Browser",
+        lastUsedAt: now - 60,
+        expiresAt: now + 86400,
+        createdAt: now - 120,
+      },
+    ]);
+
+    await db.insert(scrapeJobs).values([
+      {
+        id: "job-stuck-running",
+        lodestoneId: 1001,
+        mode: "full",
+        status: "running",
+        createdAt: now - 7200,
+        updatedAt: now - 3700,
+      },
+      {
+        id: "job-fresh-queued",
+        lodestoneId: 1002,
+        mode: "full",
+        status: "queued",
+        createdAt: now - 300,
+        updatedAt: now - 300,
+      },
+      {
+        id: "job-old-done",
+        lodestoneId: 1003,
+        mode: "full",
+        status: "done",
+        createdAt: now - 31 * 86400,
+        updatedAt: now - 31 * 86400,
+        completedAt: now - 31 * 86400,
+      },
+      {
+        id: "job-recent-done",
+        lodestoneId: 1004,
+        mode: "full",
+        status: "done",
+        createdAt: now - 2 * 86400,
+        updatedAt: now - 2 * 86400,
+        completedAt: now - 2 * 86400,
+      },
+    ]);
+
+    const report = await runHousekeeping({ DB: d1 }, now);
+    expect(report.skipped).toBe(false);
+    expect(report.expiredSessionsDeleted).toBe(1);
+    expect(report.stuckJobsFailed).toBe(1);
+    expect(report.oldJobsDeleted).toBe(1);
+
+    expect(
+      await db.select().from(sessions).where(eq(sessions.idHash, "expired-session-hash")),
+    ).toHaveLength(0);
+    expect(
+      await db.select().from(sessions).where(eq(sessions.idHash, "active-session-hash")),
+    ).toHaveLength(1);
+
+    const [stuckAfter] = await db
+      .select()
+      .from(scrapeJobs)
+      .where(eq(scrapeJobs.id, "job-stuck-running"));
+    expect(stuckAfter?.status).toBe("failed");
+    expect(stuckAfter?.errorCode).toBe("WORKFLOW_TIMEOUT");
+
+    const [freshAfter] = await db
+      .select()
+      .from(scrapeJobs)
+      .where(eq(scrapeJobs.id, "job-fresh-queued"));
+    expect(freshAfter?.status).toBe("queued");
+
+    expect(await db.select().from(scrapeJobs).where(eq(scrapeJobs.id, "job-old-done"))).toHaveLength(
+      0,
+    );
+    expect(
+      await db.select().from(scrapeJobs).where(eq(scrapeJobs.id, "job-recent-done")),
+    ).toHaveLength(1);
   });
 });

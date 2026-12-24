@@ -31,6 +31,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Checkout Font Awesome Pro SVGs
+        uses: actions/checkout@v7
+        with:
+          repository: olivi-eh/fa-pro
+          ssh-key: ${{ secrets.FONTAWESOME_DEPLOY_KEY }}
+          path: web/vendor/fontawesome
+
+      - name: Verify Font Awesome Pro SVGs present
+        run: test -d web/vendor/fontawesome/svgs-full/solid && test -d web/vendor/fontawesome/svgs-full/light && test -d web/vendor/fontawesome/svgs-full/brands
+
       - name: Setup Node
         uses: actions/setup-node@v7
         with:

@@ -78,10 +78,10 @@ const activeTab = computed<string>({
 });
 
 const tabItems = computed<TabsItem[]>(() => [
-  { label: t("nav.profile"), icon: "i-lucide-user", value: "overview", slot: "overview" },
-  { label: t("nav.encounters"), icon: "i-lucide-swords", value: "encounters", slot: "encounters" },
-  { label: t("nav.questlines"), icon: "i-lucide-scroll-text", value: "questlines", slot: "questlines" },
-  { label: t("nav.challenges"), icon: "i-lucide-trophy", value: "challenges", slot: "challenges" },
+  { label: t("nav.profile"), icon: "i-fa-solid-user", value: "overview", slot: "overview" },
+  { label: t("nav.encounters"), icon: "i-fa-solid-swords", value: "encounters", slot: "encounters" },
+  { label: t("nav.questlines"), icon: "i-fa-solid-scroll", value: "questlines", slot: "questlines" },
+  { label: t("nav.challenges"), icon: "i-fa-solid-trophy", value: "challenges", slot: "challenges" },
 ]);
 
 const achievementsSet = computed<Set<number>>(() => {
@@ -143,7 +143,7 @@ useSeoMeta({
     <UAlert
       color="primary"
       variant="subtle"
-      icon="i-lucide-globe"
+      icon="i-fa-solid-globe"
       :description="t('character.sharedBanner')"
       :actions="[
         {
@@ -189,7 +189,7 @@ useSeoMeta({
         :to="lodestoneUrl"
         target="_blank"
         external
-        icon="i-lucide-external-link"
+        icon="i-fa-solid-arrow-up-right-from-square"
         color="neutral"
         variant="outline"
         size="sm"
@@ -225,7 +225,7 @@ useSeoMeta({
               :color="showMounts ? 'primary' : 'neutral'"
               :variant="showMounts ? 'solid' : 'outline'"
               size="sm"
-              icon="i-lucide-sparkles"
+              icon="i-fa-solid-horse-saddle"
               :loading="loadingMounts"
               :aria-pressed="showMounts"
               @click="toggleMountsFilter"
@@ -236,7 +236,7 @@ useSeoMeta({
               :color="showMinions ? 'primary' : 'neutral'"
               :variant="showMinions ? 'solid' : 'outline'"
               size="sm"
-              icon="i-lucide-paw-print"
+              icon="i-fa-solid-cat-space"
               :loading="loadingMinions"
               :aria-pressed="showMinions"
               @click="toggleMinionsFilter"

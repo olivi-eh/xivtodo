@@ -170,7 +170,7 @@ useSeoMeta({
           :color="customizing ? 'primary' : 'neutral'"
           :variant="customizing ? 'solid' : 'outline'"
           size="sm"
-          icon="i-lucide-pencil-line"
+          icon="i-fa-solid-pen-to-square"
           :aria-pressed="customizing"
           @click="customizing = !customizing"
         >
@@ -223,7 +223,7 @@ useSeoMeta({
                   size="sm"
                   color="primary"
                   variant="soft"
-                  icon="i-lucide-plus"
+                  icon="i-fa-solid-plus"
                   :loading="addingKind === 'weekly'"
                   :disabled="!customWeekly.trim() || weeklies.length >= MAX_CHECKLIST_ITEMS_PER_KIND"
                 >
@@ -288,7 +288,7 @@ useSeoMeta({
                   size="sm"
                   color="primary"
                   variant="soft"
-                  icon="i-lucide-plus"
+                  icon="i-fa-solid-plus"
                   :loading="addingKind === 'daily'"
                   :disabled="!customDaily.trim() || dailies.length >= MAX_CHECKLIST_ITEMS_PER_KIND"
                 >
@@ -350,7 +350,7 @@ useSeoMeta({
                 size="sm"
                 color="primary"
                 variant="soft"
-                icon="i-lucide-plus"
+                icon="i-fa-solid-plus"
                 :loading="addingKind === 'adhoc'"
                 :disabled="!customAdhoc.trim() || adhocs.length >= MAX_CHECKLIST_ITEMS_PER_KIND"
               >

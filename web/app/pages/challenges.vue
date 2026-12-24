@@ -63,7 +63,7 @@ useSeoMeta({
             v-if="autoRefreshing || detail?.activeScrapeJob"
             color="primary"
             variant="subtle"
-            icon="i-lucide-loader-circle"
+            icon="i-fa-solid-circle-notch"
           >
             {{ t("settings.characters.syncing") }}
           </UBadge>
@@ -72,7 +72,7 @@ useSeoMeta({
             :color="hideCleared ? 'primary' : 'neutral'"
             :variant="hideCleared ? 'solid' : 'outline'"
             size="sm"
-            :icon="hideCleared ? 'i-lucide-eye-off' : 'i-lucide-filter'"
+            :icon="hideCleared ? 'i-fa-solid-eye-slash' : 'i-fa-solid-filter'"
             :aria-pressed="hideCleared"
             @click="hideCleared = !hideCleared"
           >

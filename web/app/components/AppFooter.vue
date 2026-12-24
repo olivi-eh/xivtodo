@@ -60,7 +60,7 @@ const buildDate = computed(() => runtimeConfig.public.buildDate || "");
           rel="noopener noreferrer"
           class="inline-flex items-center gap-1 hover:text-default transition-colors"
         >
-          <UIcon name="i-simple-icons-discord" class="size-3.5" />
+          <UIcon name="i-fa-brands-discord" class="size-3.5" />
           <span>{{ t("footer.discord") }}</span>
         </a>
         <a
@@ -69,7 +69,7 @@ const buildDate = computed(() => runtimeConfig.public.buildDate || "");
           rel="noopener noreferrer"
           class="inline-flex items-center gap-1 hover:text-default transition-colors"
         >
-          <UIcon name="i-simple-icons-github" class="size-3.5" />
+          <UIcon name="i-fa-brands-github" class="size-3.5" />
           <span>{{ t("footer.github") }}</span>
         </a>
         <a
@@ -78,7 +78,7 @@ const buildDate = computed(() => runtimeConfig.public.buildDate || "");
           rel="noopener noreferrer"
           class="inline-flex items-center gap-1 hover:text-default transition-colors"
         >
-          <UIcon name="i-simple-icons-bluesky" class="size-3.5" />
+          <UIcon name="i-fa-brands-bluesky" class="size-3.5" />
           <span>{{ t("footer.bluesky") }}</span>
         </a>
       </nav>
@@ -87,7 +87,7 @@ const buildDate = computed(() => runtimeConfig.public.buildDate || "");
         :to="SITE_LINKS.kofi"
         target="_blank"
         external
-        icon="i-lucide-heart"
+        icon="i-fa-solid-heart"
         color="primary"
         variant="link"
         size="xs"
