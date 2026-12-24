@@ -85,8 +85,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Check Font Awesome Pro key
+        id: fa_key
+        env:
+          FA_KEY: ${{ secrets.FONTAWESOME_DEPLOY_KEY }}
+        run: echo "available=$([ -n "$FA_KEY" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
       - name: Checkout Font Awesome Pro SVGs
-        if: ${{ secrets.FONTAWESOME_DEPLOY_KEY != '' }}
+        if: steps.fa_key.outputs.available == 'true'
         uses: actions/checkout@v7
         with:
           repository: olivi-eh/fa-pro
