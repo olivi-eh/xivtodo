@@ -1,0 +1,71 @@
+name: Deploy staging
+
+on:
+  push:
+    branches:
+      - v2
+    paths:
+      - "package.json"
+      - "package-lock.json"
+      - "packages/db/**"
+      - "litestone/**"
+      - "web/**"
+      - ".github/workflows/deploy-staging.yaml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-staging
+  cancel-in-progress: false
+
+jobs:
+  deploy-staging:
+    name: Migrate D1 and deploy staging Workers
+    runs-on: ubuntu-latest
+    environment:
+      name: staging
+      url: https://staging.xivtodo.com
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: web/.nvmrc
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install workspace packages
+        run: npm ci
+
+      - name: Verify before deploy
+        run: |
+          npm run cf-typegen
+          npm run typecheck
+          npm run lint
+          npm run test
+          npm run build
+
+      - name: Apply staging D1 migrations
+        working-directory: web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler d1 migrations apply xivtodo-staging --env staging --remote
+
+      - name: Deploy litestone staging Worker
+        working-directory: litestone
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npm run deploy:staging
+
+      - name: Deploy web staging Worker
+        working-directory: web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler deploy --env staging

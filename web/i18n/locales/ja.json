@@ -1,0 +1,36 @@
+{
+  "app": {
+    "name": "XIV ToDo",
+    "description": "ファイナルファンタジーXIV向けのダッシュボード、チェックリスト、進捗トラッカー。"
+  },
+  "nav": {
+    "home": "ホーム",
+    "signIn": "Discordでログイン",
+    "signOut": "ログアウト",
+    "language": "言語"
+  },
+  "home": {
+    "welcome": "Cloudflare Workers上で動作するNuxt 4とNuxt UI v4。",
+    "workerStatus": "Workerステータス",
+    "online": "オンライン",
+    "unavailable": "利用不可",
+    "environment": "環境",
+    "serverTime": "サーバー時刻",
+    "refreshStatus": "更新",
+    "signedInAs": "{name} としてログイン中",
+    "trackedCharacters": "登録キャラクター: {count}"
+  },
+  "character": {
+    "notFoundTitle": "キャラクターが見つかりません",
+    "notFoundDescription": "このキャラクターは非公開か、公開プロフィールが有効になっていません。",
+    "publicBadge": "公開プロフィール",
+    "mounts": "マウント",
+    "minions": "ミニオン",
+    "achievements": "アチーブメント"
+  },
+  "error": {
+    "notFound": "ページが見つかりません",
+    "generic": "エラーが発生しました",
+    "backHome": "ホームへ戻る"
+  }
+}

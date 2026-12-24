@@ -133,7 +133,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v7
         with:
-          node-version: "24"
+          node-version-file: litestone/.nvmrc
           cache: npm
           cache-dependency-path: litestone/package-lock.json
 

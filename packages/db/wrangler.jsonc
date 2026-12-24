@@ -1,0 +1,13 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "xivtodo-db-test",
+  "compatibility_date": "2026-12-24",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "xivtodo-db-test",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

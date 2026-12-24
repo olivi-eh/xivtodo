@@ -14,18 +14,20 @@
     "data:bootstrap": "tsx scripts/bootstrap-data.ts",
     "data:refresh": "tsx scripts/bootstrap-data.ts --remote",
     "deploy:spike": "wrangler deploy --env spike",
-    "deploy": "wrangler deploy --env=\"\""
+    "deploy:staging": "wrangler deploy --env staging"
   },
   "dependencies": {
+    "@xivtodo/db": "*",
+    "drizzle-orm": "^0.45.1",
     "linkedom": "^0.18.12",
     "zod": "^4.5.0"
   },
   "devDependencies": {
     "@cloudflare/vitest-plugin": "^1.0.0",
-    "@types/node": "^24.0.0",
+    "@types/node": "^26.0.0",
     "tsx": "^4.20.0",
-    "typescript": "^5.9.0",
-    "vitest": "^4.0.0",
-    "wrangler": "^4.0.0"
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
   }
 }

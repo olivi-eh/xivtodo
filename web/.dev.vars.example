@@ -1,0 +1,8 @@
+# Copy to .dev.vars for local development (gitignored).
+# Generate a 32+ char session password with: openssl rand -base64 32
+NUXT_SESSION_PASSWORD="replace-with-a-random-string-at-least-32-characters-long"
+
+# Discord OAuth app credentials (can reuse v1 app; add http://localhost:3000/auth/discord
+# and https://staging.xivtodo.com/auth/discord in the Discord Developer Portal OAuth2 Redirects)
+NUXT_OAUTH_DISCORD_CLIENT_ID=""
+NUXT_OAUTH_DISCORD_CLIENT_SECRET=""

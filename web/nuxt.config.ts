@@ -1,27 +1,58 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { Nitro, NitroConfig } from "nitropack/types";
-
-// Nuxt 4.4.5's @nuxt/schema resolves nitro config/instance via NitroTypes,
-// while @nuxt/nitro-server@4.4.5 still augments ConfigSchema directly.
-declare module "@nuxt/schema" {
-  interface NitroTypes {
-    config: NitroConfig;
-    instance: Nitro;
-  }
-}
 
 export default defineNuxtConfig({
   compatibilityDate: "2026-12-24",
   telemetry: false,
   devtools: { enabled: true },
 
-  modules: ["@nuxt/ui", "nuxt-security"],
+  modules: ["@nuxt/ui", "@nuxtjs/i18n", "@nuxt/eslint", "nuxt-security", "nuxt-auth-utils"],
 
   css: ["~/assets/css/main.css"],
 
   typescript: {
     strict: true,
+  },
+
+  i18n: {
+    strategy: "no_prefix",
+    defaultLocale: "en",
+    langDir: "locales",
+    locales: [
+      { code: "en", language: "en-US", name: "English", file: "en.json" },
+      { code: "fr", language: "fr-FR", name: "Français", file: "fr.json" },
+      { code: "de", language: "de-DE", name: "Deutsch", file: "de.json" },
+      { code: "ja", language: "ja-JP", name: "日本語", file: "ja.json" },
+    ],
+    detectBrowserLanguage: {
+      useCookie: true,
+      cookieKey: "xivtodo_locale",
+      fallbackLocale: "en",
+    },
+  },
+
+  runtimeConfig: {
+    session: {
+      password: "",
+      maxAge: 60 * 60 * 24 * 90, // 90-day rolling session window
+      cookie: {
+        httpOnly: true,
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
+        path: "/",
+      },
+    },
+    oauth: {
+      discord: {
+        clientId: "",
+        clientSecret: "",
+      },
+    },
+  },
+
+  routeRules: {
+    "/api/**": { headers: { "Cache-Control": "no-store" } },
+    "/auth/**": { headers: { "Cache-Control": "no-store" } },
   },
 
   icon: {
@@ -43,6 +74,19 @@ export default defineNuxtConfig({
 
   security: {
     nonce: true,
+    // Same-origin full-stack app: disable default wildcard Access-Control-Allow-Origin header
+    corsHandler: false,
+    // Rate limiting is enforced via Cloudflare Workers Rate Limiting bindings, not per-isolate LRU
+    rateLimiter: false,
+    // Keep structured JSON server logs intact for Cloudflare Workers Logs
+    removeLoggers: false,
+    // Input validation is handled via strict Zod schemas and Vue escaping (avoids false positives on FFXIV text)
+    xssValidator: false,
+    requestSizeLimiter: {
+      maxRequestSizeInBytes: 262144, // 256 KiB
+      maxUploadFileRequestInBytes: 262144,
+      throwError: true,
+    },
     ssg: {
       meta: true,
       hashScripts: true,
@@ -55,7 +99,7 @@ export default defineNuxtConfig({
         "font-src": ["'self'", "data:"],
         "form-action": ["'self'"],
         "frame-ancestors": ["'none'"],
-        "img-src": ["'self'", "data:"],
+        "img-src": ["'self'", "data:", "https://img2.finalfantasyxiv.com"],
         "object-src": ["'none'"],
         "connect-src": ["'self'"],
         "style-src": ["'self'", "'unsafe-inline'"],
