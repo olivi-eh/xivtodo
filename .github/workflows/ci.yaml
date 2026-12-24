@@ -5,17 +5,18 @@ on:
   push:
     branches:
       - main
+      - v2
 
 permissions:
   contents: read
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' && github.ref != 'refs/heads/v2' }}
 
 jobs:
   frontend:
-    name: Frontend
+    name: Frontend (v1)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -44,7 +45,7 @@ jobs:
         run: npm run build
 
   backend:
-    name: Backend
+    name: Backend (v1)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -76,3 +77,32 @@ jobs:
 
       - name: Build
         run: go build ./...
+
+  v2:
+    name: Web, DB, and Litestone (v2)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: web/.nvmrc
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install workspace packages
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint web
+        run: npm run lint
+
+      - name: Test all workspaces
+        run: npm run test
+
+      - name: Build web
+        run: npm run build

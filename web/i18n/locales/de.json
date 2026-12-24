@@ -1,0 +1,36 @@
+{
+  "app": {
+    "name": "XIV ToDo",
+    "description": "Dashboards, Checklisten und Fortschrittstracker für Final Fantasy XIV."
+  },
+  "nav": {
+    "home": "Startseite",
+    "signIn": "Mit Discord anmelden",
+    "signOut": "Abmelden",
+    "language": "Sprache"
+  },
+  "home": {
+    "welcome": "Nuxt 4 und Nuxt UI v4 auf Cloudflare Workers.",
+    "workerStatus": "Worker-Status",
+    "online": "Online",
+    "unavailable": "Nicht verfügbar",
+    "environment": "Umgebung",
+    "serverTime": "Serverzeit",
+    "refreshStatus": "Status aktualisieren",
+    "signedInAs": "Angemeldet als {name}",
+    "trackedCharacters": "{count} verfolgte(r) Charakter(e)"
+  },
+  "character": {
+    "notFoundTitle": "Charakter nicht gefunden",
+    "notFoundDescription": "Dieser Charakter ist privat oder hat kein öffentliches Profil aktiviert.",
+    "publicBadge": "Öffentliches Profil",
+    "mounts": "Reittiere",
+    "minions": "Begleiter",
+    "achievements": "Errungenschaften"
+  },
+  "error": {
+    "notFound": "Seite nicht gefunden",
+    "generic": "Etwas ist schiefgelaufen",
+    "backHome": "Zur Startseite"
+  }
+}

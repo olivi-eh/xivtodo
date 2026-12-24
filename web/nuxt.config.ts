@@ -6,12 +6,29 @@ export default defineNuxtConfig({
   telemetry: false,
   devtools: { enabled: true },
 
-  modules: ["@nuxt/ui", "nuxt-security", "nuxt-auth-utils"],
+  modules: ["@nuxt/ui", "@nuxtjs/i18n", "@nuxt/eslint", "nuxt-security", "nuxt-auth-utils"],
 
   css: ["~/assets/css/main.css"],
 
   typescript: {
     strict: true,
+  },
+
+  i18n: {
+    strategy: "no_prefix",
+    defaultLocale: "en",
+    langDir: "locales",
+    locales: [
+      { code: "en", language: "en-US", name: "English", file: "en.json" },
+      { code: "fr", language: "fr-FR", name: "Français", file: "fr.json" },
+      { code: "de", language: "de-DE", name: "Deutsch", file: "de.json" },
+      { code: "ja", language: "ja-JP", name: "日本語", file: "ja.json" },
+    ],
+    detectBrowserLanguage: {
+      useCookie: true,
+      cookieKey: "xivtodo_locale",
+      fallbackLocale: "en",
+    },
   },
 
   runtimeConfig: {
