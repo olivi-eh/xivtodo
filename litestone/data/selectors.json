@@ -1,0 +1,56 @@
+{
+  "userAgents": {
+    "desktop": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "mobile": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36"
+  },
+  "paths": {
+    "profile": "/lodestone/character/{id}/",
+    "achievements": "/lodestone/character/{id}/achievement/",
+    "achievementsPage": "/lodestone/character/{id}/achievement/?page={page}",
+    "mounts": "/lodestone/character/{id}/mount/",
+    "minions": "/lodestone/character/{id}/minion/"
+  },
+  "profile": {
+    "name": ".frame__chara__name",
+    "world": ".frame__chara__world",
+    "avatar": ".frame__chara__face img",
+    "portraitLink": ".character__detail__image a",
+    "portraitImg": ".character__detail__image img",
+    "bio": ".character__selfintroduction",
+    "activeClassJobMarker": ".character__class_icon",
+    "profileBlock": ".character-block",
+    "profileBlockTitle": ".character-block__title",
+    "profileBlockName": ".character-block__name",
+    "profileBlockBirth": ".character-block__birth",
+    "freeCompanyLink": ".character__freecompany__name h4 a",
+    "jobLevelItem": ".character__level__list li",
+    "worldRegex": "^(.+?)\\s*\\[(.+?)\\]$",
+    "freeCompanyIdRegex": "/freecompany/(\\d+)/"
+  },
+  "achievements": {
+    "privateMarker": ".parts__zero",
+    "totalCount": ".parts__total",
+    "totalPoints": ".achievement__point",
+    "pagerCurrent": ".btn__pager__current",
+    "entry": "a.entry__achievement",
+    "timeScript": ".entry__activity__time script",
+    "detailIdRegex": "/achievement/detail/(\\d+)/",
+    "strftimeRegex": "ldst_strftime\\((\\d+),",
+    "totalCountRegex": "(\\d[\\d,]*)\\s*Total",
+    "pagerRegex": "Page\\s+\\d+\\s+of\\s+(\\d+)"
+  },
+  "mounts": {
+    "container": ".mount__list",
+    "total": ".minion__sort__total",
+    "name": ".mount__name",
+    "emptyMarker": ".parts__zero",
+    "totalRegex": "Total:\\s*(\\d[\\d,]*)"
+  },
+  "minions": {
+    "container": ".minion__list",
+    "total": ".minion__sort__total",
+    "name": ".minion__name",
+    "emptyMarker": ".parts__zero",
+    "totalRegex": "Total:\\s*(\\d[\\d,]*)"
+  }
+}

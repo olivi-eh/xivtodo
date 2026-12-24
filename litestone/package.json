@@ -1,0 +1,31 @@
+{
+  "name": "litestone",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Lightweight Cloudflare Workers TypeScript Lodestone scraper for XIV ToDo",
+  "scripts": {
+    "dev": "wrangler dev",
+    "dev:spike": "wrangler dev --env spike",
+    "cf-typegen": "wrangler types",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "data:bootstrap": "tsx scripts/bootstrap-data.ts",
+    "data:refresh": "tsx scripts/bootstrap-data.ts --remote",
+    "deploy:spike": "wrangler deploy --env spike",
+    "deploy": "wrangler deploy --env=\"\""
+  },
+  "dependencies": {
+    "linkedom": "^0.18.12",
+    "zod": "^4.5.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.0.0",
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vitest": "^4.0.0",
+    "wrangler": "^4.0.0"
+  }
+}

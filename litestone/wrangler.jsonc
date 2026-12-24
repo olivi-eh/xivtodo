@@ -1,0 +1,87 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "litestone",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-24",
+  "compatibility_flags": ["nodejs_compat"],
+  // Production scraper is private: no public *.workers.dev or preview URLs
+  "workers_dev": false,
+  "preview_urls": false,
+  "limits": {
+    "cpu_ms": 300000,
+    "subrequests": 10000
+  },
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.1
+    }
+  },
+  "vars": {
+    "LODESTONE_BASE_URL": "https://na.finalfantasyxiv.com",
+    "CANARY_CHARACTER_ID": "39761778",
+    "SPIKE_MODE": "false",
+    "ACHIEVEMENT_CONCURRENCY": "2",
+    "BATCH_DELAY_MS": "250"
+  },
+  "queues": {
+    "consumers": [
+      {
+        "queue": "litestone-scrape-jobs",
+        "max_batch_size": 1,
+        "max_batch_timeout": 5,
+        "max_concurrency": 1,
+        "max_retries": 3
+      }
+    ]
+  },
+  "workflows": [
+    {
+      "name": "litestone-scrape-workflow",
+      "binding": "SCRAPE_WORKFLOW",
+      "class_name": "ScrapeWorkflow",
+      "concurrency": {
+        "limit": 2
+      }
+    }
+  ],
+  "triggers": {
+    // Daily 1-character health-check canary (never polls user characters)
+    "crons": ["0 6 * * *"]
+  },
+  "env": {
+    // Temporary spike environment for manual live-egress verification; delete when not in use
+    "spike": {
+      "name": "litestone-spike",
+      "workers_dev": true,
+      "preview_urls": false,
+      "limits": {
+        "cpu_ms": 300000,
+        "subrequests": 10000
+      },
+      "observability": {
+        "enabled": true,
+        "logs": {
+          "enabled": true,
+          "head_sampling_rate": 1
+        },
+        "traces": {
+          "enabled": true,
+          "head_sampling_rate": 1
+        }
+      },
+      "vars": {
+        "LODESTONE_BASE_URL": "https://na.finalfantasyxiv.com",
+        "CANARY_CHARACTER_ID": "39761778",
+        "SPIKE_MODE": "true",
+        "ACHIEVEMENT_CONCURRENCY": "2",
+        "BATCH_DELAY_MS": "250"
+      }
+    }
+  }
+}
