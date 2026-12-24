@@ -23,7 +23,7 @@ export const UpdateVisibilitySchema = z.object({
 
 export const UpdateEncountersSchema = z.object({
   encounterIds: z
-    .array(z.number().int().positive().max(1_000_000))
+    .array(z.number().int().nonnegative().max(1_000_000))
     .max(MAX_ENCOUNTER_OVERRIDES)
     .transform((ids) => [...new Set(ids)].sort((a, b) => a - b)),
 });

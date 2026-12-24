@@ -1,0 +1,53 @@
+name: Refresh game data
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: refresh-game-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    name: Refresh mount and minion catalogs from FFXIV Collect
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: web/.nvmrc
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install workspace packages
+        run: npm ci
+
+      - name: Refresh game data catalogs
+        run: npm run data:refresh
+
+      - name: Validate schemas, types, and tests
+        run: |
+          npm run cf-typegen
+          npm run typecheck
+          npm run test
+
+      - name: Create pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: "chore(data): refresh FFXIV mount and minion catalogs"
+          branch: chore/refresh-game-data
+          delete-branch: true
+          title: "chore(data): refresh FFXIV mount and minion catalogs"
+          body: |
+            Automated patch-day refresh from FFXIV Collect (`npm run data:refresh`).
+
+            - Updated `litestone/data/{mounts,minions}.json` name-to-ID scraper maps
+            - Updated trimmed per-language `web/app/data/collections/{en,fr,de,ja}/{mounts,minions}.json` catalogs
+            - Verified with `npm run cf-typegen`, `npm run typecheck`, and `npm run test`

@@ -122,7 +122,7 @@ export default defineNuxtConfig({
         "font-src": ["'self'", "data:"],
         "form-action": ["'self'"],
         "frame-ancestors": ["'none'"],
-        "img-src": ["'self'", "data:", "https://img2.finalfantasyxiv.com"],
+        "img-src": ["'self'", "data:", "https://img2.finalfantasyxiv.com", "https://v2.xivapi.com"],
         "object-src": ["'none'"],
         "connect-src": ["'self'"],
         "style-src": ["'self'", "'unsafe-inline'"],

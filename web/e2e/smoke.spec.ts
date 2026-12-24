@@ -12,6 +12,7 @@ test.describe("XIV ToDo v2 frontend & security smoke tests", () => {
     const response = await page.goto("/");
     expect(response?.status()).toBe(200);
     expect(response?.headers()["content-security-policy"]).toContain("default-src 'self'");
+    expect(response?.headers()["content-security-policy"]).toContain("https://v2.xivapi.com");
 
     await expect(page.getByRole("heading", { name: "XIV ToDo", exact: true })).toBeAttached();
     await expect(page.getByRole("heading", { name: "Features" })).toBeVisible();
@@ -20,7 +21,9 @@ test.describe("XIV ToDo v2 frontend & security smoke tests", () => {
     expect(consoleErrors).toEqual([]);
   });
 
-  test("navigates across static and placeholder routes cleanly", async ({ page }) => {
+  test("renders real encounters, questlines, challenges, checklist, and profile pages with zero console errors", async ({
+    page,
+  }) => {
     const consoleErrors: string[] = [];
     page.on("console", (msg) => {
       if (msg.type() === "error") {
@@ -28,19 +31,46 @@ test.describe("XIV ToDo v2 frontend & security smoke tests", () => {
       }
     });
 
-    for (const path of ["/help", "/privacy", "/encounters", "/questlines", "/challenges", "/checklist", "/profile"]) {
-      const response = await page.goto(path);
-      expect(response?.status()).toBe(200);
-      await expect(page.locator("main h1")).toBeVisible();
-    }
+    await page.goto("/encounters");
+    await expect(page.locator("main h1")).toHaveText("Encounters");
+    await expect(page.getByRole("heading", { name: "A Realm Reborn" })).toBeVisible();
+    await expect(page.getByText("Sastasha", { exact: true })).toBeVisible();
+
+    // Toggle Mounts filter to verify lazy per-locale collection chunk loads cleanly
+    await page.getByRole("button", { name: "Mounts" }).click();
+    await expect(page.getByRole("button", { name: "Mounts" })).toHaveAttribute("aria-pressed", "true");
+
+    await page.goto("/questlines");
+    await expect(page.locator("main h1")).toHaveText("Questlines");
+    await expect(page.getByRole("heading", { name: "Main Scenario Quests" })).toBeVisible();
+
+    await page.goto("/challenges");
+    await expect(page.locator("main h1")).toHaveText("Challenges");
+    await expect(page.getByRole("heading", { name: "Palace of the Dead", exact: true })).toBeVisible();
+
+    await page.goto("/checklist");
+    await expect(page.locator("main h1")).toHaveText("Checklist");
+    await expect(page.getByRole("heading", { name: "Weeklies" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Dailies" })).toBeVisible();
+    await expect(page.getByText("Duty roulettes")).toBeVisible();
+
+    await page.goto("/profile");
+    await expect(page.locator("main h1")).toHaveText("Profile");
+    await expect(page.getByText("Sign in to view your profile")).toBeVisible();
+
+    await page.goto("/help");
+    await expect(page.locator("main h1")).toHaveText("Help");
+
+    await page.goto("/privacy");
+    await expect(page.locator("main h1")).toHaveText("Privacy policy");
 
     await page.goto("/settings");
     await expect(page.getByText("Sign in to access settings")).toBeVisible();
     expect(consoleErrors).toEqual([]);
   });
 
-  test("opens countdowns and news slideovers and switches language", async ({ page }) => {
-    await page.goto("/");
+  test("opens countdowns and news slideovers and switches language on tracker pages", async ({ page }) => {
+    await page.goto("/checklist");
 
     await page.getByRole("button", { name: "Countdowns" }).click();
     await expect(page.getByRole("dialog", { name: "Countdowns" })).toBeVisible();
@@ -52,7 +82,7 @@ test.describe("XIV ToDo v2 frontend & security smoke tests", () => {
 
     await page.getByRole("button", { name: "Language" }).click();
     await page.getByRole("menuitem", { name: "Français" }).click();
-    await expect(page.getByRole("heading", { name: "Fonctionnalités" })).toBeVisible();
+    await expect(page.getByText("Missions aléatoires")).toBeVisible();
   });
 
   test("returns 404 on non-public character SSR route and never triggers scrapes", async ({ request }) => {

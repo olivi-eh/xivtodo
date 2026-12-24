@@ -2,6 +2,7 @@ import { characterCollections, characters, createDb, scrapeJobs } from "@xivtodo
 import { applyD1Migrations, env } from "cloudflare:test";
 import { eq } from "drizzle-orm";
 import { beforeAll, describe, expect, it } from "vitest";
+import { UpdateEncountersSchema } from "../shared/schemas/characters";
 import { getUserBootstrap } from "../server/services/account";
 import {
   addCharacterForUser,
@@ -204,9 +205,9 @@ describe("Characters, scrape jobs, checklists, and public profiles", () => {
     expect(bulk).toHaveLength(1);
     expect(bulk[0]?.completed).toBe(true);
 
-    await updateCharacterEncounters(db, u1Res.userId, 39761778, [101, 202]);
+    await updateCharacterEncounters(db, u1Res.userId, 39761778, [0, 101, 202]);
     const detail = await getTrackedCharacterDetail(db, u1Res.userId, 39761778, now + 20);
-    expect(detail.encounterIds).toEqual([101, 202]);
+    expect(detail.encounterIds).toEqual([0, 101, 202]);
     expect(detail.checklistItems).toHaveLength(1);
 
     // Enforce 8-character cap for User 1 (already has 1, add 7 more, 9th fails)
@@ -226,5 +227,10 @@ describe("Characters, scrape jobs, checklists, and public profiles", () => {
     // Removing character from User 1 leaves shared character intact for User 2
     await removeCharacterForUser(db, u1Res.userId, 39761778);
     expect(await getPublicCharacterProfile(db, 39761778)).not.toBeNull();
+
+    // UpdateEncountersSchema accepts UUID 0 (Sastasha) and deduplicates/sorts IDs
+    expect(UpdateEncountersSchema.parse({ encounterIds: [202, 0, 101, 0] })).toEqual({
+      encounterIds: [0, 101, 202],
+    });
   });
 });

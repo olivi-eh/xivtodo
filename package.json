@@ -9,6 +9,8 @@
   ],
   "scripts": {
     "cf-typegen": "npm run cf-typegen --workspace=litestone && npm run cf-typegen --workspace=web",
+    "data:bootstrap": "tsx scripts/refresh-game-data.ts",
+    "data:refresh": "tsx scripts/refresh-game-data.ts --remote",
     "db:generate": "npm run generate --workspace=@xivtodo/db",
     "typecheck": "npm run typecheck --workspace=@xivtodo/db && npm run typecheck --workspace=litestone && npm run typecheck --workspace=web",
     "test": "npm run test --workspace=@xivtodo/db && npm run test --workspace=litestone && npm run test --workspace=web",

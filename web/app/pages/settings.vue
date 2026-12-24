@@ -70,7 +70,7 @@ useSeoMeta({
             color: 'primary',
           },
           {
-            label: t('placeholder.backHome'),
+            label: t('error.backHome'),
             to: '/',
             icon: 'i-lucide-home',
             color: 'neutral',

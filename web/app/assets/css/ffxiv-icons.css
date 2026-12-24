@@ -1,0 +1,181 @@
+@font-face {
+  font-family: "ffxiv-icomoon";
+  src:
+    url("/fonts/icomoon.woff") format("woff"),
+    url("/fonts/icomoon.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+.ffxiv-icon {
+  font-family: "ffxiv-icomoon", sans-serif;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  display: inline-block;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ffxiv-msq::before {
+  content: "\e901";
+}
+
+.ffxiv-exp-2x::before {
+  content: "\e92d";
+}
+.ffxiv-exp-3x::before {
+  content: "\e92b";
+}
+.ffxiv-exp-4x::before {
+  content: "\e92c";
+}
+.ffxiv-exp-5x::before {
+  content: "\e929";
+}
+.ffxiv-exp-6x::before {
+  content: "\e92a";
+}
+.ffxiv-exp-7x::before {
+  content: "\e930";
+}
+.ffxiv-exp-8x::before {
+  content: "\e92e";
+}
+.ffxiv-exp-9x::before {
+  content: "\e92f";
+}
+
+.ffxiv-job-drk::before {
+  content: "\e900";
+}
+.ffxiv-job-whm::before {
+  content: "\e902";
+}
+.ffxiv-job-sch::before {
+  content: "\e903";
+}
+.ffxiv-job-ast::before {
+  content: "\e904";
+}
+.ffxiv-job-war::before {
+  content: "\e905";
+}
+.ffxiv-job-pld::before {
+  content: "\e906";
+}
+.ffxiv-job-gnb::before {
+  content: "\e907";
+}
+.ffxiv-job-wvr::before {
+  content: "\e908";
+}
+.ffxiv-job-ltw::before {
+  content: "\e909";
+}
+.ffxiv-job-gsm::before {
+  content: "\e90a";
+}
+.ffxiv-job-cul::before {
+  content: "\e90b";
+}
+.ffxiv-job-crp::before {
+  content: "\e90c";
+}
+.ffxiv-job-bsm::before {
+  content: "\e90d";
+}
+.ffxiv-job-arm::before {
+  content: "\e90e";
+}
+.ffxiv-job-alc::before {
+  content: "\e90f";
+}
+.ffxiv-job-min::before {
+  content: "\e910";
+}
+.ffxiv-job-fsh::before {
+  content: "\e911";
+}
+.ffxiv-job-btn::before {
+  content: "\e912";
+}
+.ffxiv-job-smn::before {
+  content: "\e913";
+}
+.ffxiv-job-rdm::before {
+  content: "\e914";
+}
+.ffxiv-job-blu::before {
+  content: "\e915";
+}
+.ffxiv-job-blm::before {
+  content: "\e916";
+}
+.ffxiv-job-sam::before {
+  content: "\e917";
+}
+.ffxiv-job-nin::before {
+  content: "\e918";
+}
+.ffxiv-job-mnk::before {
+  content: "\e919";
+}
+.ffxiv-job-drg::before {
+  content: "\e91a";
+}
+.ffxiv-job-dnc::before {
+  content: "\e91b";
+}
+.ffxiv-job-mch::before {
+  content: "\e91c";
+}
+.ffxiv-job-brd::before {
+  content: "\e91d";
+}
+.ffxiv-job-rpr::before {
+  content: "\e91e";
+}
+.ffxiv-job-sge::before {
+  content: "\e91f";
+}
+.ffxiv-job-thm::before {
+  content: "\e920";
+}
+.ffxiv-job-acn::before {
+  content: "\e921";
+}
+.ffxiv-job-rog::before {
+  content: "\e922";
+}
+.ffxiv-job-pgl::before {
+  content: "\e923";
+}
+.ffxiv-job-lnc::before {
+  content: "\e924";
+}
+.ffxiv-job-arc::before {
+  content: "\e925";
+}
+.ffxiv-job-cnj::before {
+  content: "\e926";
+}
+.ffxiv-job-gla::before {
+  content: "\e927";
+}
+.ffxiv-job-mrd::before {
+  content: "\e928";
+}
+.ffxiv-job-bst::before {
+  content: "\e931";
+}
+.ffxiv-job-pct::before {
+  content: "\e932";
+}
+.ffxiv-job-vpr::before {
+  content: "\e933";
+}
