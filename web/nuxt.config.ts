@@ -33,6 +33,11 @@ export default defineNuxtConfig({
     strict: true,
   },
 
+  experimental: {
+    // Automatically reload cleanly if an open tab hits a chunk removed by a newer deploy
+    emitRouteChunkError: "automatic-immediate",
+  },
+
   i18n: {
     strategy: "no_prefix",
     defaultLocale: "en",

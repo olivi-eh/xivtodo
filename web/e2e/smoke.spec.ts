@@ -13,6 +13,7 @@ test.describe("XIV ToDo v2 frontend & security smoke tests", () => {
     expect(response?.status()).toBe(200);
     expect(response?.headers()["content-security-policy"]).toContain("default-src 'self'");
     expect(response?.headers()["content-security-policy"]).toContain("https://v2.xivapi.com");
+    expect(response?.headers()["cache-control"]).toBe("private, no-cache");
 
     await expect(page.getByRole("heading", { name: "XIV ToDo", exact: true })).toBeAttached();
     await expect(page.getByRole("heading", { name: "Features" })).toBeVisible();
@@ -96,5 +97,21 @@ test.describe("XIV ToDo v2 frontend & security smoke tests", () => {
   test("rejects unauthenticated access to protected endpoints", async ({ request }) => {
     const meRes = await request.get("/api/me");
     expect(meRes.status()).toBe(401);
+  });
+
+  test("sets private no-cache on SSR pages while keeping _nuxt assets immutable", async ({
+    page,
+    request,
+  }) => {
+    const encountersRes = await page.goto("/encounters");
+    expect(encountersRes?.status()).toBe(200);
+    expect(encountersRes?.headers()["cache-control"]).toBe("private, no-cache");
+
+    const scriptSrc = await page.locator('script[type="module"][src^="/_nuxt/"]').first().getAttribute("src");
+    expect(scriptSrc).toBeTruthy();
+
+    const assetRes = await request.get(scriptSrc!);
+    expect(assetRes.status()).toBe(200);
+    expect(assetRes.headers()["cache-control"]).toBe("public, max-age=31536000, immutable");
   });
 });
