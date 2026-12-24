@@ -1,15 +1,5 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { Nitro, NitroConfig } from "nitropack/types";
-
-// Nuxt 4.4.5's @nuxt/schema resolves nitro config/instance via NitroTypes,
-// while @nuxt/nitro-server@4.4.5 still augments ConfigSchema directly.
-declare module "@nuxt/schema" {
-  interface NitroTypes {
-    config: NitroConfig;
-    instance: Nitro;
-  }
-}
 
 export default defineNuxtConfig({
   compatibilityDate: "2026-12-24",

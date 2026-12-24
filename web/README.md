@@ -4,7 +4,7 @@ Full-stack [Nuxt 4](https://nuxt.com/) and [Nuxt UI v4](https://ui.nuxt.com/) we
 
 ## Requirements
 
-- Node.js 24+ (pinned in `.nvmrc`)
+- Node.js 26+ (pinned in `.nvmrc`)
 - `npm`
 - Authenticated Cloudflare account (for staging deployment via Wrangler)
 

@@ -3,7 +3,6 @@
   "name": "litestone",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-24",
-  "compatibility_flags": ["nodejs_compat"],
   // Production scraper is private: no public *.workers.dev or preview URLs
   "workers_dev": false,
   "preview_urls": false,

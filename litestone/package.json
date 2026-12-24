@@ -22,10 +22,10 @@
   },
   "devDependencies": {
     "@cloudflare/vitest-plugin": "^1.0.0",
-    "@types/node": "^24.0.0",
+    "@types/node": "^26.0.0",
     "tsx": "^4.20.0",
-    "typescript": "^5.9.0",
-    "vitest": "^4.0.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2",
     "wrangler": "^4.0.0"
   }
 }
