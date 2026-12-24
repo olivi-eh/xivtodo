@@ -74,6 +74,8 @@ export default defineNuxtConfig({
 
   security: {
     nonce: true,
+    // Same-origin full-stack app: disable default wildcard Access-Control-Allow-Origin header
+    corsHandler: false,
     // Rate limiting is enforced via Cloudflare Workers Rate Limiting bindings, not per-isolate LRU
     rateLimiter: false,
     // Keep structured JSON server logs intact for Cloudflare Workers Logs
