@@ -2,5 +2,51 @@
 @import "@nuxt/ui";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", "Noto Sans JP", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light dark;
+
+  --xt-scrollbar-track: light-dark(#e2e8f0, #1e293b);
+  --xt-scrollbar-thumb: light-dark(#148653, #34d399);
+
+  /* FFXIV role accent tokens for upcoming character and duty views */
+  --xt-tank: light-dark(#0971cd, #9dd1ff);
+  --xt-healer: light-dark(#167b01, #a6ff93);
+  --xt-dps: light-dark(#d02323, #ff8f8f);
+  --xt-crafter: light-dark(#85670d, #ffd99d);
+  --xt-gatherer: light-dark(#6741eb, #bdaaff);
+
+  scrollbar-color: var(--xt-scrollbar-thumb) var(--xt-scrollbar-track);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@supports not (scrollbar-color: auto) {
+  :root {
+    scrollbar-width: auto;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--xt-scrollbar-track);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--xt-scrollbar-thumb);
+    border-radius: 9999px;
+  }
 }

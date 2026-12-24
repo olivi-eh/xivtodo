@@ -1,4 +1,5 @@
 import type { UserSettings } from "@xivtodo/db";
+import type { PatchSettingsInput } from "../../shared/schemas/settings";
 
 export interface AccountCharacterSummary {
   lodestoneId: number;
@@ -28,6 +29,12 @@ export interface AccountScrapeJob {
   completedAt: number | null;
 }
 
+export interface LinkedOAuthAccount {
+  provider: "discord" | "google" | "github";
+  providerUsername: string;
+  createdAt: number;
+}
+
 export interface AccountBootstrap {
   user: {
     id: string;
@@ -37,36 +44,116 @@ export interface AccountBootstrap {
     createdAt: number;
     updatedAt: number;
   };
-  linkedAccounts: Array<{
-    provider: "discord" | "google" | "github";
-    providerUsername: string;
-    createdAt: number;
-  }>;
+  linkedAccounts: LinkedOAuthAccount[];
   characters: AccountCharacterSummary[];
   activeScrapeJobs: AccountScrapeJob[];
 }
 
 export function useAccount() {
   const { loggedIn, clear: clearSession } = useUserSession();
+  const colorMode = useColorMode();
+
   const account = useState<AccountBootstrap | null>("account:bootstrap", () => null);
   const loading = useState<boolean>("account:loading", () => false);
+  const initialized = useState<boolean>("account:initialized", () => false);
+
+  const activeCharacterCookie = useCookie<number | null>("xivtodo_active_char", {
+    default: () => null,
+    sameSite: "lax",
+    maxAge: 60 * 60 * 24 * 365,
+  });
+
+  const characters = computed<AccountCharacterSummary[]>(() => account.value?.characters ?? []);
+  const hasCharacter = computed<boolean>(() => characters.value.length > 0);
+
+  const activeCharacter = computed<AccountCharacterSummary | null>(() => {
+    const list = characters.value;
+    if (list.length === 0) return null;
+    if (activeCharacterCookie.value !== null) {
+      const match = list.find((c) => c.lodestoneId === activeCharacterCookie.value);
+      if (match) return match;
+    }
+    return list[0] ?? null;
+  });
+
+  function setActiveCharacter(lodestoneId: number | null): void {
+    activeCharacterCookie.value = lodestoneId;
+  }
+
+  function syncThemeFromSettings(settings: UserSettings | undefined): void {
+    if (!settings) return;
+    const desired = settings.themeOption === 1 ? "light" : "dark";
+    if (colorMode.preference !== desired) {
+      colorMode.preference = desired;
+    }
+  }
 
   async function refreshAccount(): Promise<AccountBootstrap | null> {
     if (!loggedIn.value) {
       account.value = null;
+      initialized.value = true;
       return null;
     }
+
     loading.value = true;
     try {
-      const data = await $fetch<AccountBootstrap>("/api/me");
+      // Pass request headers during SSR so session cookies reach /api/me cleanly
+      const headers = import.meta.server ? useRequestHeaders(["cookie"]) : undefined;
+      const data = await $fetch<AccountBootstrap>("/api/me", { headers });
       account.value = data;
+      initialized.value = true;
+
+      if (
+        data.characters.length > 0 &&
+        !data.characters.some((c) => c.lodestoneId === activeCharacterCookie.value)
+      ) {
+        activeCharacterCookie.value = data.characters[0]!.lodestoneId;
+      } else if (data.characters.length === 0) {
+        activeCharacterCookie.value = null;
+      }
+
+      syncThemeFromSettings(data.user.settings);
       return data;
     } catch {
       account.value = null;
+      initialized.value = true;
       return null;
     } finally {
       loading.value = false;
     }
+  }
+
+  async function ensureAccountLoaded(): Promise<AccountBootstrap | null> {
+    if (!loggedIn.value) {
+      account.value = null;
+      initialized.value = true;
+      return null;
+    }
+    if (initialized.value && account.value) {
+      return account.value;
+    }
+    return refreshAccount();
+  }
+
+  async function updateSettings(patch: PatchSettingsInput): Promise<UserSettings | null> {
+    if (!loggedIn.value) return null;
+    const { settings } = await $fetch<{ settings: UserSettings }>("/api/settings", {
+      method: "PATCH",
+      body: patch,
+    });
+    if (account.value) {
+      account.value = {
+        ...account.value,
+        user: {
+          ...account.value.user,
+          settings,
+        },
+      };
+    }
+    if (patch.themeOption !== undefined) {
+      syncThemeFromSettings(settings);
+    }
+    return settings;
   }
 
   async function signOut(): Promise<void> {
@@ -74,6 +161,19 @@ export function useAccount() {
       await $fetch("/api/auth/logout", { method: "POST" });
     } finally {
       account.value = null;
+      initialized.value = false;
+      activeCharacterCookie.value = null;
+      await clearSession();
+    }
+  }
+
+  async function signOutEverywhere(): Promise<void> {
+    try {
+      await $fetch("/api/auth/logout-all", { method: "POST" });
+    } finally {
+      account.value = null;
+      initialized.value = false;
+      activeCharacterCookie.value = null;
       await clearSession();
     }
   }
@@ -82,7 +182,15 @@ export function useAccount() {
     loggedIn,
     account,
     loading,
+    initialized,
+    characters,
+    hasCharacter,
+    activeCharacter,
+    setActiveCharacter,
     refreshAccount,
+    ensureAccountLoaded,
+    updateSettings,
     signOut,
+    signOutEverywhere,
   };
 }

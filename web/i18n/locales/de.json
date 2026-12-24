@@ -1,24 +1,331 @@
 {
   "app": {
     "name": "XIV ToDo",
-    "description": "Dashboards, Checklisten und Fortschrittstracker für Final Fantasy XIV."
+    "tagline": "Dashboards, Checklisten und Werkzeuge für FFXIV",
+    "description": "Dashboards, anpassbare Checklisten und automatisierte Fortschrittsverfolgung für Final Fantasy XIV.",
+    "skipToContent": "Zum Hauptinhalt springen"
   },
   "nav": {
     "home": "Startseite",
+    "profile": "Profil",
+    "encounters": "Inhalte",
+    "questlines": "Aufträge",
+    "challenges": "Herausforderungen",
+    "checklist": "Checkliste",
+    "settings": "Einstellungen",
+    "help": "Hilfe",
+    "privacy": "Datenschutzerklärung",
+    "countdowns": "Countdowns",
+    "newsUpdates": "Neuigkeiten & Updates",
+    "language": "Sprache",
+    "preferredLanguage": "Bevorzugte Sprache",
+    "translateFeedback": "Auf Crowdin übersetzen",
+    "theme": "Farbschema wechseln",
     "signIn": "Mit Discord anmelden",
     "signOut": "Abmelden",
-    "language": "Sprache"
+    "activeCharacter": "Aktiver Charakter",
+    "settingsAndCharacters": "Einstellungen & Charaktere",
+    "noCharacters": "Füge deine Charaktere in den Einstellungen hinzu",
+    "primaryLabel": "Hauptnavigation"
+  },
+  "footer": {
+    "trademark": "FINAL FANTASY ist eine eingetragene Marke der Square Enix Holdings Co., Ltd.",
+    "copyright": "FINAL FANTASY XIV © SQUARE ENIX CO., LTD.",
+    "artworkPrefix": "Alle Illustrationen wurden von",
+    "artworkSuffix": "für XIV ToDo gezeichnet. Alle Rechte vorbehalten.",
+    "discord": "Discord",
+    "github": "GitHub",
+    "bluesky": "Bluesky",
+    "donate": "Unterstütze XIV ToDo"
+  },
+  "banners": {
+    "authAccountLinked": "Dieses Konto ist bereits mit einem anderen XIV ToDo-Konto verknüpft.",
+    "authDiscordFailed": "Die Anmeldung mit Discord ist fehlgeschlagen. Bitte versuche es erneut.",
+    "lodestoneMaintenanceSoon": "In {timeRemaining} beginnt eine Wartung des Lodestone.",
+    "lodestoneMaintenance": "Derzeit findet eine Wartung des Lodestone statt, die in etwa {timeRemaining} endet.",
+    "lodestoneMaintenanceNotUpdated": "Die Wartung des Lodestone wurde beendet, jedoch ist XIV ToDo noch nicht vollständig aktualisiert. Vielen Dank für deine Geduld!",
+    "notSignedIn": "Melde dich mit Discord an, um Charaktere hinzuzufügen und nachzuverfolgen.",
+    "noCharacters": "Noch keine Charaktere hinzugefügt. Füge sie in den Einstellungen hinzu."
+  },
+  "countdowns": {
+    "title": "Countdowns",
+    "description": "Bevorstehende Wartungen, Patches und Events für Final Fantasy XIV.",
+    "worldMaintenance": "Weltenwartung",
+    "starting": "Startet",
+    "ending": "Endet",
+    "available": "Verfügbar",
+    "currentlyAvailable": "Derzeit verfügbar",
+    "eventEnded": "Dieses Event ist vorbei",
+    "moreDetails": "Mehr Details",
+    "empty": "Derzeit gibt es keine aktiven Countdowns."
+  },
+  "news": {
+    "title": "Neuigkeiten & Updates",
+    "description": "Aktuelle Updates und Ankündigungen für XIV ToDo.",
+    "postedOn": "Veröffentlicht am {date}"
   },
   "home": {
-    "welcome": "Nuxt 4 und Nuxt UI v4 auf Cloudflare Workers.",
-    "workerStatus": "Worker-Status",
-    "online": "Online",
-    "unavailable": "Nicht verfügbar",
-    "environment": "Umgebung",
-    "serverTime": "Serverzeit",
-    "refreshStatus": "Status aktualisieren",
-    "signedInAs": "Angemeldet als {name}",
-    "trackedCharacters": "{count} verfolgte(r) Charakter(e)"
+    "intro": "XIV ToDo bietet nützliche Dashboards, maßgeschneiderte Checklisten und Tools für Final Fantasy XIV. Egal, ob du neu im Spiel bist oder ein Veteran — es bietet anpassbare tägliche und wöchentliche Checklisten sowie automatisierte Abschlussverfolgung von Inhalten und Auftragsreihen.",
+    "signInDiscord": "Mit Discord anmelden",
+    "learnMore": "Mehr erfahren",
+    "screenshotsLabel": "App-Vorschauen",
+    "screenshotEncountersAlt": "Vorschau der Inhaltsübersicht in XIV ToDo",
+    "screenshotChecklistAlt": "Vorschau der täglichen und wöchentlichen Checkliste in XIV ToDo",
+    "screenshotQuestlinesAlt": "Vorschau der Auftragsreihen in XIV ToDo",
+    "features": {
+      "heading": "Funktionen",
+      "subheading": "Alles, was du brauchst, um deine Abenteuer in Eorzea im Blick zu behalten.",
+      "encountersQuestlines": {
+        "title": "Inhalte & Auftragsreihen",
+        "description": "Komplette Auflistung aller im Spiel verfügbaren Inhalte sowie Haupt- und Nebenauftragsreihen."
+      },
+      "contentCompletion": {
+        "title": "Inhaltsabschluss",
+        "description": "Füge deinen Charakter hinzu, um schnell zu sehen, welche Inhalte du abgeschlossen hast und welche noch offen sind."
+      },
+      "dailiesWeeklies": {
+        "title": "Tägliche & wöchentliche Aufgaben",
+        "description": "Umfassende Liste täglicher und wöchentlicher Ziele, die abgehakt werden können und beim Reset automatisch zurückgesetzt werden."
+      },
+      "altFriendly": {
+        "title": "Twink-freundlich",
+        "description": "Verwalte bis zu 8 Charaktere mit eigenen Checklisten und charakterspezifischem Fortschritt."
+      },
+      "spoilerFree": {
+        "title": "Spoiler-frei",
+        "description": "Inhalte der Hauptgeschichte sind standardmäßig zensiert, bis sie abgeschlossen wurden."
+      },
+      "customizable": {
+        "title": "Anpassbar",
+        "description": "Passe deine Checklisten an, blende Einträge aus, sortiere Aufgaben um und füge eigene Ziele hinzu."
+      }
+    },
+    "about": {
+      "header": "Über XIV ToDo",
+      "text": "XIV ToDo ist ein Projekt, das Mitte 2021 von {author} gestartet wurde, einem Software-Entwickler aus Kanada. Nach der Erkenntnis, dass es keine schnelle Methode gab zu sehen, welche Inhalte und Auftragsreihen meine Charaktere bereits abgeschlossen hatten, entstand diese Idee. XIV ToDo ist und bleibt kostenlos für alle. Du kannst mich gerne mit Fragen oder Feedback {contact}. Vielen Dank für deine Unterstützung!",
+      "contact": "kontaktieren",
+      "illustrationAlt": "Illustration eines Viera-Charakters aus Final Fantasy XIV"
+    },
+    "dashboard": {
+      "welcome": "Willkommen zurück, {name}",
+      "subtitle": "Verwalte deine Charaktere und öffne direkt deine Tracker.",
+      "activeCharacter": "Aktiver Charakter",
+      "manageCharacters": "Charaktere verwalten",
+      "addCharacter": "Charakter hinzufügen",
+      "noCharactersTitle": "Noch keine Charaktere hinzugefügt",
+      "noCharactersDescription": "Füge deinen ersten Final Fantasy XIV-Charakter über den Lodestone hinzu, um Profil, automatischen Fortschritt und Checklisten zu nutzen.",
+      "readHelp": "Hilfe öffnen",
+      "quickLinks": "Deine Tracker",
+      "publicProfileLink": "Öffentliches Profil",
+      "achievementsPrivate": "Errungenschaften privat",
+      "dataStale": "Aktualisierung empfohlen",
+      "lastUpdated": "Aktualisiert {time}",
+      "awaitingSync": "Wartet auf erste Synchronisierung",
+      "characterCount": "1 Charakter verfolgt | {count} Charaktere verfolgt",
+      "upcomingHeading": "Demnächst & Neuigkeiten",
+      "viewAllCountdowns": "Countdowns ansehen",
+      "viewAllNews": "Neuigkeiten ansehen",
+      "card": {
+        "profileDesc": "Charakterübersicht, Jobs und Sammlungen.",
+        "encountersDesc": "Dungeons, Prüfungen, Raids und High-End-Inhalte.",
+        "questlinesDesc": "Hauptszenario, Nebenaufträge, Jobs und Relikte.",
+        "challengesDesc": "Tiefe Gewölbe, Erkundung, FATEs und Blaumagier.",
+        "checklistDesc": "Tägliche, wöchentliche und eigene Aufgaben.",
+        "settingsDesc": "Charaktere, öffentliche Profile, Einstellungen und Sitzungen."
+      }
+    }
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "description": "Verwalte deine Charaktere, Anzeigeeinstellungen, verknüpften Konten und aktiven Sitzungen.",
+    "signInRequiredTitle": "Anmelden für Einstellungen",
+    "signInRequiredDescription": "Melde dich mit Discord an, um deine Charaktere, Einstellungen und Geräte zu verwalten.",
+    "tabs": {
+      "characters": "Charaktere",
+      "preferences": "Anzeige",
+      "account": "Konto & Sicherheit"
+    },
+    "characters": {
+      "addHeading": "Charakter hinzufügen",
+      "addDescription": "Füge die Lodestone-Profil-URL oder die numerische ID deines Charakters ein.",
+      "limitBadge": "{count} / {max}",
+      "profileUrlLabel": "Lodestone-Profil-URL oder ID",
+      "profileUrlHint": "Dein Charakterprofil findest du im {lodestone}.",
+      "addButton": "Charakter hinzufügen",
+      "adding": "Wird hinzugefügt...",
+      "invalidUrl": "Bitte gib eine gültige Lodestone-URL oder numerische ID ein.",
+      "listHeading": "Meine Charaktere",
+      "emptyDescription": "Sobald Charaktere hinzugefügt wurden, erscheinen diese hier.",
+      "emptyIllustrationAlt": "Illustration von Final Fantasy XIV-Charakteren",
+      "activeBadge": "Aktiv",
+      "setActive": "Auswählen",
+      "syncing": "Synchronisiere mit Lodestone...",
+      "queued": "In der Warteschlange...",
+      "notFound": "Charakter nicht im Lodestone gefunden",
+      "achievementsNotPublic": "Errungenschaften sind nicht öffentlich",
+      "achievementsNotPublicLink": "Im Lodestone ändern",
+      "lastUpdated": "Aktualisiert {time}",
+      "neverSynced": "Noch nicht synchronisiert",
+      "moveUp": "Nach oben",
+      "moveDown": "Nach unten",
+      "refresh": "Daten aktualisieren",
+      "openLodestone": "Im Lodestone öffnen",
+      "remove": "Charakter entfernen",
+      "removeModalTitle": "{name} entfernen?",
+      "removeModalDescription": "Dies entfernt {name} einschließlich Checklisten und manueller Markierungen aus deinem Konto. Du kannst den Charakter jederzeit wieder hinzufügen.",
+      "removeConfirm": "Entfernen",
+      "claim": {
+        "heading": "Öffentliches Profil & Verifizierung",
+        "verifiedBadge": "Verifizierter Besitzer",
+        "publicToggleLabel": "Öffentliche Profilseite",
+        "publicToggleHint": "Ermöglicht jedem mit dem Link, die öffentliche Lodestone-Übersicht dieses Charakters zu sehen.",
+        "viewPublic": "Öffentliche Seite ansehen",
+        "copyPublicLink": "Link kopieren",
+        "unverifiedHint": "Um ein öffentliches Profil zu aktivieren, bestätige den Besitz, indem du deinen Code vorübergehend in deine Lodestone-Charakterbeschreibung einfügst.",
+        "codeLabel": "Dein Bestätigungscode",
+        "copyCode": "Code kopieren",
+        "verifyButton": "Besitz bestätigen",
+        "verifying": "Prüfe Lodestone-Bio..."
+      }
+    },
+    "preferences": {
+      "heading": "Anzeigeeinstellungen",
+      "description": "Passe Spoiler, Patch-Nummern und das Farbschema an.",
+      "spoilers": {
+        "label": "Inhaltsspoiler",
+        "hint": "Präferenz beim Verstecken potenzieller Spoiler.",
+        "option0": "Zensiere alle nicht abgeschlossenen Hauptszenario-Aufträge",
+        "option1": "Zensiere alle Hauptszenario-Aufträge",
+        "option2": "Alle Inhalte anzeigen"
+      },
+      "patchNumbers": {
+        "label": "Patch-Nummern",
+        "hint": "Präferenz bei der Anzeige von Patch-Nummern für Inhalte.",
+        "option0": "Zeige Patch-Nummern für zensierte Inhalte",
+        "option1": "Zeige Patch-Nummern für nicht abgeschlossene Inhalte",
+        "option2": "Patch-Nummern immer anzeigen"
+      },
+      "theme": {
+        "label": "Erscheinungsbild",
+        "hint": "Präferenz der Webseitendarstellung.",
+        "option0": "Nacht (dunkel)",
+        "option1": "Tag (hell)"
+      },
+      "save": "Einstellungen speichern",
+      "saving": "Wird gespeichert...",
+      "unsavedChanges": "Es liegen ungespeicherte Änderungen vor."
+    },
+    "account": {
+      "linkedHeading": "Verknüpfte Konten",
+      "linkedDescription": "Anmeldeanbieter, die mit deinem XIV ToDo-Konto verbunden sind.",
+      "connectedAs": "Verbunden als {username}",
+      "connectedSince": "Verknüpft am {date}",
+      "comingSoon": "Demnächst",
+      "notConnected": "Nicht verbunden",
+      "unlink": "Trennen",
+      "unlinkLastHint": "Mindestens ein Anmeldeanbieter muss verknüpft bleiben.",
+      "sessionsHeading": "Aktive Sitzungen",
+      "sessionsDescription": "Geräte, die derzeit bei deinem XIV ToDo-Konto angemeldet sind.",
+      "currentDevice": "Aktuelles Gerät",
+      "lastActive": "Zuletzt aktiv {time}",
+      "expires": "Läuft ab am {date}",
+      "revoke": "Widerrufen",
+      "signOutEverywhere": "Überall abmelden",
+      "signOutEverywhereModalTitle": "Auf allen Geräten abmelden?",
+      "signOutEverywhereModalDescription": "Alle aktiven Sitzungen werden sofort beendet, einschließlich dieses Browsers.",
+      "signOutEverywhereConfirm": "Überall abmelden"
+    },
+    "messages": {
+      "preferencesSaved": "Einstellungen aktualisiert!",
+      "preferencesSaveError": "Einstellungen konnten nicht gespeichert werden.",
+      "characterAdded": "Charakter hinzugefügt! Daten werden vom Lodestone geladen...",
+      "characterSynced": "{name} ist auf dem neuesten Stand.",
+      "characterSyncedPrivate": "{name} synchronisiert, aber Errungenschaften sind im Lodestone nicht öffentlich.",
+      "characterSyncFailed": "Charakter konnte nicht vom Lodestone geladen werden.",
+      "characterAlreadyTracked": "Dieser Charakter ist bereits in deinem Konto.",
+      "characterLimitReached": "Du kannst maximal {max} Charaktere verfolgen.",
+      "characterAddError": "Charakter konnte nicht hinzugefügt werden.",
+      "characterRefreshQueued": "Aktualisierung für {name} gestartet.",
+      "characterRefreshCooldown": "Dieser Charakter wurde kürzlich aktualisiert. Bitte versuche es in einigen Minuten erneut.",
+      "characterRefreshError": "Aktualisierung konnte nicht gestartet werden.",
+      "characterRemoved": "{name} wurde entfernt.",
+      "characterRemoveError": "{name} konnte nicht entfernt werden.",
+      "characterReordered": "Charakterreihenfolge aktualisiert.",
+      "characterReorderError": "Reihenfolge konnte nicht gespeichert werden.",
+      "claimCodeCopied": "Bestätigungscode kopiert.",
+      "publicLinkCopied": "Link zum öffentlichen Profil kopiert.",
+      "claimVerified": "Besitz bestätigt! Du kannst jetzt das öffentliche Profil für {name} aktivieren.",
+      "claimNotFound": "Der Code wurde noch nicht in deiner Lodestone-Bio gefunden.",
+      "claimError": "Besitz konnte derzeit nicht geprüft werden.",
+      "visibilityUpdated": "Sichtbarkeit des öffentlichen Profils aktualisiert.",
+      "visibilityError": "Sichtbarkeit konnte nicht geändert werden.",
+      "sessionRevoked": "Sitzung widerrufen.",
+      "sessionRevokeError": "Sitzung konnte nicht widerrufen werden.",
+      "providerUnlinked": "Konto getrennt.",
+      "providerUnlinkError": "Konto konnte nicht getrennt werden."
+    }
+  },
+  "help": {
+    "title": "Hilfe",
+    "description": "Anleitungen zur Anmeldung, Charakterverwaltung, öffentlichen Profilen und Fortschrittsverfolgung.",
+    "contents": "Auf dieser Seite",
+    "signIn": {
+      "header": "Anmeldung & Kontosicherheit",
+      "text": "Melde dich mit Discord über OAuth an, um Charaktere und Checklisten zu speichern. XIV ToDo speichert kein Passwort und nutzt widerrufbare Gerätesitzungen, die du jederzeit in den {settings} verwalten kannst."
+    },
+    "addingCharacters": {
+      "header": "Charaktere hinzufügen",
+      "text1": "Um einen Charakter hinzuzufügen, suche seine Lodestone-Profil-URL, indem du dich im {lodestone} anmeldest. Sie sieht ungefähr so aus:",
+      "text2": "Gib die URL (oder die numerische ID) in den {settings} ein und klicke auf {button}. Bis zu 8 Charaktere können hinzugefügt werden."
+    },
+    "freeTrial": {
+      "header": "Charaktere der kostenlosen Testversion",
+      "text": "Charaktere aus der kostenlosen Testversion können hinzugefügt werden, aber da die Lodestone-Privatsphäreeinstellungen dort nicht verfügbar sind, funktioniert die automatische Fortschrittsverfolgung nicht."
+    },
+    "publicAchievements": {
+      "header": "Errungenschaften auf öffentlich setzen",
+      "text1": "Wenn Inhalte nicht automatisch erkannt werden, sind die Errungenschaften im Lodestone wahrscheinlich privat. Melde dich im {lodestone} an, öffne {accountManagement}, stelle {achievements} auf {publicSetting} und speichere.",
+      "text2": "Aktualisiere anschließend deinen Charakter in den {settings}.",
+      "accountManagement": "Charakterverwaltung",
+      "achievements": "Errungenschaften",
+      "publicSetting": "Öffentlich"
+    },
+    "publicProfiles": {
+      "header": "Öffentliche Charakterprofile",
+      "text": "Öffentliche Profilseiten (/character/:id) sind optional. Kopiere deinen Bestätigungscode in den {settings}, füge ihn vorübergehend in deine Lodestone-Bio ein, klicke auf Besitz bestätigen und aktiviere das öffentliche Profil. Checklisten bleiben immer privat."
+    },
+    "checklists": {
+      "header": "Checklisten anpassen",
+      "text": "Tägliche und wöchentliche Checklisten setzen sich automatisch nach dem FFXIV-Zeitplan zurück (15:00 UTC täglich, Dienstag 08:00 UTC wöchentlich). Du kannst sie auf der Seite {checklist} anpassen."
+    },
+    "completions": {
+      "header": "Abschluss von Inhalten und Auftragsreihen",
+      "text1": "Inhalte und Auftragsreihen werden automatisch über Errungenschaften als abgeschlossen markiert. Da nicht jeder Inhalt eine eigene Errungenschaft besitzt, kannst du Einträge auch manuell abhaken.",
+      "text2": "XIV ToDo bezieht Errungenschaften vom Lodestone, was einige Stunden dauern kann. Charaktere aktualisieren sich innerhalb von 48 Stunden oder manuell in den {settings}.",
+      "textState": "Es gibt vier mögliche Status für jeden Inhalt und jede Auftragsreihe:",
+      "exampleDuty": "Sastasha",
+      "stateClearedVerified": "Dein aktiver Charakter hat diesen Inhalt beendet (verifiziert).",
+      "stateCleared": "Dein aktiver Charakter hat diesen Inhalt beendet.",
+      "stateUnknown": "Anhand der Errungenschaften kann kein Abschluss ermittelt werden.",
+      "stateNotCleared": "Dein aktiver Charakter hat diesen Inhalt noch nicht beendet."
+    },
+    "otherQuestions": {
+      "header": "Weitere Fragen",
+      "text": "Kontaktiere mich {here}, auf {discord} oder auf {bluesky}, und ich antworte so bald wie möglich.",
+      "here": "über das Kontaktformular"
+    }
+  },
+  "privacy": {
+    "title": "Datenschutzerklärung",
+    "description": "Wie XIV ToDo mit Konto-, Charakterdaten und Cookies umgeht.",
+    "lastUpdated": "Zuletzt aktualisiert: 24. Dezember 2026"
+  },
+  "placeholder": {
+    "badge": "In Arbeit für v2",
+    "comingSoonTitle": "{page} folgt in Kürze",
+    "comingSoonDescription": "Wir bauen diese Ansicht gerade mit der neuen Daten-Pipeline und Nuxt UI v4 neu auf. Konto und Einstellungen stehen bereits bereit.",
+    "backHome": "Zurück zur Startseite",
+    "openSettings": "Einstellungen öffnen"
   },
   "character": {
     "notFoundTitle": "Charakter nicht gefunden",
@@ -28,9 +335,18 @@
     "minions": "Begleiter",
     "achievements": "Errungenschaften"
   },
+  "shared": {
+    "lodestone": "Lodestone",
+    "cancel": "Abbrechen",
+    "close": "Schließen",
+    "portraitAlt": "Porträt von {name}",
+    "hoursShort": "{hours}Std",
+    "minutesShort": "{minutes}Min"
+  },
   "error": {
     "notFound": "Seite nicht gefunden",
     "generic": "Etwas ist schiefgelaufen",
-    "backHome": "Zur Startseite"
+    "backHome": "Zurück zur Startseite",
+    "openHelp": "Hilfe"
   }
 }

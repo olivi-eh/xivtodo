@@ -10,6 +10,25 @@ export default defineNuxtConfig({
 
   css: ["~/assets/css/main.css"],
 
+  app: {
+    head: {
+      meta: [
+        { name: "color-scheme", content: "dark light" },
+        { property: "og:site_name", content: "XIV ToDo" },
+        { property: "og:image", content: "/og-cover.png" },
+      ],
+      link: [
+        { rel: "icon", type: "image/x-icon", href: "/favicon.ico" },
+        { rel: "apple-touch-icon", href: "/icons/logo-512x512.png" },
+      ],
+    },
+  },
+
+  colorMode: {
+    preference: "dark",
+    fallback: "dark",
+  },
+
   typescript: {
     strict: true,
   },
@@ -32,6 +51,10 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
+    public: {
+      appVersion: "v2",
+      buildDate: "",
+    },
     session: {
       password: "",
       maxAge: 60 * 60 * 24 * 90, // 90-day rolling session window

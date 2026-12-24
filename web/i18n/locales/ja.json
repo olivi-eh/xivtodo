@@ -1,24 +1,331 @@
 {
   "app": {
     "name": "XIV ToDo",
-    "description": "ファイナルファンタジーXIV向けのダッシュボード、チェックリスト、進捗トラッカー。"
+    "tagline": "FF14のダッシュボード、チェックリスト、ツール",
+    "description": "ファイナルファンタジーXIV向けのダッシュボード、カスタマイズ可能なチェックリスト、自動進捗トラッカー。",
+    "skipToContent": "メインコンテンツへスキップ"
   },
   "nav": {
     "home": "ホーム",
+    "profile": "プロフィール",
+    "encounters": "コンテンツ",
+    "questlines": "クエスト",
+    "challenges": "チャレンジ",
+    "checklist": "チェックリスト",
+    "settings": "設定",
+    "help": "ヘルプ",
+    "privacy": "プライバシー",
+    "countdowns": "カウントダウン",
+    "newsUpdates": "ニュース&アップデート",
+    "language": "言語",
+    "preferredLanguage": "好みの言語",
+    "translateFeedback": "Crowdinで翻訳に協力",
+    "theme": "テーマを切り替え",
     "signIn": "Discordでログイン",
     "signOut": "ログアウト",
-    "language": "言語"
+    "activeCharacter": "アクティブなキャラクター",
+    "settingsAndCharacters": "設定・キャラクター",
+    "noCharacters": "設定からキャラクターを追加してください",
+    "primaryLabel": "メインナビゲーション"
+  },
+  "footer": {
+    "trademark": "FINAL FANTASYは、株式会社スクウェア・エニックス・ホールディングスの登録商標です。",
+    "copyright": "FINAL FANTASY XIV © SQUARE ENIX CO., LTD.",
+    "artworkPrefix": "すべてのイラストは",
+    "artworkSuffix": "によってXIV ToDoのために描かれました。無断転載を禁じます。",
+    "discord": "Discord",
+    "github": "GitHub",
+    "bluesky": "Bluesky",
+    "donate": "XIV ToDoを支援する"
+  },
+  "banners": {
+    "authAccountLinked": "このアカウントはすでに別のXIV ToDoアカウントに連携されています。",
+    "authDiscordFailed": "Discordでのログインを完了できませんでした。もう一度お試しください。",
+    "lodestoneMaintenanceSoon": "あと{timeRemaining}でLodestoneのメンテナンスが開始されます。",
+    "lodestoneMaintenance": "現在Lodestoneのメンテナンス中です。終了まで約{timeRemaining}です。",
+    "lodestoneMaintenanceNotUpdated": "Lodestoneのメンテナンスは終了しましたが、XIV ToDoのデータ更新はまだ完了していません。今しばらくお待ちください。",
+    "notSignedIn": "キャラクターを追加して進捗を管理するにはDiscordでログインしてください。",
+    "noCharacters": "キャラクターが登録されていません。設定から追加できます。"
+  },
+  "countdowns": {
+    "title": "カウントダウン",
+    "description": "今後のメンテナンス、パッチ、イベントのスケジュール。",
+    "worldMaintenance": "ワールドメンテナンス",
+    "starting": "開始",
+    "ending": "終了",
+    "available": "開始",
+    "currentlyAvailable": "開催中",
+    "eventEnded": "このイベントは終了しました",
+    "moreDetails": "詳細はこちら",
+    "empty": "現在表示中のカウントダウンはありません。"
+  },
+  "news": {
+    "title": "ニュース&アップデート",
+    "description": "XIV ToDoの最新情報とお知らせ。",
+    "postedOn": "{date} 投稿"
   },
   "home": {
-    "welcome": "Cloudflare Workers上で動作するNuxt 4とNuxt UI v4。",
-    "workerStatus": "Workerステータス",
-    "online": "オンライン",
-    "unavailable": "利用不可",
-    "environment": "環境",
-    "serverTime": "サーバー時刻",
-    "refreshStatus": "更新",
-    "signedInAs": "{name} としてログイン中",
-    "trackedCharacters": "登録キャラクター: {count}"
+    "intro": "XIV ToDoは、ファイナルファンタジーXIVに役立つダッシュボード、カスタマイズされたチェックリスト、およびツールを提供します。初心者の方からベテランの方まで、デイリー・ウィークリーのチェックリストやコンテンツ・クエストの自動完了トラッカーをご利用いただけます。",
+    "signInDiscord": "Discordでログイン",
+    "learnMore": "もっと詳しく",
+    "screenshotsLabel": "アプリのプレビュー",
+    "screenshotEncountersAlt": "XIV ToDo コンテンツトラッカーのプレビュー",
+    "screenshotChecklistAlt": "XIV ToDo チェックリストのプレビュー",
+    "screenshotQuestlinesAlt": "XIV ToDo クエストトラッカーのプレビュー",
+    "features": {
+      "heading": "機能",
+      "subheading": "エオルゼアでの冒険を整理するための便利なツール。",
+      "encountersQuestlines": {
+        "title": "コンテンツ＆クエスト",
+        "description": "ゲーム内のすべてのコンテンツ、メインクエスト、サイドストーリークエストを網羅しています。"
+      },
+      "contentCompletion": {
+        "title": "コンテンツ進捗",
+        "description": "キャラクターを追加すると、クリア済みのコンテンツと未クリアのコンテンツをひと目で確認できます。"
+      },
+      "dailiesWeeklies": {
+        "title": "デイリー&ウィークリー",
+        "description": "デイリー・ウィークリーの目標を網羅したチェックリストです。チェックした項目はリセット時に自動でクリアされます。"
+      },
+      "altFriendly": {
+        "title": "サブキャラ対応",
+        "description": "最大8人までキャラクターを追加でき、チェックリストや進捗をキャラクターごとに管理できます。"
+      },
+      "spoilerFree": {
+        "title": "ネタバレなし",
+        "description": "うっかりネタバレしないよう、メインストーリーのコンテンツはクリアするまで初期設定でぼかし表示されます。"
+      },
+      "customizable": {
+        "title": "カスタマイズ可能",
+        "description": "チェックリストの項目を非表示にしたり、並べ替えたり、カスタム項目を追加したりできます。"
+      }
+    },
+    "about": {
+      "header": "XIV ToDoについて",
+      "text": "XIV ToDoは、カナダのソフトウェア開発者である{author}が2021年半ばに始めたプロジェクトです。自分のキャラクターがどのコンテンツやクエストをクリアしたのか手軽に確認したかったのがきっかけでした。XIV ToDoはこれからも無料でご利用いただけます。ご質問やご意見があれば、お気軽に{contact}。ご利用・ご支援いただき、ありがとうございます！",
+      "contact": "お問い合わせください",
+      "illustrationAlt": "ファイナルファンタジーXIVのヴィエラキャラクターのイラスト"
+    },
+    "dashboard": {
+      "welcome": "おかえりなさい、{name}さん",
+      "subtitle": "キャラクターを管理し、各トラッカーへ移動できます。",
+      "activeCharacter": "アクティブなキャラクター",
+      "manageCharacters": "キャラクターを管理",
+      "addCharacter": "キャラクターを追加",
+      "noCharactersTitle": "キャラクターがまだ登録されていません",
+      "noCharactersDescription": "Lodestoneから最初のキャラクターを追加して、プロフィール表示や自動進捗追跡、チェックリストを使い始めましょう。",
+      "readHelp": "ヘルプを見る",
+      "quickLinks": "トラッカー一覧",
+      "publicProfileLink": "公開プロフィール",
+      "achievementsPrivate": "アチーブメント非公開",
+      "dataStale": "更新を推奨",
+      "lastUpdated": "更新: {time}",
+      "awaitingSync": "初回同期を待機中",
+      "characterCount": "{count}人のキャラクターを管理中",
+      "upcomingHeading": "予定とお知らせ",
+      "viewAllCountdowns": "カウントダウンを見る",
+      "viewAllNews": "ニュースを見る",
+      "card": {
+        "profileDesc": "キャラクター情報、ジョブレベル、コレクション。",
+        "encountersDesc": "ダンジョン、討伐・討滅戦、レイド、高難易度。",
+        "questlinesDesc": "メインクエスト、サイドストーリー、ジョブ、レリック。",
+        "challengesDesc": "ディープダンジョン、探索、FATE、青魔道士。",
+        "checklistDesc": "デイリー、ウィークリー、自由なメモ欄。",
+        "settingsDesc": "キャラクター管理、公開プロフィール、表示設定、セッション。"
+      }
+    }
+  },
+  "settings": {
+    "title": "設定",
+    "description": "キャラクター、表示設定、連携アカウント、アクティブなセッションを管理します。",
+    "signInRequiredTitle": "設定を開くにはログインしてください",
+    "signInRequiredDescription": "キャラクターや設定、ログイン中の端末を管理するにはDiscordでログインしてください。",
+    "tabs": {
+      "characters": "キャラクター",
+      "preferences": "表示設定",
+      "account": "アカウントとセキュリティ"
+    },
+    "characters": {
+      "addHeading": "新しいキャラクターを追加",
+      "addDescription": "LodestoneのキャラクタープロフィールURLまたはキャラクターIDを入力してください。",
+      "limitBadge": "{count} / {max}",
+      "profileUrlLabel": "Lodestone プロフィールURLまたはID",
+      "profileUrlHint": "プロフィールURLは {lodestone} で確認できます。",
+      "addButton": "キャラクターを追加",
+      "adding": "追加中...",
+      "invalidUrl": "有効なLodestoneキャラクターURLまたは数値IDを入力してください。",
+      "listHeading": "マイキャラクター",
+      "emptyDescription": "キャラクターを追加するとここに表示されます。",
+      "emptyIllustrationAlt": "ファイナルファンタジーXIVのキャラクターイラスト",
+      "activeBadge": "アクティブ",
+      "setActive": "切り替え",
+      "syncing": "Lodestoneから同期中...",
+      "queued": "同期キューで待機中...",
+      "notFound": "Lodestoneに見つかりません",
+      "achievementsNotPublic": "アチーブメントが公開されていません",
+      "achievementsNotPublicLink": "Lodestoneで変更",
+      "lastUpdated": "最終更新: {time}",
+      "neverSynced": "未同期",
+      "moveUp": "上へ移動",
+      "moveDown": "下へ移動",
+      "refresh": "データを更新",
+      "openLodestone": "Lodestoneで開く",
+      "remove": "キャラクターを削除",
+      "removeModalTitle": "{name} を削除しますか？",
+      "removeModalDescription": "{name} とそのチェックリスト・手動クリア記録をアカウントから削除します。後から再追加することもできます。",
+      "removeConfirm": "削除する",
+      "claim": {
+        "heading": "公開プロフィールと所有者確認",
+        "verifiedBadge": "所有者確認済み",
+        "publicToggleLabel": "公開プロフィールページ",
+        "publicToggleHint": "リンクを知っている人がこのキャラクターの公開Lodestone概要を閲覧できるようになります。",
+        "viewPublic": "公開ページを開く",
+        "copyPublicLink": "リンクをコピー",
+        "unverifiedHint": "公開プロフィールを有効にするには、確認コードをLodestoneの自己紹介に一時的に貼り付けて所有者確認を行ってください。",
+        "codeLabel": "確認コード",
+        "copyCode": "コードをコピー",
+        "verifyButton": "所有者を確認",
+        "verifying": "Lodestoneを確認中..."
+      }
+    },
+    "preferences": {
+      "heading": "表示設定",
+      "description": "ネタバレ防止、パッチ番号、テーマの設定を変更します。",
+      "spoilers": {
+        "label": "ネタバレ設定",
+        "hint": "ネタバレになる可能性のある内容を非表示にする設定です。",
+        "option0": "未クリアのストーリー関連コンテンツをぼかす",
+        "option1": "全てのストーリー関連コンテンツをぼかす",
+        "option2": "すべてのコンテンツを表示"
+      },
+      "patchNumbers": {
+        "label": "パッチ番号",
+        "hint": "コンテンツのパッチ番号の表示に関する設定です。",
+        "option0": "ぼかし処理されたコンテンツのパッチ番号を表示",
+        "option1": "未完了コンテンツのパッチ番号を表示",
+        "option2": "常にパッチ番号を表示"
+      },
+      "theme": {
+        "label": "テーマ",
+        "hint": "サイトの外観に関する設定です。",
+        "option0": "ダークモード",
+        "option1": "ライトモード"
+      },
+      "save": "設定を保存",
+      "saving": "保存中...",
+      "unsavedChanges": "未保存の変更があります。"
+    },
+    "account": {
+      "linkedHeading": "連携アカウント",
+      "linkedDescription": "このXIV ToDoアカウントに連携されているログイン方法。",
+      "connectedAs": "{username} として連携中",
+      "connectedSince": "{date} に連携",
+      "comingSoon": "近日対応",
+      "notConnected": "未連携",
+      "unlink": "連携解除",
+      "unlinkLastHint": "最低1つのログイン方法を連携しておく必要があります。",
+      "sessionsHeading": "アクティブなセッション",
+      "sessionsDescription": "現在このアカウントにログインしている端末一覧。",
+      "currentDevice": "現在の端末",
+      "lastActive": "最終利用: {time}",
+      "expires": "有効期限: {date}",
+      "revoke": "解除",
+      "signOutEverywhere": "すべての端末からログアウト",
+      "signOutEverywhereModalTitle": "すべての端末からログアウトしますか？",
+      "signOutEverywhereModalDescription": "このブラウザを含むすべてのアクティブなセッションが直ちに終了します。",
+      "signOutEverywhereConfirm": "すべてログアウト"
+    },
+    "messages": {
+      "preferencesSaved": "設定を保存しました。",
+      "preferencesSaveError": "設定を保存できませんでした。",
+      "characterAdded": "キャラクターを追加しました！Lodestoneから同期しています...",
+      "characterSynced": "{name} のデータを更新しました。",
+      "characterSyncedPrivate": "{name} を同期しましたが、アチーブメントが非公開です。",
+      "characterSyncFailed": "Lodestoneからの同期に失敗しました。",
+      "characterAlreadyTracked": "このキャラクターはすでに追加されています。",
+      "characterLimitReached": "キャラクターは最大{max}人まで追加できます。",
+      "characterAddError": "キャラクターを追加できませんでした。URLを確認してください。",
+      "characterRefreshQueued": "{name} の更新を予約しました。",
+      "characterRefreshCooldown": "このキャラクターは最近更新されました。しばらくしてからお試しください。",
+      "characterRefreshError": "更新を開始できませんでした。",
+      "characterRemoved": "{name} を削除しました。",
+      "characterRemoveError": "{name} を削除できませんでした。",
+      "characterReordered": "キャラクターの並び順を更新しました。",
+      "characterReorderError": "並び順を更新できませんでした。",
+      "claimCodeCopied": "確認コードをコピーしました。",
+      "publicLinkCopied": "公開プロフィールリンクをコピーしました。",
+      "claimVerified": "所有者を確認しました！{name} の公開プロフィールを切り替えられます。",
+      "claimNotFound": "Lodestoneの自己紹介に確認コードが見つかりませんでした。保存してからもう一度お試しください。",
+      "claimError": "所有者確認に失敗しました。",
+      "visibilityUpdated": "公開プロフィールの設定を更新しました。",
+      "visibilityError": "公開設定を更新できませんでした。",
+      "sessionRevoked": "セッションを終了しました。",
+      "sessionRevokeError": "セッションを終了できませんでした。",
+      "providerUnlinked": "連携を解除しました。",
+      "providerUnlinkError": "連携を解除できませんでした。"
+    }
+  },
+  "help": {
+    "title": "ヘルプ",
+    "description": "ログイン、キャラクター追加、公開プロフィール、進捗追跡のガイド。",
+    "contents": "目次",
+    "signIn": {
+      "header": "ログインとアカウントの安全性",
+      "text": "キャラクターやチェックリストを保存するにはDiscordの公式OAuthでログインします。パスワードは保存されず、端末ごとのセッションはいつでも {settings} から確認・解除できます。"
+    },
+    "addingCharacters": {
+      "header": "キャラクターの追加",
+      "text1": "キャラクターを追加するには、{lodestone} にログインしてプロフィールURLを確認してください。次のような形式です：",
+      "text2": "URL（または数値ID）を {settings} ページに入力し、{button} をクリックします。最大8人まで登録でき、ヘッダーのメニューから切り替えられます。"
+    },
+    "freeTrial": {
+      "header": "フリートライアルキャラクター",
+      "text": "フリートライアルのキャラクターも追加できますが、Lodestoneの公開設定が利用できないため自動完了トラッカーは機能しません。"
+    },
+    "publicAchievements": {
+      "header": "アチーブメント公開の有効化",
+      "text1": "クリア状況が反映されない場合、Lodestoneでアチーブメントが非公開になっている可能性があります。{lodestone} にログインし、{accountManagement} から {achievements} を {publicSetting} に設定して保存してください。",
+      "text2": "公開後、{settings} ページからキャラクターデータを更新してください。",
+      "accountManagement": "キャラクター管理",
+      "achievements": "アチーブメント",
+      "publicSetting": "公開"
+    },
+    "publicProfiles": {
+      "header": "公開キャラクタープロフィール",
+      "text": "公開プロフィールページ（/character/:id）はオプトイン制です。{settings} で確認コードをコピーし、Lodestoneの自己紹介に一時的に貼り付けて所有者を確認したあと、公開プロフィールをオンにしてください。チェックリストは公開されません。"
+    },
+    "checklists": {
+      "header": "チェックリストのカスタマイズ",
+      "text": "デイリー・ウィークリーのチェックリストはFF14のリセット時刻（毎日15:00 UTC、毎週火曜08:00 UTC）に合わせて自動でリセットされます。{checklist} ページでカスタマイズできます。"
+    },
+    "completions": {
+      "header": "コンテンツとクエストの完了",
+      "text1": "コンテンツとクエストは関連するアチーブメントから自動でクリア済みになります。対応するアチーブメントがない項目は手動でマークすることもできます。",
+      "text2": "Lodestoneへの反映には数時間かかる場合があります。キャラクターは48時間以内に自動更新されるほか、{settings} から手動更新も可能です。",
+      "textState": "各項目には次の4つのステータスがあります：",
+      "exampleDuty": "サスタシャ浸食洞",
+      "stateClearedVerified": "クリア済み（アチーブメント確認済み）。",
+      "stateCleared": "クリア済み（手動マーク）。",
+      "stateUnknown": "アチーブメントからはクリア状況を判定できません。",
+      "stateNotCleared": "未クリア。"
+    },
+    "otherQuestions": {
+      "header": "その他の質問",
+      "text": "{here}、{discord}、または {bluesky} からお問い合わせください。",
+      "here": "お問い合わせフォーム"
+    }
+  },
+  "privacy": {
+    "title": "プライバシーポリシー",
+    "description": "XIV ToDoにおけるアカウント、キャラクターデータ、Cookieの取り扱いについて。",
+    "lastUpdated": "最終更新日: 2026年12月24日"
+  },
+  "placeholder": {
+    "badge": "v2で準備中",
+    "comingSoonTitle": "{page} は近日公開予定です",
+    "comingSoonDescription": "新しいデータパイプラインとNuxt UI v4で再構築中です。アカウント管理と設定はすでにご利用いただけます。",
+    "backHome": "ホームへ戻る",
+    "openSettings": "設定を開く"
   },
   "character": {
     "notFoundTitle": "キャラクターが見つかりません",
@@ -28,9 +335,18 @@
     "minions": "ミニオン",
     "achievements": "アチーブメント"
   },
+  "shared": {
+    "lodestone": "Lodestone",
+    "cancel": "キャンセル",
+    "close": "閉じる",
+    "portraitAlt": "{name}のポートレート",
+    "hoursShort": "{hours}時間",
+    "minutesShort": "{minutes}分"
+  },
   "error": {
     "notFound": "ページが見つかりません",
     "generic": "エラーが発生しました",
-    "backHome": "ホームへ戻る"
+    "backHome": "ホームへ戻る",
+    "openHelp": "ヘルプ"
   }
 }
