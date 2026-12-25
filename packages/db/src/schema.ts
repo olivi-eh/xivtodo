@@ -16,9 +16,15 @@ export type ScrapeJobStatus = "queued" | "running" | "done" | "failed";
 export interface UserSettings {
   spoilersOption: 0 | 1 | 2;
   patchNumsOption: 0 | 1 | 2;
-  themeOption: 0 | 1;
+  themeOption: 0 | 1 | 2;
   latestNewsSeen: number;
   latestCountdownSeen: number;
+}
+
+export interface ExploratoryLevels {
+  eureka?: number;
+  bozja?: number;
+  occultCrescent?: number;
 }
 
 export const DEFAULT_USER_SETTINGS: UserSettings = {
@@ -102,6 +108,10 @@ export const characters = sqliteTable(
     grandCompanyRankId: integer("grand_company_rank_id"),
     jobLevels: text("job_levels", { mode: "json" })
       .$type<Record<string, number>>()
+      .notNull()
+      .default({}),
+    exploratoryLevels: text("exploratory_levels", { mode: "json" })
+      .$type<ExploratoryLevels>()
       .notNull()
       .default({}),
     profilePublic: integer("profile_public", { mode: "boolean" }).notNull().default(true),

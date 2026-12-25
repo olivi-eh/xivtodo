@@ -1,3 +1,4 @@
+import type { ExploratoryLevels } from "@xivtodo/db";
 import { normalizeLocaleCode, type LocaleCode } from "./catalog";
 
 export interface GenderedLocalizedName {
@@ -89,6 +90,35 @@ export const GRAND_COMPANIES: Record<number, SimpleLocalizedName> = {
 export const MAX_JOB_LEVEL_STANDARD = 100;
 export const MAX_JOB_LEVEL_BLU = 80;
 export const MAX_JOB_LEVEL_BST = 50;
+
+export interface ExploratoryMissionDefinition {
+  key: keyof ExploratoryLevels;
+  labelKey: string;
+  maxLevel: number;
+}
+
+export const EXPLORATORY_MISSIONS: readonly ExploratoryMissionDefinition[] = [
+  { key: "eureka", labelKey: "profile.elementalLevel", maxLevel: 60 },
+  { key: "bozja", labelKey: "profile.resistanceRank", maxLevel: 25 },
+  { key: "occultCrescent", labelKey: "profile.knowledgeLevel", maxLevel: 40 },
+];
+
+export function resolveExploratoryMissionState(
+  mission: ExploratoryMissionDefinition,
+  exploratoryLevels: ExploratoryLevels | null | undefined,
+): {
+  level: number;
+  unlocked: boolean;
+  isMaxLevel: boolean;
+  progressPercent: number;
+} {
+  const raw = exploratoryLevels?.[mission.key];
+  const level = typeof raw === "number" && raw > 0 ? raw : 0;
+  const unlocked = level > 0;
+  const isMaxLevel = level >= mission.maxLevel;
+  const progressPercent = unlocked ? Math.min(100, (level / mission.maxLevel) * 100) : 0;
+  return { level, unlocked, isMaxLevel, progressPercent };
+}
 
 export const JOB_ROLE_GROUPS: ReadonlyArray<{
   role: JobRole;

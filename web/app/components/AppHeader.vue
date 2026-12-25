@@ -58,6 +58,27 @@ const navItems = computed<NavigationMenuItem[]>(() => {
       active: isNavActive("/challenges"),
     },
     {
+      label: t("nav.collections"),
+      icon: "i-fa-solid-sparkles",
+      active: isNavActive("/mounts") || isNavActive("/minions"),
+      children: [
+        {
+          label: t("nav.mounts"),
+          description: t("home.dashboard.card.mountsDesc"),
+          icon: "i-fa-solid-horse-saddle",
+          to: "/mounts",
+          active: isNavActive("/mounts"),
+        },
+        {
+          label: t("nav.minions"),
+          description: t("home.dashboard.card.minionsDesc"),
+          icon: "i-fa-solid-cat-space",
+          to: "/minions",
+          active: isNavActive("/minions"),
+        },
+      ],
+    },
+    {
       label: t("nav.checklist"),
       icon: "i-fa-solid-list-check",
       to: "/checklist",
@@ -70,7 +91,16 @@ const navItems = computed<NavigationMenuItem[]>(() => {
 
 // Key UNavigationMenu by its structural route list so Nuxt UI's internal index-keyed v-for
 // never reuses an existing link's DOM/icon classes when Profile appears or disappears.
-const navStructureKey = computed(() => navItems.value.map((item) => String(item.to ?? "")).join("|"));
+const navStructureKey = computed(() =>
+  navItems.value.map((item) => String(item.to ?? item.label ?? "")).join("|"),
+);
+
+watch(
+  () => route.fullPath,
+  () => {
+    mobileMenuOpen.value = false;
+  },
+);
 
 const localeMenuItems = computed<DropdownMenuItem[][]>(() => [
   [
@@ -177,11 +207,22 @@ const accountMenuItems = computed<DropdownMenuItem[][]>(() => {
 });
 
 function toggleColorMode() {
-  const nextIsLight = colorMode.value === "dark";
-  colorMode.preference = nextIsLight ? "light" : "dark";
+  const nextScheme = colorMode.value === "dark" ? "light" : "dark";
+  const systemPrefersDark =
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const systemScheme = systemPrefersDark ? "dark" : "light";
+
+  // Follow Modern Web Guidance: toggling back to the OS scheme restores "system"
+  const nextPreference = nextScheme === systemScheme ? "system" : nextScheme;
+  const nextThemeOption: 0 | 1 | 2 =
+    nextPreference === "system" ? 2 : nextPreference === "light" ? 1 : 0;
+
+  colorMode.preference = nextPreference;
 
   if (loggedIn.value) {
-    updateSettings({ themeOption: nextIsLight ? 1 : 0 }).catch(() => {
+    updateSettings({ themeOption: nextThemeOption }).catch(() => {
       // Keep local color mode preference even if background save fails
     });
   }

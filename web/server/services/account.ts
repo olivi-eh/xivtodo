@@ -76,6 +76,24 @@ export async function patchUserSettings(
   return nextSettings;
 }
 
+export async function updateUserDisplayName(
+  db: Database,
+  user: AuthenticatedUser,
+  displayName: string,
+  nowSec: number = Math.floor(Date.now() / 1000),
+): Promise<string> {
+  const trimmed = displayName.trim();
+  await db
+    .update(users)
+    .set({
+      displayName: trimmed,
+      updatedAt: nowSec,
+    })
+    .where(eq(users.id, user.id));
+
+  return trimmed;
+}
+
 export async function getUserBootstrap(
   db: Database,
   user: AuthenticatedUser,

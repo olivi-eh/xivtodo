@@ -193,6 +193,7 @@ useSeoMeta({
         :verified-map="encountersVerified"
         :manual-ids="manualEncounterIds"
         show-bio
+        link-collections
       />
     </template>
   </UContainer>

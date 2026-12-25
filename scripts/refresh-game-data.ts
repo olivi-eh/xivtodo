@@ -10,6 +10,11 @@ import {
   type LocaleCode,
 } from "../web/shared/data/catalog.js";
 
+const RawCollectSourceSchema = z.object({
+  type: z.string().nullish(),
+  text: z.string().nullish(),
+});
+
 const RawCollectEntrySchema = z.object({
   id: z.number().int().positive(),
   name: z.string().min(1),
@@ -18,6 +23,21 @@ const RawCollectEntrySchema = z.object({
     .boolean()
     .nullish()
     .transform((v) => Boolean(v)),
+  patch: z
+    .string()
+    .nullish()
+    .transform((v) => (v ?? "").trim()),
+  sources: z
+    .array(RawCollectSourceSchema)
+    .nullish()
+    .transform((list) =>
+      (list ?? [])
+        .map((s) => ({
+          type: (s.type ?? "").trim(),
+          text: (s.text ?? "").trim(),
+        }))
+        .filter((s) => s.type.length > 0 && s.text.length > 0),
+    ),
 });
 
 const RawCollectResponseSchema = z.object({
@@ -108,6 +128,8 @@ function buildTrimmedCatalog(entries: RawCollectEntry[]): CollectionCatalog {
       name: entry.name,
       icon: entry.icon,
       tradeable: entry.tradeable,
+      patch: entry.patch,
+      sources: entry.sources,
     };
   }
   return CollectionCatalogSchema.parse(catalog);

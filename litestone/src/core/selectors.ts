@@ -8,6 +8,7 @@ export const SelectorsSchema = z.object({
   }),
   paths: z.object({
     profile: z.string().includes("{id}"),
+    classJob: z.string().includes("{id}"),
     achievements: z.string().includes("{id}"),
     achievementsPage: z.string().includes("{id}").includes("{page}"),
     mounts: z.string().includes("{id}"),
@@ -29,6 +30,15 @@ export const SelectorsSchema = z.object({
     jobLevelItem: z.string().min(1),
     worldRegex: z.string().min(1),
     freeCompanyIdRegex: z.string().min(1),
+  }),
+  classJob: z.object({
+    standardJobItem: z.string().min(1),
+    exploratoryBlock: z.string().min(1),
+    exploratoryLevel: z.string().min(1),
+    exploratoryName: z.string().min(1),
+    eurekaIcon: z.string().min(1),
+    bozjaIcon: z.string().min(1),
+    occultCrescentIcon: z.string().min(1),
   }),
   achievements: z.object({
     privateMarker: z.string().min(1),

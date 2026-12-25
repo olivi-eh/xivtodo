@@ -1,0 +1,1 @@
+ALTER TABLE `characters` ADD `exploratory_levels` text DEFAULT '{}' NOT NULL;

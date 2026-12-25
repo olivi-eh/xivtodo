@@ -8,11 +8,30 @@ const saving = ref(false);
 const form = reactive<{
   spoilersOption: 0 | 1 | 2;
   patchNumsOption: 0 | 1 | 2;
-  themeOption: 0 | 1;
+  themeOption: 0 | 1 | 2;
 }>({
   spoilersOption: account.value?.user.settings.spoilersOption ?? 0,
   patchNumsOption: account.value?.user.settings.patchNumsOption ?? 0,
   themeOption: account.value?.user.settings.themeOption ?? 0,
+});
+
+const systemPrefersDark = ref<boolean | null>(null);
+let mediaQuery: MediaQueryList | null = null;
+
+function handleSystemColorSchemeChange(event: MediaQueryListEvent) {
+  systemPrefersDark.value = event.matches;
+}
+
+onMounted(() => {
+  if (typeof window !== "undefined" && typeof window.matchMedia === "function") {
+    mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    systemPrefersDark.value = mediaQuery.matches;
+    mediaQuery.addEventListener("change", handleSystemColorSchemeChange);
+  }
+});
+
+onBeforeUnmount(() => {
+  mediaQuery?.removeEventListener("change", handleSystemColorSchemeChange);
 });
 
 watch(
@@ -47,10 +66,25 @@ const patchNumberItems = computed(() => [
   { label: t("settings.preferences.patchNumbers.option2"), value: 2 },
 ]);
 
-const themeItems = computed(() => [
-  { label: t("settings.preferences.theme.option0"), value: 0 },
-  { label: t("settings.preferences.theme.option1"), value: 1 },
-]);
+const themeItems = computed(() => {
+  const resolvedMode =
+    systemPrefersDark.value === null
+      ? null
+      : systemPrefersDark.value
+        ? t("settings.preferences.theme.darkShort")
+        : t("settings.preferences.theme.lightShort");
+
+  return [
+    { label: t("settings.preferences.theme.option0"), value: 0 },
+    { label: t("settings.preferences.theme.option1"), value: 1 },
+    {
+      label: resolvedMode
+        ? t("settings.preferences.theme.option2WithResolved", { mode: resolvedMode })
+        : t("settings.preferences.theme.option2"),
+      value: 2,
+    },
+  ];
+});
 
 async function handleSave() {
   saving.value = true;

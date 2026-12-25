@@ -1,8 +1,14 @@
-import { createDb, sessions } from "@xivtodo/db";
+import { createDb, sessions, users } from "@xivtodo/db";
 import { applyD1Migrations, env } from "cloudflare:test";
 import { eq } from "drizzle-orm";
 import { beforeAll, describe, expect, it } from "vitest";
-import { listLinkedAccounts, patchUserSettings, unlinkOAuthAccount } from "../server/services/account";
+import { UpdateProfileSchema } from "../shared/schemas/settings";
+import {
+  listLinkedAccounts,
+  patchUserSettings,
+  unlinkOAuthAccount,
+  updateUserDisplayName,
+} from "../server/services/account";
 import {
   isOAuthProvider,
   resolveOAuthUser,
@@ -138,20 +144,32 @@ describe("Auth, OAuth linking, and D1 sessions", () => {
     expect(await verifySessionToken(db, s2.token, tLater)).toBeNull();
     expect(await verifySessionToken(db, s1.token, tLater)).not.toBeNull();
 
-    // Patch settings updates only provided fields
+    // Patch settings updates only provided fields (including System themeOption = 2)
     const updatedSettings = await patchUserSettings(
       db,
       auth1!.user,
-      { spoilersOption: 2, themeOption: 1 },
+      { spoilersOption: 2, themeOption: 2 },
       tLater,
     );
     expect(updatedSettings).toEqual({
       spoilersOption: 2,
       patchNumsOption: 0,
-      themeOption: 1,
+      themeOption: 2,
       latestNewsSeen: 0,
       latestCountdownSeen: 0,
     });
+
+    // Update custom display name and validate schema constraints
+    expect(UpdateProfileSchema.parse({ displayName: "  Finiks  " })).toEqual({
+      displayName: "Finiks",
+    });
+    expect(() => UpdateProfileSchema.parse({ displayName: "   " })).toThrow();
+    expect(() => UpdateProfileSchema.parse({ displayName: "a".repeat(65) })).toThrow();
+
+    const savedName = await updateUserDisplayName(db, auth1!.user, "  Finiks  ", tLater + 10);
+    expect(savedName).toBe("Finiks");
+    const [updatedUser] = await db.select().from(users).where(eq(users.id, created.userId));
+    expect(updatedUser?.displayName).toBe("Finiks");
 
     // Global revoke removes remaining sessions
     await revokeAllSessionsForUser(db, created.userId);

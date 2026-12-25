@@ -1,10 +1,12 @@
 import { LodestoneFetcher, type FetchImpl } from "./fetcher.js";
 import { assembleAchievements, parseAchievementPageHtml } from "./parsers/achievements.js";
+import { parseClassJobHtml } from "./parsers/class-job.js";
 import { parseCollectionHtml } from "./parsers/collections.js";
 import { parseProfileHtml, type ParsedProfilePage } from "./parsers/profile.js";
 import { formatLodestonePath, selectors } from "./selectors.js";
 import {
   CharacterScrapeResultSchema,
+  type ExploratoryLevels,
   type ScrapeMetrics,
   type ScrapeMode,
   type ScrapeOutput,
@@ -61,6 +63,17 @@ export class LitestoneScraper {
     const path = formatLodestonePath(selectors.paths.profile, { id: characterId });
     const { html, rawBytes } = await this.fetcher.fetchHtml(path, { characterId });
     const data = parseProfileHtml(characterId, html);
+    return {
+      data,
+      timing: { durationMs: Date.now() - start, requests: 1, bytes: rawBytes },
+    };
+  }
+
+  async scrapeClassJob(characterId: number): Promise<{ data: ExploratoryLevels; timing: SectionTiming }> {
+    const start = Date.now();
+    const path = formatLodestonePath(selectors.paths.classJob, { id: characterId });
+    const { html, rawBytes } = await this.fetcher.fetchHtml(path, { characterId });
+    const data = parseClassJobHtml(html);
     return {
       data,
       timing: { durationMs: Date.now() - start, requests: 1, bytes: rawBytes },
@@ -159,11 +172,20 @@ export class LitestoneScraper {
       profile: profileRes.timing,
     };
 
+    let exploratoryLevels: ExploratoryLevels | null = null;
     let achievements: ScrapedAchievements | null = null;
     let mounts: ScrapedCollection | null = null;
     let minions: ScrapedCollection | null = null;
 
     if (mode === "full") {
+      if (profileRes.data.profile.profilePublic) {
+        const classJobRes = await this.scrapeClassJob(characterId);
+        exploratoryLevels = classJobRes.data;
+        sections.classJob = classJobRes.timing;
+      } else {
+        exploratoryLevels = {};
+      }
+
       // Mounts & minions are lightweight single mobile fetches; run them alongside or sequentially
       const [mountsRes, minionsRes] = await Promise.all([
         this.scrapeMounts(characterId),
@@ -181,11 +203,13 @@ export class LitestoneScraper {
 
     const totalRequests =
       sections.profile.requests +
+      (sections.classJob?.requests ?? 0) +
       (sections.achievements?.requests ?? 0) +
       (sections.mounts?.requests ?? 0) +
       (sections.minions?.requests ?? 0);
     const totalBytes =
       sections.profile.bytes +
+      (sections.classJob?.bytes ?? 0) +
       (sections.achievements?.bytes ?? 0) +
       (sections.mounts?.bytes ?? 0) +
       (sections.minions?.bytes ?? 0);
@@ -193,6 +217,7 @@ export class LitestoneScraper {
     const result = CharacterScrapeResultSchema.parse({
       profile: profileRes.data.profile,
       jobLevels: profileRes.data.jobLevels,
+      exploratoryLevels,
       achievements,
       mounts,
       minions,

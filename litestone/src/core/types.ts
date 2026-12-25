@@ -44,10 +44,20 @@ export const ScrapedCollectionSchema = z.object({
 
 export type ScrapedCollection = z.infer<typeof ScrapedCollectionSchema>;
 
+export const ExploratoryLevelsSchema = z.object({
+  eureka: z.number().int().min(1).max(200).optional(),
+  bozja: z.number().int().min(1).max(200).optional(),
+  occultCrescent: z.number().int().min(1).max(200).optional(),
+});
+
+export type ExploratoryLevels = z.infer<typeof ExploratoryLevelsSchema>;
+
 export const CharacterScrapeResultSchema = z.object({
   profile: ScrapedCharacterProfileSchema,
   /** Flat { [jobId]: level } map (job IDs 1–43) */
   jobLevels: z.record(z.string(), z.number().int().min(1).max(200)),
+  /** Exploratory mission levels parsed from /class_job/ (null on basic scrapes) */
+  exploratoryLevels: ExploratoryLevelsSchema.nullable().default(null),
   achievements: ScrapedAchievementsSchema.nullable(),
   mounts: ScrapedCollectionSchema.nullable(),
   minions: ScrapedCollectionSchema.nullable(),
@@ -68,6 +78,7 @@ export interface ScrapeMetrics {
   totalBytes: number;
   sections: {
     profile: SectionTiming;
+    classJob?: SectionTiming;
     achievements?: SectionTiming;
     mounts?: SectionTiming;
     minions?: SectionTiming;

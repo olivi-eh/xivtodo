@@ -56,6 +56,9 @@ const buildDate = computed(() => runtimeConfig.public.buildDate || "");
           <NuxtLink to="/help" class="hover:text-primary transition-colors">
             {{ t("nav.help") }}
           </NuxtLink>
+          <NuxtLink to="/pricing" class="hover:text-primary transition-colors">
+            {{ t("nav.pricing") }}
+          </NuxtLink>
           <NuxtLink to="/privacy" class="hover:text-primary transition-colors">
             {{ t("nav.privacy") }}
           </NuxtLink>

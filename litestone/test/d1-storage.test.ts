@@ -37,6 +37,7 @@ function makeSampleResult(overrides?: Partial<CharacterScrapeResult>): Character
       grandCompanyRankId: 9,
     },
     jobLevels: { "19": 100, "24": 90 },
+    exploratoryLevels: { eureka: 60, bozja: 25, occultCrescent: 20 },
     achievements: {
       private: false,
       totalAchievements: 2,
@@ -99,6 +100,7 @@ describe("D1ScrapeStorage", () => {
       .where(eq(characters.lodestoneId, 39761778));
     expect(savedChar?.name).toBe("Sample Adventurer");
     expect(savedChar?.jobLevels).toEqual({ "19": 100, "24": 90 });
+    expect(savedChar?.exploratoryLevels).toEqual({ eureka: 60, bozja: 25, occultCrescent: 20 });
     expect(savedChar?.isPublic).toBe(true); // Preserved across scrape upsert
     expect(savedChar?.lastScrapedAt).toBe(1750000000);
 

@@ -111,6 +111,18 @@ const trackerCards = computed(() => {
       description: t("home.dashboard.card.challengesDesc"),
     },
     {
+      to: "/mounts",
+      icon: "i-fa-solid-horse-saddle",
+      title: t("nav.mounts"),
+      description: t("home.dashboard.card.mountsDesc"),
+    },
+    {
+      to: "/minions",
+      icon: "i-fa-solid-cat-space",
+      title: t("nav.minions"),
+      description: t("home.dashboard.card.minionsDesc"),
+    },
+    {
       to: "/checklist",
       icon: "i-fa-solid-list-check",
       title: t("nav.checklist"),

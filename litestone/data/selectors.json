@@ -5,6 +5,7 @@
   },
   "paths": {
     "profile": "/lodestone/character/{id}/",
+    "classJob": "/lodestone/character/{id}/class_job/",
     "achievements": "/lodestone/character/{id}/achievement/",
     "achievementsPage": "/lodestone/character/{id}/achievement/?page={page}",
     "mounts": "/lodestone/character/{id}/mount/",
@@ -26,6 +27,15 @@
     "jobLevelItem": ".character__level__list li",
     "worldRegex": "^(.+?)\\s*\\[(.+?)\\]$",
     "freeCompanyIdRegex": "/freecompany/(\\d+)/"
+  },
+  "classJob": {
+    "standardJobItem": "ul.character__job li",
+    "exploratoryBlock": ".character__job__list",
+    "exploratoryLevel": ".character__job__level",
+    "exploratoryName": ".character__job__name",
+    "eurekaIcon": ".xiv-lds-elemental-level",
+    "bozjaIcon": ".xiv-lds-resistance-level",
+    "occultCrescentIcon": ".xiv-lds-mikaduki-level"
   },
   "achievements": {
     "privateMarker": ".parts__zero",

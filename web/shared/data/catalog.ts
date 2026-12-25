@@ -69,10 +69,17 @@ export interface ChecklistDefaultItem {
   name: Record<LocaleCode, string>;
 }
 
+export interface CollectionSource {
+  type: string;
+  text: string;
+}
+
 export interface CollectionItemMeta {
   name: string;
   icon: string;
   tradeable: boolean;
+  patch: string;
+  sources: CollectionSource[];
 }
 
 export type CollectionCatalog = Record<string, CollectionItemMeta>;
@@ -114,10 +121,17 @@ export const ChecklistDefaultItemSchema = z.object({
   }),
 });
 
+export const CollectionSourceSchema = z.object({
+  type: z.string().min(1),
+  text: z.string().min(1),
+});
+
 export const CollectionItemMetaSchema = z.object({
   name: z.string().min(1),
   icon: z.string().url(),
   tradeable: z.boolean(),
+  patch: z.string(),
+  sources: z.array(CollectionSourceSchema),
 });
 
 export const CollectionCatalogSchema = z.record(

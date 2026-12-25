@@ -10,6 +10,7 @@ import { runCanary } from "../src/worker/canary.js";
 import { handleScrapeQueue } from "../src/worker/queue.js";
 import { MemoryScrapeStorage } from "../src/worker/storage.js";
 import achievementsPrivateHtml from "./fixtures/achievements-private.html?raw";
+import classJobPublicHtml from "./fixtures/class-job-public.html?raw";
 import minionsMobileHtml from "./fixtures/minions-mobile.html?raw";
 import mountsMobileHtml from "./fixtures/mounts-mobile.html?raw";
 import profilePublicHtml from "./fixtures/profile-public.html?raw";
@@ -63,6 +64,7 @@ describe("LitestoneScraper end-to-end (mocked Lodestone inside workerd)", () => 
   it("scrapes full character across paginated achievements and uses mobile UA for mounts/minions", async () => {
     const { fetchImpl, seenRequests } = createMockFetch({
       "/lodestone/character/39761778/": { body: profilePublicHtml },
+      "/lodestone/character/39761778/class_job/": { body: classJobPublicHtml },
       "/lodestone/character/39761778/mount/": { body: mountsMobileHtml },
       "/lodestone/character/39761778/minion/": { body: minionsMobileHtml },
       "/lodestone/character/39761778/achievement/": {
@@ -77,12 +79,17 @@ describe("LitestoneScraper end-to-end (mocked Lodestone inside workerd)", () => 
     const { result, metrics } = await scraper.scrapeCharacter(39761778, "full");
 
     expect(result.profile.name).toBe("Jefferson Keycats");
+    expect(result.exploratoryLevels).toEqual({
+      eureka: 38,
+      bozja: 25,
+      occultCrescent: 15,
+    });
     expect(result.achievements?.totalAchievements).toBe(3);
     expect(result.achievements?.playingSince).toBe(1600000789);
     expect(Object.keys(result.achievements!.achievements)).toHaveLength(3);
     expect(result.mounts?.ids).toHaveLength(49);
     expect(result.minions?.ids).toHaveLength(181);
-    expect(metrics.totalRequests).toBe(5);
+    expect(metrics.totalRequests).toBe(6);
 
     const mountReq = seenRequests.find((r) => r.url.endsWith("/mount/"));
     const profileReq = seenRequests.find((r) => r.url.endsWith("/39761778/"));
@@ -130,6 +137,7 @@ describe("LitestoneScraper end-to-end (mocked Lodestone inside workerd)", () => 
   it("handles private achievements (403) without paginating", async () => {
     const { fetchImpl, seenRequests } = createMockFetch({
       "/lodestone/character/32842664/": { body: profilePublicHtml },
+      "/lodestone/character/32842664/class_job/": { body: classJobPublicHtml },
       "/lodestone/character/32842664/mount/": { body: mountsMobileHtml },
       "/lodestone/character/32842664/minion/": { body: minionsMobileHtml },
       "/lodestone/character/32842664/achievement/": { status: 403, body: achievementsPrivateHtml },
@@ -219,6 +227,7 @@ describe("Queue consumer & canary", () => {
   it("runs daily 1-character canary and reports selector failures", async () => {
     const healthy = createMockFetch({
       "/lodestone/character/39761778/": { body: profilePublicHtml },
+      "/lodestone/character/39761778/class_job/": { body: classJobPublicHtml },
       "/lodestone/character/39761778/mount/": { body: mountsMobileHtml },
       "/lodestone/character/39761778/minion/": { body: minionsMobileHtml },
       "/lodestone/character/39761778/achievement/": {
@@ -228,6 +237,11 @@ describe("Queue consumer & canary", () => {
     const okReport = await runCanary(env, "0 6 * * *", healthy.fetchImpl);
     expect(okReport.ok).toBe(true);
     expect(okReport.summary?.achievements).toBe(2);
+    expect(okReport.summary?.exploratoryLevels).toEqual({
+      eureka: 38,
+      bozja: 25,
+      occultCrescent: 15,
+    });
 
     const broken = createMockFetch({
       "/lodestone/character/39761778/": { body: "<html><body>broken</body></html>" },

@@ -91,6 +91,7 @@ describe("Characters, scrape jobs, checklists, and public profiles", () => {
           dc: "Aether",
           avatar: "https://img2.finalfantasyxiv.com/f/avatar.jpg",
           jobLevels: { "19": 100 },
+          exploratoryLevels: { eureka: 60, bozja: 25, occultCrescent: 20 },
           lastScrapedAt: now + 10,
         })
         .where(eq(characters.lodestoneId, 39761778)),
@@ -160,6 +161,11 @@ describe("Characters, scrape jobs, checklists, and public profiles", () => {
     await updateCharacterVisibility(db, u1Res.userId, 39761778, true);
     const pub = await getPublicCharacterProfile(db, 39761778);
     expect(pub?.character.name).toBe("Jefferson Keycats");
+    expect(pub?.character.exploratoryLevels).toEqual({
+      eureka: 60,
+      bozja: 25,
+      occultCrescent: 20,
+    });
     expect(pub?.collections.mounts).toEqual([1, 2]);
 
     // Checklists (granular + bulk) & encounters
@@ -207,6 +213,11 @@ describe("Characters, scrape jobs, checklists, and public profiles", () => {
 
     await updateCharacterEncounters(db, u1Res.userId, 39761778, [0, 101, 202]);
     const detail = await getTrackedCharacterDetail(db, u1Res.userId, 39761778, now + 20);
+    expect(detail.character.exploratoryLevels).toEqual({
+      eureka: 60,
+      bozja: 25,
+      occultCrescent: 20,
+    });
     expect(detail.encounterIds).toEqual([0, 101, 202]);
     expect(detail.checklistItems).toHaveLength(1);
 

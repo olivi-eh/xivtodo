@@ -62,6 +62,21 @@ test.describe("XIV ToDo v2 frontend & security smoke tests", () => {
     await page.goto("/help");
     await expect(page.locator("main h1")).toHaveText("Help");
 
+    await page.goto("/pricing");
+    await expect(page.locator("main h1")).toHaveText("Pricing");
+    await expect(page.getByText("$30", { exact: true })).toBeVisible();
+    await page.getByRole("button", { name: "Monthly" }).click();
+    await expect(page.getByText("$3", { exact: true })).toBeVisible();
+
+    await page.goto("/mounts");
+    await expect(page.locator("main h1")).toHaveText("Mounts");
+    await expect(page.getByPlaceholder("Search mounts by name, source, or patch...")).toBeVisible();
+    await expect(page.getByText("Company Chocobo", { exact: true })).toBeVisible();
+
+    await page.goto("/minions");
+    await expect(page.locator("main h1")).toHaveText("Minions");
+    await expect(page.getByPlaceholder("Search minions by name, source, or patch...")).toBeVisible();
+
     await page.goto("/privacy");
     await expect(page.locator("main h1")).toHaveText("Privacy policy");
 

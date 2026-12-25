@@ -41,6 +41,7 @@
 
 :root,
 .light {
+  color-scheme: light;
   --ui-primary: #0f7a4d;
   --ui-bg: #f4f8f5;
   --ui-bg-muted: #eaf2ec;
@@ -60,6 +61,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --ui-primary: #34d399;
   --ui-bg: #0b120f;
   --ui-bg-muted: #101b16;
@@ -128,6 +130,12 @@ html {
   .xt-card-glow {
     background: Canvas;
   }
+}
+
+/* Defer off-screen rendering for long collection lists */
+.xt-deferred-item {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 72px;
 }
 
 /* Clean horizontal pill scroll strips on mobile */

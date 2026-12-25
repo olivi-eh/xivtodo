@@ -29,7 +29,11 @@
     "activeCharacter": "Aktiver Charakter",
     "settingsAndCharacters": "Einstellungen & Charaktere",
     "noCharacters": "Füge deine Charaktere in den Einstellungen hinzu",
-    "primaryLabel": "Hauptnavigation"
+    "primaryLabel": "Hauptnavigation",
+    "collections": "Sammlungen",
+    "mounts": "Reittiere",
+    "minions": "Begleiter",
+    "pricing": "Preise"
   },
   "footer": {
     "trademark": "FINAL FANTASY ist eine eingetragene Marke der Square Enix Holdings Co., Ltd.",
@@ -161,7 +165,9 @@
         "questlinesDesc": "Hauptszenario, Nebenaufträge, Jobs und Relikte.",
         "challengesDesc": "Tiefe Gewölbe, Erkundung, FATEs und Blaumagier.",
         "checklistDesc": "Tägliche, wöchentliche und eigene Aufgaben.",
-        "settingsDesc": "Charaktere, öffentliche Profile, Einstellungen und Sitzungen."
+        "settingsDesc": "Charaktere, öffentliche Profile, Einstellungen und Sitzungen.",
+        "mountsDesc": "Verfolge alle Reittiere im Spiel und filtere nach Quelle oder Patch.",
+        "minionsDesc": "Verfolge alle Begleiter im Spiel und sieh, welche noch fehlen."
       }
     }
   },
@@ -237,9 +243,13 @@
       },
       "theme": {
         "label": "Erscheinungsbild",
-        "hint": "Präferenz der Webseitendarstellung.",
+        "hint": "Wähle Dunkel (Nacht), Hell (Tag) oder die Systemeinstellung deines Geräts.",
         "option0": "Nacht (dunkel)",
-        "option1": "Tag (hell)"
+        "option1": "Tag (hell)",
+        "option2": "System",
+        "option2WithResolved": "System (aktuell {mode})",
+        "darkShort": "dunkel",
+        "lightShort": "hell"
       },
       "save": "Einstellungen speichern",
       "saving": "Wird gespeichert...",
@@ -265,7 +275,14 @@
       "signOutEverywhere": "Überall abmelden",
       "signOutEverywhereModalTitle": "Auf allen Geräten abmelden?",
       "signOutEverywhereModalDescription": "Alle aktiven Sitzungen werden sofort beendet, einschließlich dieses Browsers.",
-      "signOutEverywhereConfirm": "Überall abmelden"
+      "signOutEverywhereConfirm": "Überall abmelden",
+      "displayNameHeading": "Anzeigename",
+      "displayNameDescription": "Passe an, wie XIV ToDo dich auf der Seite begrüßt.",
+      "displayNameLabel": "Dein Anzeigename",
+      "displayNamePlaceholder": "Abenteurer",
+      "displayNameHint": "Wird in der Begrüßung und im Kontomenü angezeigt. Standardmäßig dein Anmelde-Benutzername.",
+      "displayNameSave": "Speichern",
+      "displayNameReset": "Zurücksetzen"
     },
     "messages": {
       "preferencesSaved": "Einstellungen aktualisiert!",
@@ -295,7 +312,10 @@
       "sessionRevokeError": "Sitzung konnte nicht widerrufen werden.",
       "providerLinked": "{provider}-Konto verknüpft.",
       "providerUnlinked": "Konto getrennt.",
-      "providerUnlinkError": "Konto konnte nicht getrennt werden."
+      "providerUnlinkError": "Konto konnte nicht getrennt werden.",
+      "displayNameSaved": "Anzeigename aktualisiert.",
+      "displayNameReset": "Anzeigename auf Standard zurückgesetzt.",
+      "displayNameSaveError": "Anzeigename konnte nicht aktualisiert werden. Bitte versuche es erneut."
     }
   },
   "help": {
@@ -471,7 +491,8 @@
     "awaitingSyncDescription": "Dein Charakter wird derzeit vom Lodestone synchronisiert. Schau gleich noch einmal vorbei oder prüfe den Status in den Einstellungen.",
     "profilePrivateTitle": "Profil auf dem Lodestone ist privat",
     "profileNotPublic": "Das Profil dieses Charakters ist auf dem Lodestone nicht öffentlich sichtbar.",
-    "achievementsNotPublic": "Die Errungenschaften dieses Charakters sind auf dem Lodestone nicht öffentlich sichtbar."
+    "achievementsNotPublic": "Die Errungenschaften dieses Charakters sind auf dem Lodestone nicht öffentlich sichtbar.",
+    "knowledgeLevel": "Wissensstufe"
   },
   "encounters": {
     "msqContent": "Teil der Hauptszenario-Aufträge (MSQ)",
@@ -569,5 +590,78 @@
     "moveDown": "Nach unten",
     "allDailiesDone": "Alle Dailies erledigt!",
     "allWeekliesDone": "Alle Weeklies erledigt!"
+  },
+  "pricing": {
+    "title": "Preise",
+    "description": "Alle Kernfunktionen von XIV ToDo bleiben dauerhaft kostenlos. Optionale Supporter-Pläne helfen beim Betrieb.",
+    "previewNoticeTitle": "Supporter-Abos kommen bald",
+    "previewNoticeDescription": "Diese Seite ist eine Vorschau der geplanten Stufen. Abos sind noch nicht aktiv — bis dahin kannst du das Projekt auf Ko-fi unterstützen.",
+    "billingToggleLabel": "Abrechnungszeitraum",
+    "monthly": "Monatlich",
+    "yearly": "Jährlich",
+    "twoMonthsFree": "2 Monate gratis",
+    "perMonth": "/ Monat",
+    "perYear": "/ Jahr",
+    "free": {
+      "name": "Kostenlos",
+      "tagline": "Alles, was du brauchst, um deine Abenteuer in Eorzea zu verfolgen.",
+      "price": "0 $",
+      "cadence": "für immer",
+      "feature1": "Vollständige Tracker für Inhalte, Aufträge, Herausforderungen und Sammlungen",
+      "feature2": "Anpassbare tägliche, wöchentliche und eigene Checklisten",
+      "feature3": "Lodestone-Sync für mehrere Charaktere und öffentliche Profile",
+      "feature4": "Spoiler-Schutz, Dunkel-/Hell-/System-Design und 4 Sprachen",
+      "ctaSignedIn": "Zurück zum Dashboard"
+    },
+    "supporter": {
+      "name": "Supporter",
+      "badge": "XIV ToDo unterstützen",
+      "tagline": "Für Abenteurer, die Hosting unterstützen und kleine Extras freischalten möchten.",
+      "priceMonthly": "3 $",
+      "priceYearly": "30 $",
+      "yearlyBreakdown": "2,50 $ / Monat bei jährlicher Zahlung — 2 Monate gratis",
+      "monthlyHint": "Wechsle zu jährlicher Zahlung für 2 Monate gratis (30 $ / Jahr)",
+      "feature1": "Alles aus dem kostenlosen Tarif",
+      "feature2": "Unterstützt direkt das Hosting und die Weiterentwicklung von XIV ToDo",
+      "feature3": "Platzhalter: schnellere & häufigere Lodestone-Aktualisierungen",
+      "feature4": "Platzhalter: zusätzliche Charakterplätze und Anpassungsoptionen",
+      "feature5": "Platzhalter: Supporter-Abzeichen und früher Zugang zu neuen Trackern",
+      "ctaComingSoon": "Abos demnächst verfügbar",
+      "placeholderNote": "Vorteile und Abrechnungsdetails sind Platzhalter, bis der Checkout bereit ist."
+    },
+    "faq": {
+      "heading": "Häufig gestellte Fragen",
+      "q1": "Bleiben die Kernfunktionen von XIV ToDo kostenlos?",
+      "a1": "Ja. Inhalte, Aufträge, Herausforderungen, Sammlungen und Checklisten bleiben für alle dauerhaft kostenlos.",
+      "q2": "Wie funktioniert die jährliche Abrechnung?",
+      "a2": "Jährliche Abrechnung kostet 30 $ pro Jahr statt 3 $ pro Monat — du sparst also 2 Monate.",
+      "q3": "Kann ich jederzeit kündigen?",
+      "a3": "Sobald Abos starten, kannst du jederzeit kündigen und deine Vorteile bis zum Ende des Abrechnungszeitraums behalten."
+    }
+  },
+  "collections": {
+    "progressSummary": "{obtained} / {total} erhalten",
+    "searchMounts": "Reittiere nach Name, Quelle oder Patch suchen...",
+    "searchMinions": "Begleiter nach Name, Quelle oder Patch suchen...",
+    "clearSearch": "Suche leeren",
+    "ownershipFilterLabel": "Nach Besitz filtern",
+    "filterAll": "Alle",
+    "filterObtained": "Erhalten ({count})",
+    "filterMissing": "Fehlend ({count})",
+    "tradeableOnly": "Handelbar",
+    "sourceFilterLabel": "Nach Quelle filtern",
+    "allSources": "Alle Quellen",
+    "sortLabel": "Sortierung",
+    "sortPatchDesc": "Patch: neueste",
+    "sortPatchAsc": "Patch: älteste",
+    "sortNameAsc": "Name: A–Z",
+    "sortNameDesc": "Name: Z–A",
+    "expansionFilterLabel": "Nach Erweiterung filtern",
+    "showingCount": "{shown} von {total} angezeigt",
+    "resetFilters": "Filter zurücksetzen",
+    "noMatchesTitle": "Keine Treffer",
+    "noMatchesDescription": "Passe deinen Suchbegriff an oder setze einen aktiven Filter zurück.",
+    "notObtained": "Nicht erhalten",
+    "unknownSource": "Quelle unbekannt"
   }
 }

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { TabsItem } from "@nuxt/ui";
+import type { ExploratoryLevels } from "@xivtodo/db";
 import { ALL_DUTY_ENTRIES } from "../../../shared/data/all-duties";
 import { CHALLENGE_CATEGORIES, CHALLENGE_SECTIONS } from "../../../shared/data/challenges";
 import { ENCOUNTER_CATEGORIES, ENCOUNTER_EXPANSIONS } from "../../../shared/data/encounters";
@@ -32,6 +33,7 @@ interface PublicCharacterResponse {
     grandCompanyId: number | null;
     grandCompanyRankId: number | null;
     jobLevels: Record<string, number>;
+    exploratoryLevels?: ExploratoryLevels;
     profilePublic: boolean;
     achievementsPrivate: boolean;
     totalAchievements: number;

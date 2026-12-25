@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import type { ExploratoryLevels } from "@xivtodo/db";
 import { CHALLENGE_CATEGORIES, CHALLENGE_SECTIONS } from "../../../shared/data/challenges";
 import { ENCOUNTER_CATEGORIES, ENCOUNTER_EXPANSIONS } from "../../../shared/data/encounters";
 import {
+  EXPLORATORY_MISSIONS,
   GRAND_COMPANIES,
   GUARDIANS,
   RACES,
@@ -10,6 +12,7 @@ import {
   getGrandCompanyIconPath,
   getGuardianIconPath,
   getTownIconPath,
+  resolveExploratoryMissionState,
   resolveGenderedName,
   resolveSimpleLookupName,
 } from "../../../shared/data/profile-lookups";
@@ -35,6 +38,7 @@ export interface ProfileOverviewCharacter {
   grandCompanyId: number | null;
   grandCompanyRankId: number | null;
   jobLevels: Record<string, number>;
+  exploratoryLevels?: ExploratoryLevels;
   profilePublic: boolean;
   achievementsPrivate: boolean;
   totalAchievements: number;
@@ -49,10 +53,12 @@ interface Props {
   verifiedMap: Record<number, VerifiedDutyStatus>;
   manualIds: ReadonlySet<number>;
   showBio?: boolean;
+  linkCollections?: boolean;
 }
 
 const props = withDefaults(defineProps<Props>(), {
   showBio: false,
+  linkCollections: false,
 });
 
 const { t, locale } = useI18n();
@@ -85,6 +91,18 @@ const playingSinceFormatted = computed(() => {
 
 const hasBio = computed(
   () => props.showBio && Boolean(props.character.bio && props.character.bio.trim() !== "" && props.character.bio.trim() !== "-"),
+);
+
+const exploratoryMissionRows = computed(() =>
+  EXPLORATORY_MISSIONS.map((mission) => {
+    const state = resolveExploratoryMissionState(mission, props.character.exploratoryLevels);
+    return {
+      key: mission.key,
+      label: t(mission.labelKey),
+      maxLevel: mission.maxLevel,
+      ...state,
+    };
+  }),
 );
 </script>
 
@@ -127,7 +145,12 @@ const hasBio = computed(
               {{ props.character.achievementsPrivate ? "—" : props.character.totalAchievements.toLocaleString(locale) }}
             </div>
           </div>
-          <div class="rounded-xl border border-default bg-elevated/70 p-2.5">
+          <component
+            :is="props.linkCollections ? resolveComponent('NuxtLink') : 'div'"
+            :to="props.linkCollections ? '/mounts' : undefined"
+            class="rounded-xl border border-default bg-elevated/70 p-2.5 transition-colors"
+            :class="props.linkCollections && 'hover:border-primary/50 hover:bg-elevated focus-visible:outline-2 focus-visible:outline-primary'"
+          >
             <div class="flex items-center justify-center gap-1 text-[11px] text-muted">
               <UIcon name="i-fa-solid-horse-saddle" class="size-3 text-primary/80" />
               <span>{{ t("character.mounts") }}</span>
@@ -135,8 +158,13 @@ const hasBio = computed(
             <div class="mt-0.5 font-mono text-base font-semibold text-highlighted tabular-nums">
               {{ props.mountsCount.toLocaleString(locale) }}
             </div>
-          </div>
-          <div class="rounded-xl border border-default bg-elevated/70 p-2.5">
+          </component>
+          <component
+            :is="props.linkCollections ? resolveComponent('NuxtLink') : 'div'"
+            :to="props.linkCollections ? '/minions' : undefined"
+            class="rounded-xl border border-default bg-elevated/70 p-2.5 transition-colors"
+            :class="props.linkCollections && 'hover:border-primary/50 hover:bg-elevated focus-visible:outline-2 focus-visible:outline-primary'"
+          >
             <div class="flex items-center justify-center gap-1 text-[11px] text-muted">
               <UIcon name="i-fa-solid-cat-space" class="size-3 text-primary/80" />
               <span>{{ t("character.minions") }}</span>
@@ -144,7 +172,7 @@ const hasBio = computed(
             <div class="mt-0.5 font-mono text-base font-semibold text-highlighted tabular-nums">
               {{ props.minionsCount.toLocaleString(locale) }}
             </div>
-          </div>
+          </component>
         </div>
       </div>
 
@@ -259,6 +287,49 @@ const hasBio = computed(
               {{ t("profile.playingSince") }}
             </dt>
             <dd class="mt-0.5 text-highlighted">{{ playingSinceFormatted }}</dd>
+          </div>
+
+          <div class="sm:col-span-2 lg:col-span-1 pt-2 border-t border-default/60">
+            <dt class="text-xs font-semibold uppercase tracking-wide text-primary">
+              {{ t("profile.exploratoryMissions") }}
+            </dt>
+            <dd class="mt-2 space-y-2">
+              <div
+                v-for="mission in exploratoryMissionRows"
+                :key="mission.key"
+                class="space-y-1"
+              >
+                <div class="flex items-baseline justify-between gap-2 text-sm">
+                  <span class="text-toned">{{ mission.label }}</span>
+                  <span
+                    class="font-mono tabular-nums"
+                    :class="[
+                      !mission.unlocked
+                        ? 'text-muted'
+                        : mission.isMaxLevel
+                          ? 'font-bold text-primary'
+                          : 'font-medium text-highlighted',
+                    ]"
+                  >
+                    <template v-if="mission.unlocked">
+                      {{ mission.level }}<span class="text-xs text-muted"> / {{ mission.maxLevel }}</span>
+                    </template>
+                    <template v-else>—</template>
+                  </span>
+                </div>
+                <div
+                  v-if="mission.unlocked"
+                  class="h-1 w-full rounded-full bg-accented overflow-hidden"
+                  aria-hidden="true"
+                >
+                  <div
+                    class="h-full rounded-full transition-all"
+                    :class="mission.isMaxLevel ? 'bg-primary' : 'bg-primary/70'"
+                    :style="{ width: `${mission.progressPercent}%` }"
+                  />
+                </div>
+              </div>
+            </dd>
           </div>
         </dl>
       </UCard>

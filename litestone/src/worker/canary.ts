@@ -10,6 +10,11 @@ export interface CanaryReport {
   summary?: {
     name: string;
     jobs: number;
+    exploratoryLevels: {
+      eureka?: number;
+      bozja?: number;
+      occultCrescent?: number;
+    };
     achievements: number;
     totalAchievements: number;
     mounts: number;
@@ -142,6 +147,7 @@ export async function runCanary(env: Env, cron?: string, fetchImpl?: typeof fetc
       summary: {
         name: result.profile.name,
         jobs: Object.keys(result.jobLevels).length,
+        exploratoryLevels: result.exploratoryLevels ?? {},
         achievements: scrapedAch,
         totalAchievements: result.achievements.totalAchievements,
         mounts: result.mounts.ids.length,

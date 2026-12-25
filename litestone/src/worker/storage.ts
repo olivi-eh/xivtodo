@@ -116,7 +116,7 @@ export class D1ScrapeStorage implements ScrapeStorage {
 
   async saveCharacterScrape(jobId: string, result: CharacterScrapeResult): Promise<void> {
     const now = Math.floor(Date.now() / 1000);
-    const { profile, jobLevels, achievements, mounts, minions, scrapedAt } = result;
+    const { profile, jobLevels, exploratoryLevels, achievements, mounts, minions, scrapedAt } = result;
 
     const characterValues = {
       lodestoneId: profile.lodestoneId,
@@ -137,6 +137,7 @@ export class D1ScrapeStorage implements ScrapeStorage {
       grandCompanyId: profile.grandCompanyId,
       grandCompanyRankId: profile.grandCompanyRankId,
       jobLevels,
+      ...(exploratoryLevels !== null ? { exploratoryLevels } : {}),
       profilePublic: profile.profilePublic,
       ...(achievements
         ? {
@@ -173,6 +174,7 @@ export class D1ScrapeStorage implements ScrapeStorage {
           grandCompanyId: characterValues.grandCompanyId,
           grandCompanyRankId: characterValues.grandCompanyRankId,
           jobLevels: characterValues.jobLevels,
+          ...(exploratoryLevels !== null ? { exploratoryLevels } : {}),
           profilePublic: characterValues.profilePublic,
           ...(achievements
             ? {

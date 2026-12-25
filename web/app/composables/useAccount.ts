@@ -90,7 +90,12 @@ export function useAccount() {
 
   function syncThemeFromSettings(settings: UserSettings | undefined): void {
     if (!settings) return;
-    const desired = settings.themeOption === 1 ? "light" : "dark";
+    const desired =
+      settings.themeOption === 2
+        ? "system"
+        : settings.themeOption === 1
+          ? "light"
+          : "dark";
     if (colorMode.preference !== desired) {
       colorMode.preference = desired;
     }
@@ -165,6 +170,24 @@ export function useAccount() {
     return settings;
   }
 
+  async function updateDisplayName(displayName: string): Promise<string | null> {
+    if (!loggedIn.value) return null;
+    const res = await $fetch<{ displayName: string }>("/api/me", {
+      method: "PATCH",
+      body: { displayName },
+    });
+    if (account.value) {
+      account.value = {
+        ...account.value,
+        user: {
+          ...account.value.user,
+          displayName: res.displayName,
+        },
+      };
+    }
+    return res.displayName;
+  }
+
   async function signOut(): Promise<void> {
     try {
       await $fetch("/api/auth/logout", { method: "POST" });
@@ -201,6 +224,7 @@ export function useAccount() {
     refreshAccount,
     ensureAccountLoaded,
     updateSettings,
+    updateDisplayName,
     signOut,
     signOutEverywhere,
   };

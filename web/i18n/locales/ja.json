@@ -29,7 +29,11 @@
     "activeCharacter": "アクティブなキャラクター",
     "settingsAndCharacters": "設定・キャラクター",
     "noCharacters": "設定からキャラクターを追加してください",
-    "primaryLabel": "メインナビゲーション"
+    "primaryLabel": "メインナビゲーション",
+    "collections": "コレクション",
+    "mounts": "マウント",
+    "minions": "ミニオン",
+    "pricing": "料金プラン"
   },
   "footer": {
     "trademark": "FINAL FANTASYは、株式会社スクウェア・エニックス・ホールディングスの登録商標です。",
@@ -161,7 +165,9 @@
         "questlinesDesc": "メインクエスト、サイドストーリー、ジョブ、レリック。",
         "challengesDesc": "ディープダンジョン、探索、FATE、青魔道士。",
         "checklistDesc": "デイリー、ウィークリー、自由なメモ欄。",
-        "settingsDesc": "キャラクター管理、公開プロフィール、表示設定、セッション。"
+        "settingsDesc": "キャラクター管理、公開プロフィール、表示設定、セッション。",
+        "mountsDesc": "全マウントの一覧を入手方法やパッチごとにフィルターして管理。",
+        "minionsDesc": "全ミニオンの一覧を確認し、未入手のミニオンを素早く把握。"
       }
     }
   },
@@ -237,9 +243,13 @@
       },
       "theme": {
         "label": "テーマ",
-        "hint": "サイトの外観に関する設定です。",
+        "hint": "ダーク（夜）、ライト（昼）、またはデバイスの設定に合わせるか選択できます。",
         "option0": "ダークモード",
-        "option1": "ライトモード"
+        "option1": "ライトモード",
+        "option2": "システム",
+        "option2WithResolved": "システム（現在: {mode}）",
+        "darkShort": "ダーク",
+        "lightShort": "ライト"
       },
       "save": "設定を保存",
       "saving": "保存中...",
@@ -265,7 +275,14 @@
       "signOutEverywhere": "すべての端末からログアウト",
       "signOutEverywhereModalTitle": "すべての端末からログアウトしますか？",
       "signOutEverywhereModalDescription": "このブラウザを含むすべてのアクティブなセッションが直ちに終了します。",
-      "signOutEverywhereConfirm": "すべてログアウト"
+      "signOutEverywhereConfirm": "すべてログアウト",
+      "displayNameHeading": "表示名",
+      "displayNameDescription": "サイト内の挨拶などで表示される名前をカスタマイズできます。",
+      "displayNameLabel": "表示名",
+      "displayNamePlaceholder": "冒険者",
+      "displayNameHint": "ホームの挨拶やアカウントメニューに表示されます。初期値はログイン元のユーザー名です。",
+      "displayNameSave": "保存",
+      "displayNameReset": "初期値に戻す"
     },
     "messages": {
       "preferencesSaved": "設定を保存しました。",
@@ -295,7 +312,10 @@
       "sessionRevokeError": "セッションを終了できませんでした。",
       "providerLinked": "{provider}アカウントを連携しました。",
       "providerUnlinked": "連携を解除しました。",
-      "providerUnlinkError": "連携を解除できませんでした。"
+      "providerUnlinkError": "連携を解除できませんでした。",
+      "displayNameSaved": "表示名を更新しました。",
+      "displayNameReset": "表示名を初期値に戻しました。",
+      "displayNameSaveError": "表示名を更新できませんでした。もう一度お試しください。"
     }
   },
   "help": {
@@ -471,7 +491,8 @@
     "awaitingSyncDescription": "現在Lodestoneからキャラクターデータを同期しています。しばらくしてから再度確認するか、設定画面で状況を確認してください。",
     "profilePrivateTitle": "Lodestoneプロフィールが非公開です",
     "profileNotPublic": "このキャラクターのプロフィールはLodestoneで公開設定になっていません。",
-    "achievementsNotPublic": "このキャラクターのアチーブメントはLodestoneで公開設定になっていません。"
+    "achievementsNotPublic": "このキャラクターのアチーブメントはLodestoneで公開設定になっていません。",
+    "knowledgeLevel": "ナレッジレベル"
   },
   "encounters": {
     "msqContent": "メインクエストで攻略するコンテンツ",
@@ -569,5 +590,78 @@
     "moveDown": "下へ移動",
     "allDailiesDone": "デイリー完了！",
     "allWeekliesDone": "ウィークリー完了！"
+  },
+  "pricing": {
+    "title": "料金プラン",
+    "description": "XIV ToDoの基本機能はずっと無料です。サポータープランで運営・開発を応援できます。",
+    "previewNoticeTitle": "サポータープランは近日公開予定です",
+    "previewNoticeDescription": "このページは予定されているプランのプレビューです。現在はまだ登録できません。Ko-fiでの応援も歓迎しています。",
+    "billingToggleLabel": "お支払い周期",
+    "monthly": "月額",
+    "yearly": "年額",
+    "twoMonthsFree": "2ヶ月分お得",
+    "perMonth": "/ 月",
+    "perYear": "/ 年",
+    "free": {
+      "name": "無料プラン",
+      "tagline": "エオルゼアでの冒険を記録するためのすべての基本機能。",
+      "price": "$0",
+      "cadence": "ずっと無料",
+      "feature1": "コンテンツ・クエスト・チャレンジ・コレクションの進捗トラッカー",
+      "feature2": "カスタマイズ可能なデイリー・ウィークリー・メモ用チェックリスト",
+      "feature3": "複数キャラクターのLodestone同期と公開プロフィール機能",
+      "feature4": "ネタバレ防止ぼかし、ダーク/ライト/システムテーマ、4言語対応",
+      "ctaSignedIn": "ダッシュボードへ戻る"
+    },
+    "supporter": {
+      "name": "サポーター",
+      "badge": "XIV ToDoを応援",
+      "tagline": "サーバー維持や今後の開発を応援しつつ特典を利用したい方向け。",
+      "priceMonthly": "$3",
+      "priceYearly": "$30",
+      "yearlyBreakdown": "年払いで実質 $2.50 / 月 — 2ヶ月分お得",
+      "monthlyHint": "年額プランなら2ヶ月分お得（$30 / 年）",
+      "feature1": "無料プランのすべての機能",
+      "feature2": "XIV ToDoのサーバー費用と継続的な開発を直接サポート",
+      "feature3": "予定特典：より高速・高頻度なLodestoneデータ更新",
+      "feature4": "予定特典：キャラクター登録枠の拡張と追加カスタマイズ",
+      "feature5": "予定特典：サポーターバッジと新機能への先行アクセス",
+      "ctaComingSoon": "近日公開予定",
+      "placeholderNote": "特典内容や決済の詳細は準備中のため仮の内容となっています。"
+    },
+    "faq": {
+      "heading": "よくある質問",
+      "q1": "XIV ToDoの基本機能は今後も無料ですか？",
+      "a1": "はい。コンテンツ、クエスト、チャレンジ、コレクション、チェックリストなどの基本機能は今後もすべて無料で利用できます。",
+      "q2": "年額プランの割引はどうなりますか？",
+      "a2": "月額$3のところ年額$30となり、毎月支払う場合と比べて2ヶ月分お得になります。",
+      "q3": "いつでも解約できますか？",
+      "a3": "正式公開後はいつでも解約可能で、現在の請求期間終了までサポーター特典を利用できます。"
+    }
+  },
+  "collections": {
+    "progressSummary": "{obtained} / {total} 入手済み",
+    "searchMounts": "マウント名・入手方法・パッチで検索...",
+    "searchMinions": "ミニオン名・入手方法・パッチで検索...",
+    "clearSearch": "検索をクリア",
+    "ownershipFilterLabel": "所持状況で絞り込み",
+    "filterAll": "すべて",
+    "filterObtained": "入手済み ({count})",
+    "filterMissing": "未入手 ({count})",
+    "tradeableOnly": "取引可能",
+    "sourceFilterLabel": "入手方法で絞り込み",
+    "allSources": "すべての入手方法",
+    "sortLabel": "並び替え",
+    "sortPatchDesc": "パッチ：新しい順",
+    "sortPatchAsc": "パッチ：古い順",
+    "sortNameAsc": "名前：昇順",
+    "sortNameDesc": "名前：降順",
+    "expansionFilterLabel": "拡張パッケージで絞り込み",
+    "showingCount": "{total} 件中 {shown} 件を表示",
+    "resetFilters": "フィルターをリセット",
+    "noMatchesTitle": "一致する項目がありません",
+    "noMatchesDescription": "検索キーワードを変更するか、フィルターをリセットしてみてください。",
+    "notObtained": "未入手",
+    "unknownSource": "入手方法不明"
   }
 }

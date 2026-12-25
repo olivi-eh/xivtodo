@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { MAX_DISPLAY_NAME_LENGTH } from "../../../shared/schemas/settings";
 import { formatLocalizedDate, formatRelativeTime } from "../../../shared/utils/time";
 
 interface ActiveSessionItem {
@@ -13,8 +14,84 @@ interface ActiveSessionItem {
 const { t, locale } = useI18n();
 const route = useRoute();
 const toast = useToast();
-const { account, refreshAccount, signOutEverywhere } = useAccount();
+const { account, refreshAccount, updateDisplayName, signOutEverywhere } = useAccount();
 const { providers } = useOAuthProviders();
+
+const displayNameInput = ref(account.value?.user.displayName ?? "");
+const savingDisplayName = ref(false);
+
+watch(
+  () => account.value?.user.displayName,
+  (next) => {
+    if (next !== undefined) {
+      displayNameInput.value = next;
+    }
+  },
+);
+
+const trimmedDisplayName = computed(() => displayNameInput.value.trim());
+const currentDisplayName = computed(() => account.value?.user.displayName ?? "");
+const isDisplayNameDirty = computed(
+  () =>
+    trimmedDisplayName.value.length > 0 &&
+    trimmedDisplayName.value.length <= MAX_DISPLAY_NAME_LENGTH &&
+    trimmedDisplayName.value !== currentDisplayName.value,
+);
+
+const linkedAccounts = computed(() => account.value?.linkedAccounts ?? []);
+const defaultDisplayName = computed(() => linkedAccounts.value[0]?.providerUsername ?? "");
+const canResetDisplayName = computed(
+  () =>
+    Boolean(defaultDisplayName.value) &&
+    currentDisplayName.value !== defaultDisplayName.value,
+);
+
+async function handleSaveDisplayName() {
+  if (!isDisplayNameDirty.value) return;
+  savingDisplayName.value = true;
+  try {
+    await updateDisplayName(trimmedDisplayName.value);
+    toast.add({
+      title: t("settings.messages.displayNameSaved"),
+      icon: "i-fa-solid-circle-check",
+      color: "success",
+    });
+  } catch (err) {
+    const parsed = parseApiError(err, t("settings.messages.displayNameSaveError"));
+    toast.add({
+      title: t("settings.messages.displayNameSaveError"),
+      description: parsed.message,
+      icon: "i-fa-solid-circle-exclamation",
+      color: "error",
+    });
+  } finally {
+    savingDisplayName.value = false;
+  }
+}
+
+async function handleResetDisplayName() {
+  if (!defaultDisplayName.value) return;
+  displayNameInput.value = defaultDisplayName.value;
+  savingDisplayName.value = true;
+  try {
+    await updateDisplayName(defaultDisplayName.value);
+    toast.add({
+      title: t("settings.messages.displayNameReset"),
+      icon: "i-fa-solid-rotate-left",
+      color: "success",
+    });
+  } catch (err) {
+    const parsed = parseApiError(err, t("settings.messages.displayNameSaveError"));
+    toast.add({
+      title: t("settings.messages.displayNameSaveError"),
+      description: parsed.message,
+      icon: "i-fa-solid-circle-exclamation",
+      color: "error",
+    });
+  } finally {
+    savingDisplayName.value = false;
+  }
+}
 
 const {
   data: sessionsData,
@@ -46,7 +123,6 @@ onMounted(async () => {
   }
 });
 
-const linkedAccounts = computed(() => account.value?.linkedAccounts ?? []);
 const sessions = computed(() => sessionsData.value?.sessions ?? []);
 
 function getLinkedProvider(providerId: "discord" | "google" | "github") {
@@ -111,6 +187,61 @@ async function confirmSignOutEverywhere() {
 
 <template>
   <div class="space-y-6">
+    <!-- Display name -->
+    <UCard>
+      <template #header>
+        <div>
+          <h2 class="text-base font-semibold text-highlighted">
+            {{ t("settings.account.displayNameHeading") }}
+          </h2>
+          <p class="text-xs text-muted mt-0.5">
+            {{ t("settings.account.displayNameDescription") }}
+          </p>
+        </div>
+      </template>
+
+      <form class="space-y-4" @submit.prevent="handleSaveDisplayName">
+        <UFormField
+          :label="t('settings.account.displayNameLabel')"
+          :description="t('settings.account.displayNameHint')"
+        >
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
+            <UInput
+              v-model="displayNameInput"
+              :placeholder="defaultDisplayName || t('settings.account.displayNamePlaceholder')"
+              :maxlength="MAX_DISPLAY_NAME_LENGTH"
+              autocomplete="nickname"
+              class="w-full sm:max-w-sm"
+            />
+            <div class="flex items-center gap-2 shrink-0">
+              <UButton
+                type="submit"
+                icon="i-fa-solid-floppy-disk"
+                color="primary"
+                size="sm"
+                :loading="savingDisplayName"
+                :disabled="!isDisplayNameDirty"
+              >
+                {{ t("settings.account.displayNameSave") }}
+              </UButton>
+              <UButton
+                v-if="canResetDisplayName"
+                type="button"
+                icon="i-fa-solid-rotate-left"
+                color="neutral"
+                variant="outline"
+                size="sm"
+                :disabled="savingDisplayName"
+                @click="handleResetDisplayName"
+              >
+                {{ t("settings.account.displayNameReset") }}
+              </UButton>
+            </div>
+          </div>
+        </UFormField>
+      </form>
+    </UCard>
+
     <!-- Linked OAuth accounts -->
     <UCard>
       <template #header>

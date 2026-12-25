@@ -42,7 +42,7 @@ describe("@xivtodo/db D1 schema and query plans", () => {
       id: userId,
       displayName: "Warrior of Light",
       claimCode: "xivtodo-testclaim",
-      settings: DEFAULT_USER_SETTINGS,
+      settings: { ...DEFAULT_USER_SETTINGS, themeOption: 2 },
       createdAt: now,
       updatedAt: now,
     });
@@ -70,6 +70,7 @@ describe("@xivtodo/db D1 schema and query plans", () => {
       world: "Gilgamesh",
       dc: "Aether",
       jobLevels: { "19": 100 },
+      exploratoryLevels: { eureka: 60, bozja: 25, occultCrescent: 40 },
       verifiedOwnerUserId: userId,
       isPublic: true,
       lastScrapedAt: now,
@@ -115,6 +116,14 @@ describe("@xivtodo/db D1 schema and query plans", () => {
     const foundUser = await db.select().from(users).where(eq(users.id, userId));
     expect(foundUser).toHaveLength(1);
     expect(foundUser[0]?.settings.spoilersOption).toBe(0);
+    expect(foundUser[0]?.settings.themeOption).toBe(2);
+
+    const foundChar = await db.select().from(characters).where(eq(characters.lodestoneId, lodestoneId));
+    expect(foundChar[0]?.exploratoryLevels).toEqual({
+      eureka: 60,
+      bozja: 25,
+      occultCrescent: 40,
+    });
 
     const foundChecklist = await db
       .select()

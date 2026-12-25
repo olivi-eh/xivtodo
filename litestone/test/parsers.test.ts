@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { assembleAchievements, parseAchievementPageHtml } from "../src/core/parsers/achievements.js";
+import { parseClassJobHtml } from "../src/core/parsers/class-job.js";
 import { parseCollectionHtml } from "../src/core/parsers/collections.js";
 import { parseProfileHtml } from "../src/core/parsers/profile.js";
 import { IncompleteScrapeError, SelectorMismatchError } from "../src/core/types.js";
 import achievementsPage1Html from "./fixtures/achievements-page1.html?raw";
 import achievementsPrivateHtml from "./fixtures/achievements-private.html?raw";
+import classJobPublicHtml from "./fixtures/class-job-public.html?raw";
 import minionsMobileHtml from "./fixtures/minions-mobile.html?raw";
 import mountsMobileHtml from "./fixtures/mounts-mobile.html?raw";
 import profilePublicHtml from "./fixtures/profile-public.html?raw";
@@ -69,6 +71,33 @@ describe("parseProfileHtml", () => {
   it("fails closed with SelectorMismatchError when required world/DC markup breaks", () => {
     const brokenHtml = profilePublicHtml.replace("Brynhildr [Crystal]", "UnexpectedFormat");
     expect(() => parseProfileHtml(39761778, brokenHtml)).toThrow(SelectorMismatchError);
+  });
+});
+
+describe("parseClassJobHtml", () => {
+  it("parses Eureka, Bozja, and Occult Crescent levels from real /class_job/ HTML", () => {
+    const levels = parseClassJobHtml(classJobPublicHtml);
+    expect(levels).toEqual({
+      eureka: 38,
+      bozja: 25,
+      occultCrescent: 15,
+    });
+  });
+
+  it("returns an empty object when a character has not unlocked any exploratory zones", () => {
+    const withoutExploratory = classJobPublicHtml.replaceAll("character__job__list", "character__job__list_removed");
+    expect(parseClassJobHtml(withoutExploratory)).toEqual({});
+  });
+
+  it("throws IncompleteScrapeError on truncated 200 HTML missing character name", () => {
+    expect(() => parseClassJobHtml("<html><body><div>throttled</div></body></html>")).toThrow(
+      IncompleteScrapeError,
+    );
+  });
+
+  it("fails closed with SelectorMismatchError when standard class/job list markup is missing", () => {
+    const broken = `<p class="frame__chara__name">Test</p><div>no job list</div>`;
+    expect(() => parseClassJobHtml(broken)).toThrow(SelectorMismatchError);
   });
 });
 

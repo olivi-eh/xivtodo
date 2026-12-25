@@ -1,4 +1,4 @@
-import type { ChecklistKind } from "@xivtodo/db";
+import type { ChecklistKind, ExploratoryLevels } from "@xivtodo/db";
 import { ALL_DUTY_ENTRIES } from "../../shared/data/all-duties";
 import {
   DEFAULT_DAILY_CHECKLIST,
@@ -34,6 +34,7 @@ export interface TrackedCharacterProfile {
   grandCompanyId: number | null;
   grandCompanyRankId: number | null;
   jobLevels: Record<string, number>;
+  exploratoryLevels: ExploratoryLevels;
   profilePublic: boolean;
   achievementsPrivate: boolean;
   totalAchievements: number;

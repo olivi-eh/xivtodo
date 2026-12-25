@@ -29,7 +29,11 @@
     "activeCharacter": "Active character",
     "settingsAndCharacters": "Settings & characters",
     "noCharacters": "Add your characters in Settings",
-    "primaryLabel": "Primary"
+    "primaryLabel": "Primary",
+    "collections": "Collections",
+    "mounts": "Mounts",
+    "minions": "Minions",
+    "pricing": "Pricing"
   },
   "footer": {
     "trademark": "FINAL FANTASY is a registered trademark of Square Enix Holdings Co., Ltd.",
@@ -161,7 +165,9 @@
         "questlinesDesc": "Main scenario, side stories, jobs, and relics.",
         "challengesDesc": "Deep dungeons, exploration, FATEs, and Blue Mage.",
         "checklistDesc": "Daily, weekly, and custom scratchpad tasks.",
-        "settingsDesc": "Characters, public profiles, preferences, and sessions."
+        "settingsDesc": "Characters, public profiles, preferences, and sessions.",
+        "mountsDesc": "Track every mount in the game and filter by source or patch.",
+        "minionsDesc": "Track every minion in the game and see what is still missing."
       }
     }
   },
@@ -237,9 +243,13 @@
       },
       "theme": {
         "label": "Theme",
-        "hint": "Switch between dark (Night) and light (Day) appearance.",
+        "hint": "Choose dark (Night), light (Day), or match your device appearance.",
         "option0": "Night (dark)",
-        "option1": "Day (light)"
+        "option1": "Day (light)",
+        "option2": "System",
+        "option2WithResolved": "System (currently {mode})",
+        "darkShort": "dark",
+        "lightShort": "light"
       },
       "save": "Save preferences",
       "saving": "Saving...",
@@ -265,7 +275,14 @@
       "signOutEverywhere": "Sign out everywhere",
       "signOutEverywhereModalTitle": "Sign out of all devices?",
       "signOutEverywhereModalDescription": "This will immediately revoke every active session, including this browser. You will need to sign in again.",
-      "signOutEverywhereConfirm": "Sign out everywhere"
+      "signOutEverywhereConfirm": "Sign out everywhere",
+      "displayNameHeading": "Display name",
+      "displayNameDescription": "Customize how XIV ToDo greets you across the site.",
+      "displayNameLabel": "Your display name",
+      "displayNamePlaceholder": "Adventurer",
+      "displayNameHint": "Shown in your dashboard greeting and account menu. Defaults to your sign-in provider name.",
+      "displayNameSave": "Save name",
+      "displayNameReset": "Reset to default"
     },
     "messages": {
       "preferencesSaved": "Preferences updated.",
@@ -295,7 +312,10 @@
       "sessionRevokeError": "Could not revoke session.",
       "providerLinked": "{provider} account connected.",
       "providerUnlinked": "Account unlinked.",
-      "providerUnlinkError": "Could not unlink provider."
+      "providerUnlinkError": "Could not unlink provider.",
+      "displayNameSaved": "Display name updated.",
+      "displayNameReset": "Display name reset to default.",
+      "displayNameSaveError": "Could not update display name. Please try again."
     }
   },
   "help": {
@@ -471,7 +491,8 @@
     "awaitingSyncDescription": "Your character is currently syncing from the Lodestone. Check back in a moment or inspect sync status in Settings.",
     "profilePrivateTitle": "Profile is private on Lodestone",
     "profileNotPublic": "The profile for this character is not set to public on Lodestone.",
-    "achievementsNotPublic": "The achievements for this character are not set to public on Lodestone."
+    "achievementsNotPublic": "The achievements for this character are not set to public on Lodestone.",
+    "knowledgeLevel": "Knowledge level"
   },
   "encounters": {
     "msqContent": "Main Scenario Quests content",
@@ -569,5 +590,78 @@
     "moveDown": "Move down",
     "allDailiesDone": "All dailies cleared!",
     "allWeekliesDone": "All weeklies cleared!"
+  },
+  "pricing": {
+    "title": "Pricing",
+    "description": "Core XIV ToDo trackers will always stay free. Optional Supporter plans help keep the lights on.",
+    "previewNoticeTitle": "Supporter subscriptions are coming soon",
+    "previewNoticeDescription": "This page is an early preview of planned tiers. Subscriptions are not active yet — in the meantime, you can support the project on Ko-fi.",
+    "billingToggleLabel": "Billing cadence",
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "twoMonthsFree": "2 months free",
+    "perMonth": "/ month",
+    "perYear": "/ year",
+    "free": {
+      "name": "Free",
+      "tagline": "Everything you need to track your adventures across Eorzea.",
+      "price": "$0",
+      "cadence": "forever",
+      "feature1": "Full encounter, questline, challenge, and collection trackers",
+      "feature2": "Customizable daily, weekly, and scratchpad checklists",
+      "feature3": "Multi-character Lodestone syncing and opt-in public profiles",
+      "feature4": "Spoiler blur controls, dark/light/system themes, and 4 languages",
+      "ctaSignedIn": "Back to dashboard"
+    },
+    "supporter": {
+      "name": "Supporter",
+      "badge": "Help support XIV ToDo",
+      "tagline": "For adventurers who want to support hosting and unlock extra perks.",
+      "priceMonthly": "$3",
+      "priceYearly": "$30",
+      "yearlyBreakdown": "$2.50 / month billed yearly — 2 months free",
+      "monthlyHint": "Switch to yearly billing for 2 months free ($30 / year)",
+      "feature1": "Everything included in Free",
+      "feature2": "Directly supports XIV ToDo hosting and ongoing development",
+      "feature3": "Placeholder perk: faster & more frequent Lodestone refreshes",
+      "feature4": "Placeholder perk: expanded character slots and customization",
+      "feature5": "Placeholder perk: Supporter badge and early access to new trackers",
+      "ctaComingSoon": "Subscriptions coming soon",
+      "placeholderNote": "Feature list and billing details are placeholders while checkout is being built."
+    },
+    "faq": {
+      "heading": "Frequently asked questions",
+      "q1": "Will core XIV ToDo features remain free?",
+      "a1": "Yes. Tracking encounters, questlines, challenges, collections, and checklists will always remain free for everyone.",
+      "q2": "How does yearly billing work?",
+      "a2": "Yearly billing is $30 per year instead of $3 per month — giving you 2 months free compared to paying monthly.",
+      "q3": "Can I cancel anytime?",
+      "a3": "Once subscriptions launch, you will be able to cancel at any time and keep your Supporter perks through the end of your current billing period."
+    }
+  },
+  "collections": {
+    "progressSummary": "{obtained} / {total} obtained",
+    "searchMounts": "Search mounts by name, source, or patch...",
+    "searchMinions": "Search minions by name, source, or patch...",
+    "clearSearch": "Clear search",
+    "ownershipFilterLabel": "Filter by ownership",
+    "filterAll": "All",
+    "filterObtained": "Obtained ({count})",
+    "filterMissing": "Missing ({count})",
+    "tradeableOnly": "Tradeable",
+    "sourceFilterLabel": "Filter by source",
+    "allSources": "All sources",
+    "sortLabel": "Sort order",
+    "sortPatchDesc": "Patch: newest",
+    "sortPatchAsc": "Patch: oldest",
+    "sortNameAsc": "Name: A–Z",
+    "sortNameDesc": "Name: Z–A",
+    "expansionFilterLabel": "Filter by expansion",
+    "showingCount": "Showing {shown} of {total}",
+    "resetFilters": "Reset filters",
+    "noMatchesTitle": "No matches found",
+    "noMatchesDescription": "Try adjusting your search term or clearing one of the active filters.",
+    "notObtained": "Not obtained",
+    "unknownSource": "Source unknown"
   }
 }

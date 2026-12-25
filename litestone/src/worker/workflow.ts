@@ -8,6 +8,7 @@ import {
   LitestoneError,
   SelectorMismatchError,
   type CharacterScrapeResult,
+  type ExploratoryLevels,
   type ScrapeMode,
   type ScrapedAchievements,
   type ScrapedCollection,
@@ -90,11 +91,24 @@ export class ScrapeWorkflow extends WorkflowEntrypoint<Env, ScrapeWorkflowParams
         }
       });
 
+      let exploratoryLevels: ExploratoryLevels | null = null;
       let mounts: ScrapedCollection | null = null;
       let minions: ScrapedCollection | null = null;
       let achievements: ScrapedAchievements | null = null;
 
       if (mode === "full") {
+        if (profileResult.profile.profilePublic) {
+          exploratoryLevels = await step.do("scrape-class-job", LODESTONE_STEP_CONFIG, async () => {
+            try {
+              return (await scraper.scrapeClassJob(characterId)).data;
+            } catch (err) {
+              rethrowForWorkflow(err);
+            }
+          });
+        } else {
+          exploratoryLevels = {};
+        }
+
         mounts = await step.do("scrape-mounts", LODESTONE_STEP_CONFIG, async () => {
           try {
             return (await scraper.scrapeMounts(characterId)).data;
@@ -131,6 +145,7 @@ export class ScrapeWorkflow extends WorkflowEntrypoint<Env, ScrapeWorkflowParams
         const validated = CharacterScrapeResultSchema.parse({
           profile: profileResult.profile,
           jobLevels: profileResult.jobLevels,
+          exploratoryLevels,
           achievements: merged ? merged.achievements : null,
           mounts: merged && mounts ? { ids: merged.mounts, unmappedNames: mounts.unmappedNames } : null,
           minions: merged && minions ? { ids: merged.minions, unmappedNames: minions.unmappedNames } : null,

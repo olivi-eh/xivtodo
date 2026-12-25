@@ -29,7 +29,11 @@
     "activeCharacter": "Personnage actif",
     "settingsAndCharacters": "Paramètres et personnages",
     "noCharacters": "Ajoutez vos personnages dans les paramètres",
-    "primaryLabel": "Navigation principale"
+    "primaryLabel": "Navigation principale",
+    "collections": "Collections",
+    "mounts": "Montures",
+    "minions": "Mascottes",
+    "pricing": "Tarifs"
   },
   "footer": {
     "trademark": "FINAL FANTASY est une marque déposée de Square Enix Holdings Co., Ltd.",
@@ -161,7 +165,9 @@
         "questlinesDesc": "Épopée, quêtes annexes, jobs et armes légendaires.",
         "challengesDesc": "Donjons sans fond, exploration, ALÉA et Mage bleu.",
         "checklistDesc": "Tâches quotidiennes, hebdomadaires et bloc-notes.",
-        "settingsDesc": "Personnages, profils publics, préférences et sessions."
+        "settingsDesc": "Personnages, profils publics, préférences et sessions.",
+        "mountsDesc": "Suivez toutes les montures du jeu et filtrez par source ou patch.",
+        "minionsDesc": "Suivez toutes les mascottes du jeu et voyez celles qui vous manquent."
       }
     }
   },
@@ -237,9 +243,13 @@
       },
       "theme": {
         "label": "Thème",
-        "hint": "Préférence dans l'apparence du site.",
+        "hint": "Choisissez le thème sombre (Nuit), clair (Jour) ou l'apparence du système.",
         "option0": "Nuit (sombre)",
-        "option1": "Jour (clair)"
+        "option1": "Jour (clair)",
+        "option2": "Système",
+        "option2WithResolved": "Système (actuellement {mode})",
+        "darkShort": "sombre",
+        "lightShort": "clair"
       },
       "save": "Enregistrer les préférences",
       "saving": "Enregistrement...",
@@ -265,7 +275,14 @@
       "signOutEverywhere": "Se déconnecter partout",
       "signOutEverywhereModalTitle": "Se déconnecter de tous les appareils ?",
       "signOutEverywhereModalDescription": "Toutes les sessions actives seront immédiatement révoquées, y compris ce navigateur.",
-      "signOutEverywhereConfirm": "Se déconnecter partout"
+      "signOutEverywhereConfirm": "Se déconnecter partout",
+      "displayNameHeading": "Nom d'affichage",
+      "displayNameDescription": "Personnalisez le nom utilisé par XIV ToDo pour vous accueillir.",
+      "displayNameLabel": "Votre nom d'affichage",
+      "displayNamePlaceholder": "Aventurier",
+      "displayNameHint": "Affiché dans votre accueil et le menu du compte. Par défaut, le nom de votre fournisseur de connexion.",
+      "displayNameSave": "Enregistrer",
+      "displayNameReset": "Réinitialiser"
     },
     "messages": {
       "preferencesSaved": "Paramètres mis à jour !",
@@ -295,7 +312,10 @@
       "sessionRevokeError": "Impossible de révoquer la session.",
       "providerLinked": "Compte {provider} associé.",
       "providerUnlinked": "Compte dissocié.",
-      "providerUnlinkError": "Impossible de dissocier ce compte."
+      "providerUnlinkError": "Impossible de dissocier ce compte.",
+      "displayNameSaved": "Nom d'affichage mis à jour.",
+      "displayNameReset": "Nom d'affichage réinitialisé par défaut.",
+      "displayNameSaveError": "Impossible de mettre à jour le nom d'affichage. Veuillez réessayer."
     }
   },
   "help": {
@@ -471,7 +491,8 @@
     "awaitingSyncDescription": "Votre personnage est en cours de synchronisation depuis The Lodestone. Revenez dans un instant ou vérifiez l'état dans les Paramètres.",
     "profilePrivateTitle": "Profil privé sur The Lodestone",
     "profileNotPublic": "Le profil de ce personnage n'est pas configuré en public sur The Lodestone.",
-    "achievementsNotPublic": "Les hauts faits de ce personnage ne sont pas configurés en public sur The Lodestone."
+    "achievementsNotPublic": "Les hauts faits de ce personnage ne sont pas configurés en public sur The Lodestone.",
+    "knowledgeLevel": "Niveau de savoir"
   },
   "encounters": {
     "msqContent": "Provient de l'épopée",
@@ -569,5 +590,78 @@
     "moveDown": "Descendre",
     "allDailiesDone": "Quotidiens terminés !",
     "allWeekliesDone": "Hebdomadaires terminés !"
+  },
+  "pricing": {
+    "title": "Tarifs",
+    "description": "Les outils principaux de XIV ToDo resteront toujours gratuits. L'offre Supporter aide à financer l'hébergement.",
+    "previewNoticeTitle": "Les abonnements Supporter arrivent bientôt",
+    "previewNoticeDescription": "Cette page est un aperçu des offres prévues. Les abonnements ne sont pas encore actifs — en attendant, vous pouvez soutenir le projet sur Ko-fi.",
+    "billingToggleLabel": "Fréquence de facturation",
+    "monthly": "Mensuel",
+    "yearly": "Annuel",
+    "twoMonthsFree": "2 mois offerts",
+    "perMonth": "/ mois",
+    "perYear": "/ an",
+    "free": {
+      "name": "Gratuit",
+      "tagline": "Tout ce qu'il faut pour suivre vos aventures en Éorzéa.",
+      "price": "0 $",
+      "cadence": "pour toujours",
+      "feature1": "Suivi complet des combats, quêtes, défis et collections",
+      "feature2": "Listes quotidiennes, hebdomadaires et personnelles personnalisables",
+      "feature3": "Synchronisation Lodestone multi-personnages et profils publics",
+      "feature4": "Masquage des spoilers, thèmes sombre/clair/système et 4 langues",
+      "ctaSignedIn": "Retour au tableau de bord"
+    },
+    "supporter": {
+      "name": "Supporter",
+      "badge": "Soutenir XIV ToDo",
+      "tagline": "Pour les aventuriers souhaitant soutenir l'hébergement et débloquer des bonus.",
+      "priceMonthly": "3 $",
+      "priceYearly": "30 $",
+      "yearlyBreakdown": "2,50 $ / mois facturé annuellement — 2 mois offerts",
+      "monthlyHint": "Passez à l'abonnement annuel pour 2 mois offerts (30 $ / an)",
+      "feature1": "Tout ce qui est inclus dans l'offre Gratuite",
+      "feature2": "Soutient directement l'hébergement et le développement de XIV ToDo",
+      "feature3": "Aperçu : actualisations Lodestone plus rapides et plus fréquentes",
+      "feature4": "Aperçu : emplacements de personnages et personnalisation étendus",
+      "feature5": "Aperçu : badge Supporter et accès anticipé aux nouveaux outils",
+      "ctaComingSoon": "Abonnements bientôt disponibles",
+      "placeholderNote": "La liste des avantages est provisoire pendant la mise en place du paiement."
+    },
+    "faq": {
+      "heading": "Questions fréquentes",
+      "q1": "Les fonctionnalités principales resteront-elles gratuites ?",
+      "a1": "Oui. Le suivi des combats, quêtes, défis, collections et listes restera toujours gratuit pour tous.",
+      "q2": "Comment fonctionne la facturation annuelle ?",
+      "a2": "L'abonnement annuel coûte 30 $ par an au lieu de 3 $ par mois, soit 2 mois offerts.",
+      "q3": "Puis-je annuler à tout moment ?",
+      "a3": "Dès l'ouverture des abonnements, vous pourrez annuler à tout moment et conserver vos avantages jusqu'à la fin de la période en cours."
+    }
+  },
+  "collections": {
+    "progressSummary": "{obtained} / {total} obtenus",
+    "searchMounts": "Rechercher une monture par nom, source ou patch...",
+    "searchMinions": "Rechercher une mascotte par nom, source ou patch...",
+    "clearSearch": "Effacer la recherche",
+    "ownershipFilterLabel": "Filtrer par possession",
+    "filterAll": "Tous",
+    "filterObtained": "Obtenus ({count})",
+    "filterMissing": "Manquants ({count})",
+    "tradeableOnly": "Échangeable",
+    "sourceFilterLabel": "Filtrer par source",
+    "allSources": "Toutes les sources",
+    "sortLabel": "Trier par",
+    "sortPatchDesc": "Patch : récent",
+    "sortPatchAsc": "Patch : ancien",
+    "sortNameAsc": "Nom : A–Z",
+    "sortNameDesc": "Nom : Z–A",
+    "expansionFilterLabel": "Filtrer par extension",
+    "showingCount": "{shown} affichés sur {total}",
+    "resetFilters": "Réinitialiser les filtres",
+    "noMatchesTitle": "Aucun résultat",
+    "noMatchesDescription": "Essayez de modifier votre recherche ou de réinitialiser les filtres actifs.",
+    "notObtained": "Non obtenu",
+    "unknownSource": "Source inconnue"
   }
 }
