@@ -29,6 +29,54 @@ export default defineAppConfig({
         item: "group relative w-full flex items-center select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75",
       },
     },
+    formField: {
+      slots: {
+        labelWrapper: "flex flex-wrap content-center items-center justify-between gap-x-3 gap-y-1",
+        description: "text-muted mt-0.5",
+      },
+      variants: {
+        orientation: {
+          vertical: {
+            container: "mt-2.5",
+          },
+        },
+      },
+    },
+    input: {
+      variants: {
+        size: {
+          sm: {
+            base: "px-3 py-1.5 text-sm/5 gap-1.5",
+            leading: "ps-3",
+            trailing: "pe-3",
+            leadingIcon: "size-3.5",
+            trailingIcon: "size-3.5",
+          },
+          md: {
+            base: "px-3 py-2 text-base/5 gap-2",
+            leading: "ps-3",
+            trailing: "pe-3",
+            leadingIcon: "size-4",
+            trailingIcon: "size-4",
+          },
+          lg: {
+            base: "px-3.5 py-2.5 text-base/5 gap-2",
+            leading: "ps-3.5",
+            trailing: "pe-3.5",
+            leadingIcon: "size-4.5",
+            trailingIcon: "size-4.5",
+          },
+        },
+      },
+      compoundVariants: [
+        { leading: true, size: "sm", class: "ps-8.5" },
+        { leading: true, size: "md", class: "ps-9.5" },
+        { leading: true, size: "lg", class: "ps-10.5" },
+        { trailing: true, size: "sm", class: "pe-8.5" },
+        { trailing: true, size: "md", class: "pe-9.5" },
+        { trailing: true, size: "lg", class: "pe-10.5" },
+      ],
+    },
     icons: {
       arrowDown: "i-fa-solid-arrow-down",
       arrowLeft: "i-fa-solid-arrow-left",

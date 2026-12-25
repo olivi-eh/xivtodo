@@ -4,25 +4,6 @@ import type { TabsItem } from "@nuxt/ui";
 const { t } = useI18n();
 const route = useRoute();
 const { loggedIn, characters } = useAccount();
-const { configuredProviders } = useOAuthProviders();
-
-const signInActions = computed(() => [
-  ...configuredProviders.value.map((provider) => ({
-    label: t("nav.signInWith", { provider: provider.label }),
-    to: provider.loginPath,
-    external: true,
-    icon: provider.icon,
-    color: (provider.id === "discord" ? "primary" : "neutral") as "primary" | "neutral",
-    variant: (provider.id === "discord" ? "solid" : "outline") as "solid" | "outline",
-  })),
-  {
-    label: t("error.backHome"),
-    to: "/",
-    icon: "i-fa-solid-house",
-    color: "neutral" as const,
-    variant: "ghost" as const,
-  },
-]);
 
 const VALID_TABS = new Set(["characters", "preferences", "account"]);
 
@@ -80,8 +61,19 @@ useSeoMeta({
         icon="i-fa-solid-lock"
         :title="t('settings.signInRequiredTitle')"
         :description="t('settings.signInRequiredDescription')"
-        :actions="signInActions"
-      />
+      >
+        <template #actions>
+          <AppSignInButton size="md" align="center" />
+          <UButton
+            to="/"
+            icon="i-fa-solid-house"
+            color="neutral"
+            variant="ghost"
+          >
+            {{ t("error.backHome") }}
+          </UButton>
+        </template>
+      </UEmpty>
     </UCard>
 
     <UTabs

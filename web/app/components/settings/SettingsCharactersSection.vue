@@ -436,7 +436,7 @@ function publicProfileUrl(lodestoneId: number): string {
             </i18n-t>
           </template>
 
-          <div class="flex flex-col sm:flex-row gap-2">
+          <div class="flex flex-col sm:flex-row sm:items-stretch gap-2.5">
             <UInput
               v-model="profileInput"
               :placeholder="`${lodestoneBaseUrl}character/12345/`"

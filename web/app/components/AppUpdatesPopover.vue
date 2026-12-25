@@ -265,7 +265,7 @@ function statusBadgeColor(status: ReturnType<typeof getEventStatus>): "info" | "
               >
                 <div class="flex items-start justify-between gap-2.5">
                   <div class="flex items-start gap-2.5 min-w-0">
-                    <div class="rounded-md bg-primary/10 p-1.5 text-primary shrink-0">
+                    <div class="inline-flex items-center justify-center rounded-md bg-primary/10 p-1.5 text-primary shrink-0">
                       <UIcon :name="typeIcon(item.type)" class="size-3.5" />
                     </div>
                     <div class="space-y-0.5 min-w-0">

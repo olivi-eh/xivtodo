@@ -66,50 +66,74 @@ export function useActiveCharacter() {
   const { loggedIn, activeCharacter, refreshAccount } = useAccount();
   const { locale, t } = useI18n();
   const toast = useToast();
+  const requestFetch = useRequestFetch();
 
-  const detail = useState<TrackedCharacterDetail | null>("active-character:detail", () => null);
+  const rawDetail = useState<TrackedCharacterDetail | null>("active-character:detail", () => null);
   const loadedId = useState<number | null>("active-character:loaded-id", () => null);
   const loadedScrapedAt = useState<number | null>("active-character:loaded-scraped-at", () => null);
+  const loadSeq = useState<number>("active-character:load-seq", () => 0);
   const loading = useState<boolean>("active-character:loading", () => false);
   const autoRefreshing = useState<boolean>("active-character:auto-refreshing", () => false);
   const error = useState<string | null>("active-character:error", () => null);
 
   const activeId = computed(() => (loggedIn.value ? activeCharacter.value?.lodestoneId ?? null : null));
 
+  // Never expose a previous character's cached detail while switching to another character
+  const detail = computed<TrackedCharacterDetail | null>(() => {
+    const current = rawDetail.value;
+    if (!current || activeId.value === null) return null;
+    return current.character.lodestoneId === activeId.value ? current : null;
+  });
+
   async function loadCharacterDetail(force = false): Promise<TrackedCharacterDetail | null> {
     const id = activeId.value;
     if (id === null) {
-      detail.value = null;
+      loadSeq.value += 1;
+      rawDetail.value = null;
       loadedId.value = null;
       loadedScrapedAt.value = null;
       error.value = null;
+      loading.value = false;
       return null;
     }
 
     const expectedScrapedAt = activeCharacter.value?.lastScrapedAt ?? null;
     if (
       !force &&
-      detail.value !== null &&
+      rawDetail.value !== null &&
       loadedId.value === id &&
       loadedScrapedAt.value === expectedScrapedAt
     ) {
-      return detail.value;
+      return rawDetail.value;
+    }
+
+    const seq = ++loadSeq.value;
+    if (loadedId.value !== id) {
+      rawDetail.value = null;
+      loadedId.value = null;
+      loadedScrapedAt.value = null;
     }
 
     loading.value = true;
     error.value = null;
     try {
-      const headers = import.meta.server ? useRequestHeaders(["cookie"]) : undefined;
-      const data = await $fetch<TrackedCharacterDetail>(`/api/characters/${id}`, { headers });
-      detail.value = data;
+      const data = await requestFetch<TrackedCharacterDetail>(`/api/characters/${id}`);
+      if (seq !== loadSeq.value || activeId.value !== id) {
+        return null;
+      }
+      rawDetail.value = data;
       loadedId.value = id;
       loadedScrapedAt.value = data.character.lastScrapedAt;
       return data;
     } catch (err) {
-      error.value = parseApiError(err, t("error.generic")).message;
+      if (seq === loadSeq.value) {
+        error.value = parseApiError(err, t("error.generic")).message;
+      }
       return null;
     } finally {
-      loading.value = false;
+      if (seq === loadSeq.value) {
+        loading.value = false;
+      }
     }
   }
 
@@ -133,8 +157,8 @@ export function useActiveCharacter() {
         `/api/characters/${char.lodestoneId}/refresh`,
         { method: "POST" },
       );
-      if (detail.value && detail.value.character.lodestoneId === char.lodestoneId) {
-        detail.value = { ...detail.value, activeScrapeJob: res.scrapeJob };
+      if (rawDetail.value && rawDetail.value.character.lodestoneId === char.lodestoneId) {
+        rawDetail.value = { ...rawDetail.value, activeScrapeJob: res.scrapeJob };
       }
 
       // Poll until scrape completes, then reload detail & account summary
@@ -147,7 +171,9 @@ export function useActiveCharacter() {
         if (pollRes.job.status === "done" || pollRes.job.status === "failed") {
           if (pollRes.job.status === "done") {
             await refreshAccount();
-            await loadCharacterDetail(true);
+            if (activeId.value === char.lodestoneId) {
+              await loadCharacterDetail(true);
+            }
           }
           break;
         }
@@ -207,7 +233,7 @@ export function useActiveCharacter() {
     else nextSet.add(uuid);
     const next = [...nextSet].sort((a, b) => a - b);
 
-    detail.value = { ...current, encounterIds: next };
+    rawDetail.value = { ...current, encounterIds: next };
 
     try {
       const res = await $fetch<{ encounterIds: number[] }>(
@@ -217,13 +243,13 @@ export function useActiveCharacter() {
           body: { encounterIds: next },
         },
       );
-      if (detail.value && detail.value.character.lodestoneId === current.character.lodestoneId) {
-        detail.value = { ...detail.value, encounterIds: res.encounterIds };
+      if (rawDetail.value && rawDetail.value.character.lodestoneId === current.character.lodestoneId) {
+        rawDetail.value = { ...rawDetail.value, encounterIds: res.encounterIds };
       }
     } catch (err) {
       // Roll back on failure
-      if (detail.value && detail.value.character.lodestoneId === current.character.lodestoneId) {
-        detail.value = { ...detail.value, encounterIds: prev };
+      if (rawDetail.value && rawDetail.value.character.lodestoneId === current.character.lodestoneId) {
+        rawDetail.value = { ...rawDetail.value, encounterIds: prev };
       }
       const parsed = parseApiError(err, t("error.generic"));
       toast.add({
@@ -255,7 +281,7 @@ export function useActiveCharacter() {
 
     // Optimistic update
     if (item.id) {
-      detail.value = {
+      rawDetail.value = {
         ...current,
         checklistItems: prevRows.map((row) =>
           row.id === item.id
@@ -265,7 +291,7 @@ export function useActiveCharacter() {
       };
     } else {
       const tempId = `temp:${item.renderKey}`;
-      detail.value = {
+      rawDetail.value = {
         ...current,
         checklistItems: [
           ...prevRows,
@@ -292,10 +318,10 @@ export function useActiveCharacter() {
             body: { completed: nextCompleted },
           },
         );
-        if (detail.value && detail.value.character.lodestoneId === current.character.lodestoneId) {
-          detail.value = {
-            ...detail.value,
-            checklistItems: detail.value.checklistItems.map((row) =>
+        if (rawDetail.value && rawDetail.value.character.lodestoneId === current.character.lodestoneId) {
+          rawDetail.value = {
+            ...rawDetail.value,
+            checklistItems: rawDetail.value.checklistItems.map((row) =>
               row.id === saved.id ? saved : row,
             ),
           };
@@ -314,19 +340,19 @@ export function useActiveCharacter() {
             },
           },
         );
-        if (detail.value && detail.value.character.lodestoneId === current.character.lodestoneId) {
+        if (rawDetail.value && rawDetail.value.character.lodestoneId === current.character.lodestoneId) {
           const tempId = `temp:${item.renderKey}`;
-          detail.value = {
-            ...detail.value,
-            checklistItems: detail.value.checklistItems.map((row) =>
+          rawDetail.value = {
+            ...rawDetail.value,
+            checklistItems: rawDetail.value.checklistItems.map((row) =>
               row.id === tempId ? created : row,
             ),
           };
         }
       }
     } catch (err) {
-      if (detail.value && detail.value.character.lodestoneId === current.character.lodestoneId) {
-        detail.value = { ...detail.value, checklistItems: prevRows };
+      if (rawDetail.value && rawDetail.value.character.lodestoneId === current.character.lodestoneId) {
+        rawDetail.value = { ...rawDetail.value, checklistItems: prevRows };
       }
       toast.add({
         title: parseApiError(err, t("error.generic")).message,
@@ -344,7 +370,7 @@ export function useActiveCharacter() {
     const prevRows = current.checklistItems;
 
     if (item.id) {
-      detail.value = {
+      rawDetail.value = {
         ...current,
         checklistItems: prevRows.map((row) =>
           row.id === item.id ? { ...row, hidden: nextHidden } : row,
@@ -352,7 +378,7 @@ export function useActiveCharacter() {
       };
     } else {
       const tempId = `temp:${item.renderKey}`;
-      detail.value = {
+      rawDetail.value = {
         ...current,
         checklistItems: [
           ...prevRows,
@@ -379,10 +405,10 @@ export function useActiveCharacter() {
             body: { hidden: nextHidden },
           },
         );
-        if (detail.value && detail.value.character.lodestoneId === current.character.lodestoneId) {
-          detail.value = {
-            ...detail.value,
-            checklistItems: detail.value.checklistItems.map((row) =>
+        if (rawDetail.value && rawDetail.value.character.lodestoneId === current.character.lodestoneId) {
+          rawDetail.value = {
+            ...rawDetail.value,
+            checklistItems: rawDetail.value.checklistItems.map((row) =>
               row.id === saved.id ? saved : row,
             ),
           };
@@ -401,19 +427,19 @@ export function useActiveCharacter() {
             },
           },
         );
-        if (detail.value && detail.value.character.lodestoneId === current.character.lodestoneId) {
+        if (rawDetail.value && rawDetail.value.character.lodestoneId === current.character.lodestoneId) {
           const tempId = `temp:${item.renderKey}`;
-          detail.value = {
-            ...detail.value,
-            checklistItems: detail.value.checklistItems.map((row) =>
+          rawDetail.value = {
+            ...rawDetail.value,
+            checklistItems: rawDetail.value.checklistItems.map((row) =>
               row.id === tempId ? created : row,
             ),
           };
         }
       }
     } catch (err) {
-      if (detail.value && detail.value.character.lodestoneId === current.character.lodestoneId) {
-        detail.value = { ...detail.value, checklistItems: prevRows };
+      if (rawDetail.value && rawDetail.value.character.lodestoneId === current.character.lodestoneId) {
+        rawDetail.value = { ...rawDetail.value, checklistItems: prevRows };
       }
       toast.add({
         title: parseApiError(err, t("error.generic")).message,
@@ -446,10 +472,10 @@ export function useActiveCharacter() {
           },
         },
       );
-      if (detail.value && detail.value.character.lodestoneId === current.character.lodestoneId) {
-        detail.value = {
-          ...detail.value,
-          checklistItems: [...detail.value.checklistItems, created],
+      if (rawDetail.value && rawDetail.value.character.lodestoneId === current.character.lodestoneId) {
+        rawDetail.value = {
+          ...rawDetail.value,
+          checklistItems: [...rawDetail.value.checklistItems, created],
         };
       }
       return true;
@@ -468,7 +494,7 @@ export function useActiveCharacter() {
     if (!current || !item.id || !item.custom) return;
 
     const prevRows = current.checklistItems;
-    detail.value = {
+    rawDetail.value = {
       ...current,
       checklistItems: prevRows.filter((row) => row.id !== item.id),
     };
@@ -479,8 +505,8 @@ export function useActiveCharacter() {
         { method: "DELETE" },
       );
     } catch (err) {
-      if (detail.value && detail.value.character.lodestoneId === current.character.lodestoneId) {
-        detail.value = { ...detail.value, checklistItems: prevRows };
+      if (rawDetail.value && rawDetail.value.character.lodestoneId === current.character.lodestoneId) {
+        rawDetail.value = { ...rawDetail.value, checklistItems: prevRows };
       }
       toast.add({
         title: parseApiError(err, t("error.generic")).message,
@@ -530,7 +556,7 @@ export function useActiveCharacter() {
     }
 
     // Optimistically reflect the reordered list
-    detail.value = {
+    rawDetail.value = {
       ...current,
       checklistItems: payloadItems.map((entry, idx) => ({
         id: entry.id ?? `temp:${entry.kind}:${entry.itemKey ?? idx}`,
@@ -551,12 +577,12 @@ export function useActiveCharacter() {
           body: { items: payloadItems },
         },
       );
-      if (detail.value && detail.value.character.lodestoneId === current.character.lodestoneId) {
-        detail.value = { ...detail.value, checklistItems: items };
+      if (rawDetail.value && rawDetail.value.character.lodestoneId === current.character.lodestoneId) {
+        rawDetail.value = { ...rawDetail.value, checklistItems: items };
       }
     } catch (err) {
-      if (detail.value && detail.value.character.lodestoneId === current.character.lodestoneId) {
-        detail.value = { ...detail.value, checklistItems: prevRows };
+      if (rawDetail.value && rawDetail.value.character.lodestoneId === current.character.lodestoneId) {
+        rawDetail.value = { ...rawDetail.value, checklistItems: prevRows };
       }
       toast.add({
         title: parseApiError(err, t("error.generic")).message,

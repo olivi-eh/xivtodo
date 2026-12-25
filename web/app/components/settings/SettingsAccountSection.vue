@@ -131,7 +131,7 @@ async function confirmSignOutEverywhere() {
           class="py-3.5 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
         >
           <div class="flex items-center gap-3 min-w-0">
-            <div class="rounded-lg bg-elevated border border-default p-2 shrink-0">
+            <div class="inline-flex items-center justify-center rounded-lg bg-elevated border border-default p-2 shrink-0">
               <UIcon :name="provider.icon" class="size-4 text-highlighted" />
             </div>
             <div class="min-w-0">
@@ -241,7 +241,7 @@ async function confirmSignOutEverywhere() {
           class="py-3.5 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
         >
           <div class="flex items-start gap-3 min-w-0">
-            <div class="rounded-lg bg-elevated border border-default p-2 shrink-0 mt-0.5">
+            <div class="inline-flex items-center justify-center rounded-lg bg-elevated border border-default p-2 shrink-0 mt-0.5">
               <UIcon name="i-fa-solid-laptop-mobile" class="size-4 text-muted" />
             </div>
             <div class="min-w-0 space-y-0.5">

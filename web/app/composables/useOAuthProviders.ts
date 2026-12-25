@@ -38,9 +38,10 @@ const PROVIDER_DEFS: ReadonlyArray<Omit<OAuthProviderMeta, "available">> = [
 ];
 
 export function useOAuthProviders() {
+  const requestFetch = useRequestFetch();
   const { data } = useAsyncData(
     "oauth-providers",
-    () => $fetch<{ providers: Record<OAuthProviderId, boolean> }>("/api/auth/providers"),
+    () => requestFetch<{ providers: Record<OAuthProviderId, boolean> }>("/api/auth/providers"),
     {
       default: () => ({
         providers: {

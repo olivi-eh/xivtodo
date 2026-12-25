@@ -6,7 +6,6 @@ import jaEncountersImg from "~/assets/screenshots/ja-encounters.png";
 import { SITE_LINKS } from "../../../shared/data/news";
 
 const { t, locale } = useI18n();
-const { configuredProviders } = useOAuthProviders();
 
 const encountersScreenshots: Record<string, string> = {
   en: enEncountersImg,
@@ -92,18 +91,7 @@ const features = computed(() => [
           </p>
 
           <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <UButton
-              v-for="provider in configuredProviders"
-              :key="provider.id"
-              :to="provider.loginPath"
-              external
-              :icon="provider.icon"
-              :color="provider.id === 'discord' ? 'primary' : 'neutral'"
-              :variant="provider.id === 'discord' ? 'solid' : 'outline'"
-              size="lg"
-            >
-              {{ t("nav.signInWith", { provider: provider.label }) }}
-            </UButton>
+            <AppSignInButton size="lg" align="center" />
             <UButton
               to="#features"
               icon="i-fa-solid-arrow-down"
@@ -122,13 +110,13 @@ const features = computed(() => [
           role="region"
           :aria-label="t('home.screenshotsLabel')"
         >
-          <div class="grid grid-cols-1 md:grid-cols-12 items-end gap-4">
-            <div class="hidden md:block md:col-span-3 opacity-80 hover:opacity-100 transition-opacity">
+          <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-4">
+            <div class="hidden md:block md:col-span-3 opacity-85 hover:opacity-100 transition-opacity">
               <div class="rounded-xl border border-default bg-elevated p-1 shadow-lg">
                 <img
                   src="~/assets/screenshots/en-checklist.png"
                   :alt="t('home.screenshotChecklistAlt')"
-                  class="w-full rounded-lg object-cover aspect-[4/3] object-top"
+                  class="block w-full h-auto rounded-lg"
                   loading="lazy"
                 >
               </div>
@@ -138,16 +126,16 @@ const features = computed(() => [
                 <img
                   :src="activeEncountersScreenshot"
                   :alt="t('home.screenshotEncountersAlt')"
-                  class="w-full rounded-xl object-cover aspect-[16/10] object-top"
+                  class="block w-full h-auto rounded-xl"
                 >
               </div>
             </div>
-            <div class="hidden md:block md:col-span-3 opacity-80 hover:opacity-100 transition-opacity">
+            <div class="hidden md:block md:col-span-3 opacity-85 hover:opacity-100 transition-opacity">
               <div class="rounded-xl border border-default bg-elevated p-1 shadow-lg">
                 <img
                   src="~/assets/screenshots/en-questlines.png"
                   :alt="t('home.screenshotQuestlinesAlt')"
-                  class="w-full rounded-lg object-cover aspect-[4/3] object-top"
+                  class="block w-full h-auto rounded-lg"
                   loading="lazy"
                 >
               </div>
@@ -177,7 +165,7 @@ const features = computed(() => [
             class="h-full transition-colors hover:ring-primary/40"
           >
             <div class="flex items-start gap-3.5">
-              <div class="rounded-xl bg-primary/12 ring-1 ring-primary/20 p-2.5 text-primary shrink-0">
+              <div class="inline-flex items-center justify-center rounded-xl bg-primary/12 ring-1 ring-primary/20 p-2.5 text-primary shrink-0">
                 <UIcon :name="feature.icon" class="size-5" />
               </div>
               <div class="space-y-1">

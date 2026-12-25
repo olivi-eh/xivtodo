@@ -1,10 +1,16 @@
 <script setup lang="ts">
 const { t } = useI18n();
-const { loggedIn, ensureAccountLoaded } = useAccount();
+const { loggedIn, account, ensureAccountLoaded } = useAccount();
 
 if (loggedIn.value) {
-  await ensureAccountLoaded();
+  await callOnce("account-bootstrap", () => ensureAccountLoaded());
 }
+
+onMounted(() => {
+  if (loggedIn.value && !account.value) {
+    void ensureAccountLoaded();
+  }
+});
 </script>
 
 <template>

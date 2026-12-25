@@ -26,11 +26,9 @@ if (loggedIn.value && hasCharacter.value) {
 }
 
 watch(
-  () => [loggedIn.value, activeCharacter.value?.lodestoneId, activeCharacter.value?.lastScrapedAt],
-  async ([isSignedIn, id]) => {
-    if (isSignedIn && id) {
-      await loadCharacterDetail();
-    }
+  () => [loggedIn.value, activeCharacter.value?.lodestoneId, activeCharacter.value?.lastScrapedAt] as const,
+  async () => {
+    await loadCharacterDetail();
   },
 );
 
@@ -181,8 +179,8 @@ useSeoMeta({
     <AppPageHeader
       :title="t('nav.checklist')"
       :description="
-        detail?.character.name
-          ? t('pageHeader.forCharacter', { characterName: detail.character.name })
+        detail?.character.name || activeCharacter?.name
+          ? t('pageHeader.forCharacter', { characterName: detail?.character.name || activeCharacter?.name })
           : t('home.dashboard.card.checklistDesc')
       "
       show-character-context

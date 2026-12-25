@@ -309,7 +309,7 @@ const trackerCards = computed(() => {
           class="group block rounded-xl border border-default bg-elevated/60 p-4 sm:p-5 transition-[border-color,background-color,transform] motion-safe:hover:-translate-y-0.5 hover:border-primary/50 hover:bg-elevated focus-visible:outline-2 focus-visible:outline-primary"
         >
           <div class="flex items-start justify-between gap-3">
-            <div class="rounded-xl bg-primary/12 ring-1 ring-primary/20 p-2 text-primary">
+            <div class="inline-flex items-center justify-center rounded-xl bg-primary/12 ring-1 ring-primary/20 p-2 text-primary">
               <UIcon :name="card.icon" class="size-4.5" />
             </div>
             <UIcon

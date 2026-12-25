@@ -52,6 +52,7 @@ export interface AccountBootstrap {
 export function useAccount() {
   const { loggedIn, clear: clearSession } = useUserSession();
   const colorMode = useColorMode();
+  const requestFetch = useRequestFetch();
 
   const account = useState<AccountBootstrap | null>("account:bootstrap", () => null);
   const loading = useState<boolean>("account:loading", () => false);
@@ -63,20 +64,27 @@ export function useAccount() {
     maxAge: 60 * 60 * 24 * 365,
   });
 
+  // Single shared state across all components & composables; synced to cookie for SSR persistence
+  const activeCharacterId = useState<number | null>(
+    "account:active-character-id",
+    () => activeCharacterCookie.value ?? null,
+  );
+
   const characters = computed<AccountCharacterSummary[]>(() => account.value?.characters ?? []);
   const hasCharacter = computed<boolean>(() => characters.value.length > 0);
 
   const activeCharacter = computed<AccountCharacterSummary | null>(() => {
     const list = characters.value;
     if (list.length === 0) return null;
-    if (activeCharacterCookie.value !== null) {
-      const match = list.find((c) => c.lodestoneId === activeCharacterCookie.value);
+    if (activeCharacterId.value !== null) {
+      const match = list.find((c) => c.lodestoneId === activeCharacterId.value);
       if (match) return match;
     }
     return list[0] ?? null;
   });
 
   function setActiveCharacter(lodestoneId: number | null): void {
+    activeCharacterId.value = lodestoneId;
     activeCharacterCookie.value = lodestoneId;
   }
 
@@ -97,18 +105,19 @@ export function useAccount() {
 
     loading.value = true;
     try {
-      // Pass request headers during SSR so session cookies reach /api/me cleanly
-      const headers = import.meta.server ? useRequestHeaders(["cookie"]) : undefined;
-      const data = await $fetch<AccountBootstrap>("/api/me", { headers });
+      const data = await requestFetch<AccountBootstrap>("/api/me");
       account.value = data;
       initialized.value = true;
 
       if (
         data.characters.length > 0 &&
-        !data.characters.some((c) => c.lodestoneId === activeCharacterCookie.value)
+        !data.characters.some((c) => c.lodestoneId === activeCharacterId.value)
       ) {
-        activeCharacterCookie.value = data.characters[0]!.lodestoneId;
+        const firstId = data.characters[0]!.lodestoneId;
+        activeCharacterId.value = firstId;
+        activeCharacterCookie.value = firstId;
       } else if (data.characters.length === 0) {
+        activeCharacterId.value = null;
         activeCharacterCookie.value = null;
       }
 
@@ -162,6 +171,7 @@ export function useAccount() {
     } finally {
       account.value = null;
       initialized.value = false;
+      activeCharacterId.value = null;
       activeCharacterCookie.value = null;
       await clearSession();
     }
@@ -173,6 +183,7 @@ export function useAccount() {
     } finally {
       account.value = null;
       initialized.value = false;
+      activeCharacterId.value = null;
       activeCharacterCookie.value = null;
       await clearSession();
     }

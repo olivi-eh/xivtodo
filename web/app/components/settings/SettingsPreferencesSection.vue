@@ -102,7 +102,6 @@ async function handleSave() {
           :items="spoilerItems"
           variant="card"
           color="primary"
-          class="mt-2"
         />
       </UFormField>
 
@@ -115,7 +114,6 @@ async function handleSave() {
           :items="patchNumberItems"
           variant="card"
           color="primary"
-          class="mt-2"
         />
       </UFormField>
 
@@ -129,7 +127,6 @@ async function handleSave() {
           variant="card"
           orientation="horizontal"
           color="primary"
-          class="mt-2"
         />
       </UFormField>
 

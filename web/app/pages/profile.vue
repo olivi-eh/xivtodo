@@ -6,27 +6,6 @@ import {
 
 const { t, locale } = useI18n();
 const { loggedIn, hasCharacter, activeCharacter } = useAccount();
-const { configuredProviders } = useOAuthProviders();
-
-const emptyActions = computed(() =>
-  !loggedIn.value
-    ? configuredProviders.value.map((provider) => ({
-        label: t("nav.signInWith", { provider: provider.label }),
-        to: provider.loginPath,
-        external: true,
-        icon: provider.icon,
-        color: (provider.id === "discord" ? "primary" : "neutral") as "primary" | "neutral",
-        variant: (provider.id === "discord" ? "solid" : "outline") as "solid" | "outline",
-      }))
-    : [
-        {
-          label: t("home.dashboard.addCharacter"),
-          to: "/settings",
-          icon: "i-fa-solid-user-plus",
-          color: "primary" as const,
-        },
-      ],
-);
 const {
   detail,
   loading,
@@ -42,10 +21,10 @@ if (loggedIn.value && hasCharacter.value) {
 }
 
 watch(
-  () => [loggedIn.value, activeCharacter.value?.lodestoneId, activeCharacter.value?.lastScrapedAt],
+  () => [loggedIn.value, activeCharacter.value?.lodestoneId, activeCharacter.value?.lastScrapedAt] as const,
   async ([isSignedIn, id]) => {
+    await loadCharacterDetail();
     if (isSignedIn && id) {
-      await loadCharacterDetail();
       void maybeAutoRefreshStale();
     }
   },
@@ -76,8 +55,8 @@ useSeoMeta({
     <AppPageHeader
       :title="t('nav.profile')"
       :description="
-        detail?.character.name
-          ? t('pageHeader.ofCharacter', { characterName: detail.character.name })
+        detail?.character.name || activeCharacter?.name
+          ? t('pageHeader.ofCharacter', { characterName: detail?.character.name || activeCharacter?.name })
           : t('home.dashboard.card.profileDesc')
       "
       show-character-context
@@ -128,8 +107,19 @@ useSeoMeta({
         :description="
           !loggedIn ? t('profile.signInDescription') : t('home.dashboard.noCharactersDescription')
         "
-        :actions="emptyActions"
-      />
+      >
+        <template #actions>
+          <AppSignInButton v-if="!loggedIn" size="md" align="center" />
+          <UButton
+            v-else
+            to="/settings"
+            icon="i-fa-solid-user-plus"
+            color="primary"
+          >
+            {{ t("home.dashboard.addCharacter") }}
+          </UButton>
+        </template>
+      </UEmpty>
     </UCard>
 
     <!-- Loading skeleton -->

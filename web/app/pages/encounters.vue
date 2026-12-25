@@ -24,10 +24,10 @@ if (loggedIn.value && hasCharacter.value) {
 }
 
 watch(
-  () => [loggedIn.value, activeCharacter.value?.lodestoneId, activeCharacter.value?.lastScrapedAt],
+  () => [loggedIn.value, activeCharacter.value?.lodestoneId, activeCharacter.value?.lastScrapedAt] as const,
   async ([isSignedIn, id]) => {
+    await loadCharacterDetail();
     if (isSignedIn && id) {
-      await loadCharacterDetail();
       void maybeAutoRefreshStale();
     }
   },
@@ -72,8 +72,8 @@ useSeoMeta({
     <AppPageHeader
       :title="t('nav.encounters')"
       :description="
-        detail?.character.name
-          ? t('pageHeader.clearedByCharacter', { characterName: detail.character.name })
+        detail?.character.name || activeCharacter?.name
+          ? t('pageHeader.clearedByCharacter', { characterName: detail?.character.name || activeCharacter?.name })
           : t('home.dashboard.card.encountersDesc')
       "
       show-character-context

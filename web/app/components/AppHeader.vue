@@ -20,16 +20,11 @@ const {
 
 const { configuredProviders } = useOAuthProviders();
 
-const signInMenuItems = computed<DropdownMenuItem[][]>(() => [
-  configuredProviders.value.map((provider) => ({
-    label: t("nav.signInWith", { provider: provider.label }),
-    icon: provider.icon,
-    to: provider.loginPath,
-    external: true,
-  })),
-]);
-
 const mobileMenuOpen = ref(false);
+
+function isNavActive(path: string): boolean {
+  return route.path === path || route.path.startsWith(`${path}/`);
+}
 
 const navItems = computed<NavigationMenuItem[]>(() => {
   const items: NavigationMenuItem[] = [];
@@ -39,7 +34,7 @@ const navItems = computed<NavigationMenuItem[]>(() => {
       label: t("nav.profile"),
       icon: "i-fa-solid-user",
       to: "/profile",
-      active: route.path.startsWith("/profile"),
+      active: isNavActive("/profile"),
     });
   }
 
@@ -48,30 +43,34 @@ const navItems = computed<NavigationMenuItem[]>(() => {
       label: t("nav.encounters"),
       icon: "i-fa-solid-swords",
       to: "/encounters",
-      active: route.path.startsWith("/encounters"),
+      active: isNavActive("/encounters"),
     },
     {
       label: t("nav.questlines"),
       icon: "i-fa-solid-scroll",
       to: "/questlines",
-      active: route.path.startsWith("/questlines"),
+      active: isNavActive("/questlines"),
     },
     {
       label: t("nav.challenges"),
       icon: "i-fa-solid-trophy",
       to: "/challenges",
-      active: route.path.startsWith("/challenges"),
+      active: isNavActive("/challenges"),
     },
     {
       label: t("nav.checklist"),
       icon: "i-fa-solid-list-check",
       to: "/checklist",
-      active: route.path.startsWith("/checklist"),
+      active: isNavActive("/checklist"),
     },
   );
 
   return items;
 });
+
+// Key UNavigationMenu by its structural route list so Nuxt UI's internal index-keyed v-for
+// never reuses an existing link's DOM/icon classes when Profile appears or disappears.
+const navStructureKey = computed(() => navItems.value.map((item) => String(item.to ?? "")).join("|"));
 
 const localeMenuItems = computed<DropdownMenuItem[][]>(() => [
   [
@@ -216,6 +215,7 @@ function toggleColorMode() {
     </template>
 
     <UNavigationMenu
+      :key="navStructureKey"
       :items="navItems"
       :aria-label="t('nav.primaryLabel')"
       variant="link"
@@ -302,24 +302,13 @@ function toggleColorMode() {
           </UButton>
         </UDropdownMenu>
 
-        <UDropdownMenu v-else-if="configuredProviders.length > 1" :items="signInMenuItems" :content="{ align: 'end' }">
-          <UButton color="primary" size="sm" class="ml-1" trailing-icon="i-fa-solid-chevron-down">
-            <span>{{ t("nav.signInGeneric") }}</span>
-          </UButton>
-        </UDropdownMenu>
-
-        <UButton
+        <AppSignInButton
           v-else
-          to="/auth/discord"
-          external
-          icon="i-fa-brands-discord"
-          color="primary"
           size="sm"
+          align="end"
+          compact-mobile
           class="ml-1"
-        >
-          <span class="hidden sm:inline">{{ t("nav.signIn") }}</span>
-          <span class="sm:hidden">Discord</span>
-        </UButton>
+        />
       </div>
     </template>
 
@@ -377,6 +366,7 @@ function toggleColorMode() {
         </div>
 
         <UNavigationMenu
+          :key="navStructureKey"
           :items="navItems"
           orientation="vertical"
           class="-mx-2.5"
