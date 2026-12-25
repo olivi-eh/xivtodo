@@ -1,5 +1,8 @@
+import countdownsData from "./countdowns.json";
+
 /**
  * All Worlds Maintenance window tracked by global banners and the updates popover.
+ * Source data lives in `web/shared/data/countdowns.json` (ISO-8601 UTC strings).
  * See `web/docs/countdowns.md` for full maintenance and countdown update instructions.
  */
 export interface MaintenanceWindow {
@@ -16,7 +19,7 @@ export type CountdownType = "event" | "keynote" | "patch";
 
 /**
  * A scheduled or active FFXIV event, broadcast, or patch shown in the timers popover.
- * All timestamps are Unix epoch seconds in UTC (never milliseconds).
+ * Hydrated to Unix epoch seconds (UTC) from `web/shared/data/countdowns.json`.
  */
 export interface CountdownItem {
   /** Stable unique slug used as Vue list key (e.g. `"starlight-celebration-2026"`). */
@@ -56,6 +59,30 @@ export interface SiteNewsData {
   news: NewsEntry[];
 }
 
+interface RawCountdownEntry {
+  id: string;
+  title: string;
+  type: string;
+  url?: string;
+  start?: string;
+  end?: string;
+}
+
+function isoToUnixSeconds(iso: string): number {
+  return Math.floor(Date.parse(iso) / 1000);
+}
+
+function hydrateCountdown(raw: RawCountdownEntry): CountdownItem {
+  return {
+    id: raw.id,
+    title: raw.title,
+    type: raw.type as CountdownType,
+    ...(raw.url ? { url: raw.url } : {}),
+    ...(raw.start ? { start: isoToUnixSeconds(raw.start) } : {}),
+    ...(raw.end ? { end: isoToUnixSeconds(raw.end) } : {}),
+  };
+}
+
 export const SITE_LINKS = {
   discord: "https://discord.gg/zfzhKhG3zj",
   github: "https://github.com/olivi-eh/xivtodo",
@@ -69,58 +96,12 @@ export const SITE_LINKS = {
 
 export const SITE_NEWS: SiteNewsData = {
   maintenance: {
-    updated: true,
-    start: 1796637600, // 2026-12-07 10:00 UTC (02:00 PST)
-    end: 1796724000, // 2026-12-08 10:00 UTC (02:00 PST)
+    updated: countdownsData.maintenance.updated,
+    start: isoToUnixSeconds(countdownsData.maintenance.start),
+    end: isoToUnixSeconds(countdownsData.maintenance.end),
   },
-  latestCountdownID: 51,
-  countdowns: [
-    {
-      id: "starlight-celebration-2026",
-      title: "Starlight Celebration",
-      type: "event",
-      url: "https://na.finalfantasyxiv.com/lodestone/topics/detail/e49cb16993867b4bea7624e0ffe3a94a7fd3aca8",
-      start: 1797494400, // 2026-12-17 08:00 UTC (00:00 PST)
-      end: 1798729200, // 2026-12-31 15:00 UTC (07:00 PST, rounded from 06:59)
-    },
-    {
-      id: "moogle-treasure-trove-2026-12",
-      title: "Moogle Treasure Trove",
-      type: "event",
-      url: "https://na.finalfantasyxiv.com/lodestone/special/mogmog-collection/202612/v261tbo7cq",
-      start: 1796112000, // 2026-12-01 08:00 UTC (00:00 PST)
-      end: 1799740800, // 2027-01-12 08:00 UTC (00:00 PST, rounded from Jan 11 23:59)
-    },
-    {
-      id: "keybound-brawler",
-      title: "Keybound Brawler",
-      type: "event",
-      url: "https://na.finalfantasyxiv.com/lodestone/special/keybound_brawler/",
-      start: 1793174400, // 2026-10-28 08:00 UTC (01:00 PDT)
-      end: 1803027600, // 2027-02-19 09:00 UTC (01:00 PST, until Patch 8.0 release; tighten when 8.0 maintenance is posted)
-    },
-    {
-      id: "patch-7-58",
-      title: "Patch 7.58",
-      type: "patch",
-      url: "https://na.finalfantasyxiv.com/lodestone/topics/detail/27a249e737d7b041332c7018949035b03d62c081",
-      start: 1794304800, // 2026-11-10 10:00 UTC (02:00 PST)
-    },
-    {
-      id: "patch-8-0-ea",
-      title: "Patch 8.0 (Evercold) - EA",
-      type: "patch",
-      url: "https://na.finalfantasyxiv.com/evercold/",
-      start: 1803027600, // 2027-02-19 09:00 UTC (01:00 PST)
-    },
-    {
-      id: "patch-8-0",
-      title: "Patch 8.0 (Evercold)",
-      type: "patch",
-      url: "https://na.finalfantasyxiv.com/evercold/",
-      start: 1803373200, // 2027-02-23 09:00 UTC (01:00 PST)
-    },
-  ],
+  latestCountdownID: countdownsData.latestCountdownID,
+  countdowns: (countdownsData.countdowns as RawCountdownEntry[]).map(hydrateCountdown),
   latestID: 250214,
   news: [
     {

@@ -1,0 +1,57 @@
+{
+  "maintenance": {
+    "updated": true,
+    "start": "2026-12-07T10:00:00Z",
+    "end": "2026-12-08T10:00:00Z"
+  },
+  "latestCountdownID": 51,
+  "countdowns": [
+    {
+      "id": "starlight-celebration-2026",
+      "title": "Starlight Celebration",
+      "type": "event",
+      "url": "https://na.finalfantasyxiv.com/lodestone/topics/detail/e49cb16993867b4bea7624e0ffe3a94a7fd3aca8",
+      "start": "2026-12-17T08:00:00Z",
+      "end": "2026-12-31T15:00:00Z"
+    },
+    {
+      "id": "moogle-treasure-trove-2026-12",
+      "title": "Moogle Treasure Trove",
+      "type": "event",
+      "url": "https://na.finalfantasyxiv.com/lodestone/special/mogmog-collection/202612/v261tbo7cq",
+      "start": "2026-12-01T08:00:00Z",
+      "end": "2027-01-12T08:00:00Z"
+    },
+    {
+      "id": "keybound-brawler",
+      "title": "Keybound Brawler",
+      "type": "event",
+      "url": "https://na.finalfantasyxiv.com/lodestone/special/keybound_brawler/",
+      "start": "2026-10-28T08:00:00Z",
+      "end": "2027-02-19T09:00:00Z"
+    },
+    {
+      "id": "patch-7-58",
+      "title": "Patch 7.58",
+      "type": "patch",
+      "url": "https://na.finalfantasyxiv.com/lodestone/topics/detail/27a249e737d7b041332c7018949035b03d62c081",
+      "start": "2026-11-10T10:00:00Z"
+    },
+    {
+      "id": "patch-8-0-ea",
+      "title": "Patch 8.0 (Evercold) - EA",
+      "type": "patch",
+      "url": "https://na.finalfantasyxiv.com/evercold/",
+      "start": "2027-02-19T09:00:00Z"
+    },
+    {
+      "id": "patch-8-0",
+      "title": "Patch 8.0 (Evercold)",
+      "type": "patch",
+      "url": "https://na.finalfantasyxiv.com/evercold/",
+      "start": "2027-02-23T09:00:00Z"
+    }
+  ],
+  "pendingReview": [],
+  "ignoredUrls": []
+}

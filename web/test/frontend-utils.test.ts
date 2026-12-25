@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
+import countdownsJson from "../shared/data/countdowns.json";
 import { SITE_NEWS } from "../shared/data/news";
+import { CountdownsFileSchema } from "../shared/schemas/countdowns";
 import {
   getLodestoneAccountSettingsUrl,
   getLodestoneBaseUrl,
@@ -109,6 +111,8 @@ describe("Site news data integrity", () => {
   });
 
   it("has valid maintenance and countdown timestamps, IDs, types, and URLs", () => {
+    expect(() => CountdownsFileSchema.parse(countdownsJson)).not.toThrow();
+
     const validTypes = new Set(["event", "keynote", "patch"]);
     const expectUnixSeconds = (value: number) => {
       expect(Number.isInteger(value)).toBe(true);

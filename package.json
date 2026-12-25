@@ -11,6 +11,8 @@
     "cf-typegen": "npm run cf-typegen --workspace=litestone && npm run cf-typegen --workspace=web",
     "data:bootstrap": "tsx scripts/refresh-game-data.ts",
     "data:refresh": "tsx scripts/refresh-game-data.ts --remote",
+    "countdowns:check": "tsx scripts/update-countdowns.ts --dry-run",
+    "countdowns:update": "tsx scripts/update-countdowns.ts",
     "migrate:firestore": "tsx scripts/migrate-firestore/cli.ts",
     "db:generate": "npm run generate --workspace=@xivtodo/db",
     "typecheck": "npm run typecheck --workspace=@xivtodo/db && npm run typecheck --workspace=litestone && npm run typecheck --workspace=web",
