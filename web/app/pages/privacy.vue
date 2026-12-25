@@ -10,10 +10,10 @@ useSeoMeta({
 </script>
 
 <template>
-  <UContainer class="py-10 max-w-4xl">
+  <UContainer class="py-6 sm:py-8 max-w-4xl">
     <AppPageHeader :title="t('privacy.title')" :description="t('privacy.lastUpdated')" />
 
-    <div class="mt-8 space-y-6 text-sm text-toned leading-relaxed" lang="en">
+    <div class="mt-6 space-y-5 text-sm text-toned leading-relaxed" lang="en">
       <UCard>
         <div class="space-y-4">
           <p>

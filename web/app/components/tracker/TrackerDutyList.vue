@@ -80,6 +80,14 @@ const clearedCount = computed(
   () => evaluatedRows.value.filter((row) => row.status === 1 || row.status === 2).length,
 );
 
+const clearedPercent = computed(() =>
+  props.duties.length > 0 ? Math.round((clearedCount.value / props.duties.length) * 100) : 0,
+);
+
+const allCleared = computed(
+  () => props.showCharacterStatus && props.duties.length > 0 && clearedCount.value === props.duties.length,
+);
+
 const visibleRows = computed(() => {
   if (!props.hideCleared || !props.showCharacterStatus) return evaluatedRows.value;
   return evaluatedRows.value.filter((row) => row.status !== 1 && row.status !== 2);
@@ -87,35 +95,54 @@ const visibleRows = computed(() => {
 </script>
 
 <template>
-  <UCard :ui="{ header: 'px-3.5 py-2.5', body: 'p-0 sm:p-0' }">
+  <UCard :ui="{ header: 'px-3.5 py-2.5 bg-muted/35', body: 'p-0 sm:p-0' }">
     <template #header>
-      <div class="flex items-center justify-between gap-2">
-        <h3 class="flex items-center gap-2 text-sm font-semibold text-highlighted min-w-0">
-          <img
-            :src="`/icons/duty-${props.icon}.png`"
-            alt=""
-            width="20"
-            height="20"
-            loading="lazy"
-            class="size-5 shrink-0 object-contain"
-          >
-          <span class="truncate">{{ props.title }}</span>
-        </h3>
+      <div class="space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="flex items-center gap-2 text-sm font-semibold text-highlighted min-w-0">
+            <img
+              :src="`/icons/duty-${props.icon}.png`"
+              alt=""
+              width="20"
+              height="20"
+              loading="lazy"
+              class="size-5 shrink-0 object-contain"
+            >
+            <span class="truncate">{{ props.title }}</span>
+          </h3>
 
-        <span
-          v-if="props.showCharacterStatus"
-          class="text-xs tabular-nums shrink-0"
-          :class="clearedCount === props.duties.length ? 'font-semibold text-primary' : 'text-muted'"
+          <span
+            v-if="allCleared"
+            class="inline-flex items-center gap-1 rounded-full bg-primary/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-primary tabular-nums shrink-0"
+          >
+            <UIcon name="i-fa-solid-check" class="size-2.5" />
+            <span>{{ clearedCount }} / {{ props.duties.length }}</span>
+          </span>
+          <span
+            v-else-if="props.showCharacterStatus"
+            class="font-mono text-xs text-muted tabular-nums shrink-0"
+          >
+            {{ clearedCount }} / {{ props.duties.length }}
+          </span>
+          <span v-else-if="props.showTotal" class="font-mono text-xs text-muted tabular-nums shrink-0">
+            {{ t("shared.countTotal", { count: props.duties.length }) }}
+          </span>
+        </div>
+
+        <div
+          v-if="props.showCharacterStatus && props.duties.length > 0"
+          class="h-1 w-full rounded-full bg-accented/70 overflow-hidden"
+          aria-hidden="true"
         >
-          {{ clearedCount }} / {{ props.duties.length }}
-        </span>
-        <span v-else-if="props.showTotal" class="text-xs text-muted tabular-nums shrink-0">
-          {{ t("shared.countTotal", { count: props.duties.length }) }}
-        </span>
+          <div
+            class="h-full rounded-full bg-primary transition-[width] duration-300"
+            :style="{ width: `${clearedPercent}%` }"
+          />
+        </div>
       </div>
     </template>
 
-    <ul v-if="visibleRows.length > 0" class="divide-y divide-default/70">
+    <ul v-if="visibleRows.length > 0" class="divide-y divide-default/60">
       <TrackerDutyItem
         v-for="row in visibleRows"
         :key="row.duty.uuid"

@@ -18,7 +18,6 @@ const {
   signOut,
 } = useAccount();
 
-const { hasUnreadCountdowns, hasUnreadNews, openCountdowns, openNews } = usePanels();
 const { configuredProviders } = useOAuthProviders();
 
 const signInMenuItems = computed<DropdownMenuItem[][]>(() => [
@@ -82,9 +81,9 @@ const localeMenuItems = computed<DropdownMenuItem[][]>(() => [
     },
     ...locales.value.map((entry) => ({
       label: entry.name ?? entry.code,
-      icon: entry.code === locale.value ? "i-fa-solid-check" : undefined,
-      active: entry.code === locale.value,
-      onSelect: () => {
+      type: "checkbox" as const,
+      checked: entry.code === locale.value,
+      onUpdateChecked: () => {
         setLocale(entry.code);
       },
     })),
@@ -130,13 +129,22 @@ const accountMenuItems = computed<DropdownMenuItem[][]>(() => {
   } else {
     for (const char of characters.value) {
       const isCurrent = activeCharacter.value?.lodestoneId === char.lodestoneId;
+      const worldLabel = char.world
+        ? char.dc
+          ? `${char.world} (${char.dc})`
+          : char.world
+        : undefined;
+
       characterItems.push({
-        label: char.name ? `${char.name} · ${char.world}` : `#${char.lodestoneId}`,
-        avatar: char.avatar ? { src: char.avatar, alt: char.name || `#${char.lodestoneId}` } : undefined,
+        label: char.name || `#${char.lodestoneId}`,
+        description: worldLabel,
+        type: "checkbox",
+        checked: isCurrent,
+        avatar: char.avatar
+          ? { src: char.avatar, alt: char.name || `#${char.lodestoneId}` }
+          : undefined,
         icon: !char.avatar ? "i-fa-solid-user" : undefined,
-        trailingIcon: isCurrent ? "i-fa-solid-check" : undefined,
-        active: isCurrent,
-        onSelect: () => setActiveCharacter(char.lodestoneId),
+        onUpdateChecked: () => setActiveCharacter(char.lodestoneId),
       });
     }
   }
@@ -185,7 +193,8 @@ function toggleColorMode() {
   <UHeader
     v-model:open="mobileMenuOpen"
     mode="slideover"
-    :toggle="{ color: 'neutral', variant: 'ghost' }"
+    :toggle="{ color: 'neutral', variant: 'ghost', size: 'sm' }"
+    :ui="{ root: 'bg-default/80 backdrop-blur-md border-b border-default/80' }"
   >
     <template #left>
       <NuxtLink to="/" class="flex items-center gap-2 shrink-0 focus-visible:outline-primary rounded-sm">
@@ -215,97 +224,85 @@ function toggleColorMode() {
 
     <template #right>
       <div class="flex items-center gap-1 shrink-0">
-        <!-- Countdowns (also available in mobile menu) -->
+        <!-- Unified Timers & Updates popover (accessible on both desktop & mobile) -->
+        <AppUpdatesPopover />
+
+        <!-- Language switcher (also available in mobile menu on narrow screens) -->
         <div class="hidden sm:inline-flex">
-          <UTooltip :text="t('nav.countdowns')">
-            <UChip :show="hasUnreadCountdowns" color="primary" size="xs" inset>
+          <UDropdownMenu :items="localeMenuItems" :content="{ align: 'end' }">
+            <UButton
+              icon="i-fa-solid-language"
+              color="neutral"
+              variant="ghost"
+              size="sm"
+              :aria-label="t('nav.language')"
+            >
+              <span class="text-xs font-medium uppercase">{{ locale }}</span>
+            </UButton>
+          </UDropdownMenu>
+        </div>
+
+        <!-- Color mode toggle (also available in mobile menu on narrow screens) -->
+        <div class="hidden sm:inline-flex">
+          <ClientOnly>
+            <UTooltip :text="t('nav.theme')">
               <UButton
-                icon="i-fa-solid-hourglass-clock"
+                :icon="colorMode.value === 'dark' ? 'i-fa-solid-sun' : 'i-fa-solid-moon'"
                 color="neutral"
                 variant="ghost"
                 size="sm"
-                :aria-label="t('nav.countdowns')"
-                @click="openCountdowns"
+                :aria-label="t('nav.theme')"
+                @click="toggleColorMode"
               />
-            </UChip>
-          </UTooltip>
-        </div>
-
-        <!-- News & updates (also available in mobile menu) -->
-        <div class="hidden sm:inline-flex">
-          <UTooltip :text="t('nav.newsUpdates')">
-            <UChip :show="hasUnreadNews" color="primary" size="xs" inset>
+            </UTooltip>
+            <template #fallback>
               <UButton
-                icon="i-fa-solid-newspaper"
+                icon="i-fa-solid-sun"
                 color="neutral"
                 variant="ghost"
                 size="sm"
-                :aria-label="t('nav.newsUpdates')"
-                @click="openNews"
+                disabled
+                :aria-label="t('nav.theme')"
               />
-            </UChip>
-          </UTooltip>
+            </template>
+          </ClientOnly>
         </div>
 
-        <!-- Language switcher -->
-        <UDropdownMenu :items="localeMenuItems">
+        <!-- Account / character selector dropdown or Sign-in -->
+        <UDropdownMenu v-if="loggedIn" :items="accountMenuItems" :content="{ align: 'end' }">
           <UButton
-            icon="i-fa-solid-language"
             color="neutral"
-            variant="ghost"
+            variant="subtle"
             size="sm"
-            :aria-label="t('nav.language')"
+            class="ml-1 h-8 rounded-full pl-1.5 pr-2.5 gap-1.5"
+            :aria-label="activeCharacter?.name || account?.user.displayName || t('nav.settingsAndCharacters')"
           >
-            <span class="hidden sm:inline text-xs font-medium uppercase">{{ locale }}</span>
-          </UButton>
-        </UDropdownMenu>
-
-        <!-- Color mode toggle -->
-        <ClientOnly>
-          <UTooltip :text="t('nav.theme')">
-            <UButton
-              :icon="colorMode.value === 'dark' ? 'i-fa-solid-sun' : 'i-fa-solid-moon'"
-              color="neutral"
-              variant="ghost"
-              size="sm"
-              :aria-label="t('nav.theme')"
-              @click="toggleColorMode"
-            />
-          </UTooltip>
-          <template #fallback>
-            <UButton
-              icon="i-fa-solid-sun"
-              color="neutral"
-              variant="ghost"
-              size="sm"
-              disabled
-              :aria-label="t('nav.theme')"
-            />
-          </template>
-        </ClientOnly>
-
-        <!-- Account dropdown or Sign-in -->
-        <UDropdownMenu v-if="loggedIn" :items="accountMenuItems">
-          <UButton color="neutral" variant="soft" size="sm" class="ml-1">
             <template #leading>
               <UAvatar
                 v-if="activeCharacter?.avatar"
                 :src="activeCharacter.avatar"
                 :alt="activeCharacter.name || t('nav.activeCharacter')"
                 size="2xs"
+                class="ring-1 ring-primary/45"
               />
-              <UIcon v-else name="i-fa-solid-user-gear" class="size-4" />
+              <span
+                v-else
+                class="inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary"
+                aria-hidden="true"
+              >
+                <UIcon name="i-fa-solid-user" class="size-3" />
+              </span>
             </template>
-            <span class="hidden md:inline max-w-36 truncate">
+            <span class="hidden md:inline max-w-36 truncate font-medium">
               {{ activeCharacter?.name || account?.user.displayName || t("nav.settingsAndCharacters") }}
             </span>
             <template #trailing>
-              <UIcon name="i-fa-solid-chevron-down" class="size-3.5 text-muted" />
+              <UIcon name="i-fa-solid-chevron-down" class="size-3 text-muted shrink-0" />
             </template>
           </UButton>
         </UDropdownMenu>
 
-        <UDropdownMenu v-else-if="configuredProviders.length > 1" :items="signInMenuItems">
+        <UDropdownMenu v-else-if="configuredProviders.length > 1" :items="signInMenuItems" :content="{ align: 'end' }">
           <UButton color="primary" size="sm" class="ml-1" trailing-icon="i-fa-solid-chevron-down">
             <span>{{ t("nav.signInGeneric") }}</span>
           </UButton>
@@ -327,7 +324,58 @@ function toggleColorMode() {
     </template>
 
     <template #body>
-      <div class="space-y-4">
+      <div class="space-y-5">
+        <!-- Mobile quick active character switcher when signed in -->
+        <div
+          v-if="loggedIn && hasCharacter && activeCharacter"
+          class="rounded-xl border border-default bg-muted/40 p-3 space-y-2.5"
+        >
+          <div class="flex items-center gap-3 min-w-0">
+            <UAvatar
+              v-if="activeCharacter.avatar"
+              :src="activeCharacter.avatar"
+              :alt="activeCharacter.name || t('nav.activeCharacter')"
+              size="md"
+              class="ring-2 ring-primary/40"
+            />
+            <span
+              v-else
+              class="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary"
+              aria-hidden="true"
+            >
+              <UIcon name="i-fa-solid-user" class="size-4" />
+            </span>
+            <div class="min-w-0">
+              <p class="text-[11px] font-medium uppercase tracking-wide text-primary">
+                {{ t("nav.activeCharacter") }}
+              </p>
+              <p class="text-sm font-semibold text-highlighted truncate">
+                {{ activeCharacter.name || `#${activeCharacter.lodestoneId}` }}
+              </p>
+              <p v-if="activeCharacter.world" class="text-xs text-muted truncate">
+                {{ activeCharacter.world }}<template v-if="activeCharacter.dc"> ({{ activeCharacter.dc }})</template>
+              </p>
+            </div>
+          </div>
+
+          <div v-if="characters.length > 1" class="flex flex-wrap gap-1.5 pt-1 border-t border-default/60">
+            <UButton
+              v-for="char in characters"
+              :key="char.lodestoneId"
+              :color="char.lodestoneId === activeCharacter.lodestoneId ? 'primary' : 'neutral'"
+              :variant="char.lodestoneId === activeCharacter.lodestoneId ? 'soft' : 'ghost'"
+              size="xs"
+              class="rounded-full"
+              @click="setActiveCharacter(char.lodestoneId); mobileMenuOpen = false"
+            >
+              <template v-if="char.avatar" #leading>
+                <UAvatar :src="char.avatar" :alt="char.name || String(char.lodestoneId)" size="3xs" />
+              </template>
+              {{ char.name || `#${char.lodestoneId}` }}
+            </UButton>
+          </div>
+        </div>
+
         <UNavigationMenu
           :items="navItems"
           orientation="vertical"
@@ -336,27 +384,7 @@ function toggleColorMode() {
 
         <USeparator />
 
-        <div class="flex flex-col gap-2">
-          <UButton
-            icon="i-fa-solid-hourglass-clock"
-            color="neutral"
-            variant="ghost"
-            block
-            class="justify-start"
-            @click="mobileMenuOpen = false; openCountdowns()"
-          >
-            {{ t("nav.countdowns") }}
-          </UButton>
-          <UButton
-            icon="i-fa-solid-newspaper"
-            color="neutral"
-            variant="ghost"
-            block
-            class="justify-start"
-            @click="mobileMenuOpen = false; openNews()"
-          >
-            {{ t("nav.newsUpdates") }}
-          </UButton>
+        <div class="flex flex-col gap-1">
           <UButton
             v-if="loggedIn"
             to="/settings"
@@ -365,6 +393,7 @@ function toggleColorMode() {
             variant="ghost"
             block
             class="justify-start"
+            @click="mobileMenuOpen = false"
           >
             {{ t("nav.settings") }}
           </UButton>
@@ -375,9 +404,40 @@ function toggleColorMode() {
             variant="ghost"
             block
             class="justify-start"
+            @click="mobileMenuOpen = false"
           >
             {{ t("nav.help") }}
           </UButton>
+        </div>
+
+        <!-- Mobile language & theme quick controls -->
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <UDropdownMenu :items="localeMenuItems" :content="{ align: 'start' }">
+            <UButton
+              icon="i-fa-solid-language"
+              color="neutral"
+              variant="outline"
+              size="sm"
+              block
+              class="justify-between"
+              trailing-icon="i-fa-solid-chevron-down"
+            >
+              <span class="uppercase">{{ locale }}</span>
+            </UButton>
+          </UDropdownMenu>
+
+          <ClientOnly>
+            <UButton
+              :icon="colorMode.value === 'dark' ? 'i-fa-solid-sun' : 'i-fa-solid-moon'"
+              color="neutral"
+              variant="outline"
+              size="sm"
+              block
+              @click="toggleColorMode"
+            >
+              {{ colorMode.value === "dark" ? t("settings.preferences.theme.option1") : t("settings.preferences.theme.option0") }}
+            </UButton>
+          </ClientOnly>
         </div>
 
         <USeparator />

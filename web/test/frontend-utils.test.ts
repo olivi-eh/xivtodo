@@ -8,8 +8,10 @@ import {
 } from "../shared/utils/lodestone";
 import {
   formatRelativeTime,
+  getEorzeaTime,
   getEventStatus,
   getHoursAndMinutesRemaining,
+  getTimeOfDayPeriod,
 } from "../shared/utils/time";
 
 describe("Lodestone URL utilities", () => {
@@ -74,6 +76,25 @@ describe("Time and event status utilities", () => {
     expect(formatRelativeTime(10_000 + 3 * 3600, "en", 10_000)).toMatch(/3 hours/);
     expect(formatRelativeTime(10_000 - 45, "en", 10_000)).toMatch(/45 seconds ago/);
     expect(formatRelativeTime(10_000 + 5 * 86400, "fr", 10_000).length).toBeGreaterThan(0);
+  });
+
+  it("maps local hours to time-of-day greeting periods across all boundaries", () => {
+    expect(getTimeOfDayPeriod(new Date(2026, 0, 1, 5, 0))).toBe("morning");
+    expect(getTimeOfDayPeriod(new Date(2026, 0, 1, 11, 59))).toBe("morning");
+    expect(getTimeOfDayPeriod(new Date(2026, 0, 1, 12, 0))).toBe("afternoon");
+    expect(getTimeOfDayPeriod(new Date(2026, 0, 1, 16, 59))).toBe("afternoon");
+    expect(getTimeOfDayPeriod(new Date(2026, 0, 1, 17, 0))).toBe("evening");
+    expect(getTimeOfDayPeriod(new Date(2026, 0, 1, 21, 59))).toBe("evening");
+    expect(getTimeOfDayPeriod(new Date(2026, 0, 1, 22, 0))).toBe("lateNight");
+    expect(getTimeOfDayPeriod(new Date(2026, 0, 1, 4, 59))).toBe("lateNight");
+  });
+
+  it("computes deterministic zero-padded Eorzea Time", () => {
+    expect(getEorzeaTime(0)).toEqual({ hours: 0, minutes: 0, formatted: "00:00" });
+    // Half an Eorzean day (35 real minutes = 2,100,000 ms) is 12:00 ET
+    expect(getEorzeaTime(35 * 60 * 1000)).toEqual({ hours: 12, minutes: 0, formatted: "12:00" });
+    // Full Eorzean day (70 real minutes) wraps cleanly back to 00:00 ET
+    expect(getEorzeaTime(70 * 60 * 1000)).toEqual({ hours: 0, minutes: 0, formatted: "00:00" });
   });
 });
 

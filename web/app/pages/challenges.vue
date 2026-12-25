@@ -47,7 +47,7 @@ useSeoMeta({
 </script>
 
 <template>
-  <UContainer class="py-10 max-w-6xl space-y-8">
+  <UContainer class="py-6 sm:py-8 max-w-6xl space-y-6">
     <AppPageHeader
       :title="t('nav.challenges')"
       :description="
@@ -82,8 +82,11 @@ useSeoMeta({
       </template>
     </AppPageHeader>
 
-    <!-- Section jump nav -->
-    <nav :aria-label="t('nav.challenges')" class="flex flex-wrap gap-2">
+    <!-- Section jump nav (horizontally scrollable pill bar on mobile) -->
+    <nav
+      :aria-label="t('nav.challenges')"
+      class="-mx-4 px-4 sm:mx-0 sm:px-0 flex flex-nowrap sm:flex-wrap gap-2 overflow-x-auto xt-scroll-strip pb-1"
+    >
       <UButton
         v-for="section in CHALLENGE_SECTIONS"
         :key="section.id"
@@ -91,12 +94,13 @@ useSeoMeta({
         color="neutral"
         variant="soft"
         size="xs"
+        class="rounded-full shrink-0"
       >
         {{ t(section.titleKey) }}
       </UButton>
     </nav>
 
-    <div class="space-y-10">
+    <div class="space-y-8 sm:space-y-10">
       <section
         v-for="section in CHALLENGE_SECTIONS"
         :id="section.id"
@@ -107,11 +111,11 @@ useSeoMeta({
           {{ t(section.titleKey) }}
         </h2>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
           <div
             v-for="(col, colIdx) in section.columns"
             :key="colIdx"
-            class="space-y-6"
+            class="space-y-5"
           >
             <TrackerDutyList
               v-for="group in col"

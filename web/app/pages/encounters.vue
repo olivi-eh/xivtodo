@@ -68,7 +68,7 @@ useSeoMeta({
 </script>
 
 <template>
-  <UContainer class="py-10 max-w-6xl space-y-8">
+  <UContainer class="py-6 sm:py-8 max-w-6xl space-y-6">
     <AppPageHeader
       :title="t('nav.encounters')"
       :description="
@@ -128,8 +128,11 @@ useSeoMeta({
       </template>
     </AppPageHeader>
 
-    <!-- Expansion jump nav -->
-    <nav :aria-label="t('nav.encounters')" class="flex flex-wrap gap-2">
+    <!-- Expansion jump nav (horizontally scrollable pill bar on mobile) -->
+    <nav
+      :aria-label="t('nav.encounters')"
+      class="-mx-4 px-4 sm:mx-0 sm:px-0 flex flex-nowrap sm:flex-wrap gap-2 overflow-x-auto xt-scroll-strip pb-1"
+    >
       <UButton
         v-for="exp in ENCOUNTER_EXPANSIONS"
         :key="exp.id"
@@ -137,13 +140,14 @@ useSeoMeta({
         color="neutral"
         variant="soft"
         size="xs"
+        class="rounded-full shrink-0"
       >
         {{ t(exp.titleKey) }}
       </UButton>
     </nav>
 
     <!-- Expansion sections -->
-    <div class="space-y-10">
+    <div class="space-y-8 sm:space-y-10">
       <section
         v-for="exp in ENCOUNTER_EXPANSIONS"
         :id="exp.id"
@@ -154,11 +158,11 @@ useSeoMeta({
           {{ t(exp.titleKey) }}
         </h2>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
           <div
             v-for="(col, colIdx) in exp.columns"
             :key="colIdx"
-            class="space-y-6"
+            class="space-y-5"
           >
             <TrackerDutyList
               v-for="group in col"

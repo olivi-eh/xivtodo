@@ -3,16 +3,32 @@
 @import "./ffxiv-icons.css";
 
 @theme {
-  --font-sans: "Inter", "Noto Sans JP", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", "Noto Sans JP", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", "Noto Sans JP", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
+/* Gridania jade / deep forest neutral scale & semantic surfaces */
 :root {
   color-scheme: light dark;
+  --ui-radius: 0.375rem;
 
-  --xt-scrollbar-track: light-dark(#e2e8f0, #1e293b);
-  --xt-scrollbar-thumb: light-dark(#148653, #34d399);
+  --ui-color-neutral-50: #f4f8f5;
+  --ui-color-neutral-100: #eaf2ec;
+  --ui-color-neutral-200: #d1e1d6;
+  --ui-color-neutral-300: #b2cbb9;
+  --ui-color-neutral-400: #7d9b8c;
+  --ui-color-neutral-500: #557264;
+  --ui-color-neutral-600: #3a5547;
+  --ui-color-neutral-700: #22382e;
+  --ui-color-neutral-800: #14221c;
+  --ui-color-neutral-900: #0b120f;
+  --ui-color-neutral-950: #070c0a;
 
-  /* FFXIV role accent tokens for upcoming character and duty views */
+  --xt-scrollbar-track: light-dark(#e4efe7, #101b16);
+  --xt-scrollbar-thumb: light-dark(#0f7a4d, #34d399);
+
+  /* FFXIV role accent tokens for character and duty views */
   --xt-tank: light-dark(#0971cd, #9dd1ff);
   --xt-healer: light-dark(#167b01, #a6ff93);
   --xt-dps: light-dark(#d02323, #ff8f8f);
@@ -20,16 +36,108 @@
   --xt-gatherer: light-dark(#6741eb, #bdaaff);
 
   scrollbar-color: var(--xt-scrollbar-thumb) var(--xt-scrollbar-track);
+  accent-color: light-dark(#0f7a4d, #34d399);
+}
+
+:root,
+.light {
+  --ui-primary: #0f7a4d;
+  --ui-bg: #f4f8f5;
+  --ui-bg-muted: #eaf2ec;
+  --ui-bg-elevated: #ffffff;
+  --ui-bg-accented: #dceae0;
+  --ui-bg-inverted: #0d1f17;
+  --ui-border: #d1e1d6;
+  --ui-border-muted: #e0ece4;
+  --ui-border-accented: #acc7b6;
+  --ui-border-inverted: #0d1f17;
+  --ui-text-highlighted: #0d1f17;
+  --ui-text: #1f362b;
+  --ui-text-toned: #3a5547;
+  --ui-text-muted: #4d695b;
+  --ui-text-dimmed: #6a8577;
+  --ui-text-inverted: #f4f8f5;
+}
+
+.dark {
+  --ui-primary: #34d399;
+  --ui-bg: #0b120f;
+  --ui-bg-muted: #101b16;
+  --ui-bg-elevated: #14221c;
+  --ui-bg-accented: #1d3128;
+  --ui-bg-inverted: #f0f9f4;
+  --ui-border: #1f332a;
+  --ui-border-muted: #182922;
+  --ui-border-accented: #2e4c3f;
+  --ui-border-inverted: #f0f9f4;
+  --ui-text-highlighted: #f0f9f4;
+  --ui-text: #d5e5dc;
+  --ui-text-toned: #a4bdb0;
+  --ui-text-muted: #7d9b8c;
+  --ui-text-dimmed: #5c7a6b;
+  --ui-text-inverted: #07130e;
 }
 
 html {
   scroll-behavior: smooth;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--ui-primary) 26%, transparent);
+    color: var(--ui-text-highlighted);
+  }
+}
+
+/* Subtle atmospheric jade wash for hero and featured cards */
+.xt-hero-glow {
+  background:
+    radial-gradient(60% 55% at 50% 0%, color-mix(in oklab, var(--ui-primary) 16%, transparent) 0%, transparent 72%),
+    radial-gradient(40% 45% at 85% 20%, color-mix(in oklab, #14b8a6 10%, transparent) 0%, transparent 70%);
+}
+
+.xt-card-glow {
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in oklab, var(--ui-primary) 8%, var(--ui-bg-elevated)) 0%,
+      var(--ui-bg-elevated) 55%
+    );
+}
+
+@media (forced-colors: active) {
+  .xt-hero-glow,
+  .xt-card-glow {
+    background: Canvas;
+  }
+}
+
+/* Clean horizontal pill scroll strips on mobile */
+.xt-scroll-strip {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.xt-scroll-strip::-webkit-scrollbar {
+  display: none;
 }
 
 @supports not (scrollbar-color: auto) {

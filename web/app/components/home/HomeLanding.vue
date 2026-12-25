@@ -62,37 +62,36 @@ const features = computed(() => [
 <template>
   <div>
     <!-- Hero -->
-    <section class="relative overflow-hidden border-b border-default">
-      <div
-        aria-hidden="true"
-        class="pointer-events-none absolute inset-x-0 -top-24 h-72 bg-gradient-to-b from-primary/10 via-primary/5 to-transparent blur-3xl"
-      />
-
-      <UContainer class="relative pt-14 pb-12 sm:pt-20 sm:pb-16 text-center">
-        <div class="mx-auto max-w-3xl space-y-6">
+    <section class="relative overflow-hidden border-b border-default xt-hero-glow">
+      <UContainer class="relative pt-12 pb-12 sm:pt-18 sm:pb-16 text-center">
+        <div class="mx-auto max-w-3xl space-y-5">
           <div class="flex justify-center">
             <img
               src="~/assets/img/brand.png"
               :alt="t('app.name')"
-              class="hidden dark:block h-14 sm:h-16 w-auto"
+              class="hidden dark:block h-12 sm:h-16 w-auto"
               width="320"
               height="64"
             >
             <img
               src="~/assets/img/brand-dark.png"
               :alt="t('app.name')"
-              class="block dark:hidden h-14 sm:h-16 w-auto"
+              class="block dark:hidden h-12 sm:h-16 w-auto"
               width="320"
               height="64"
             >
           </div>
           <h1 class="sr-only">{{ t("app.name") }}</h1>
 
-          <p class="text-base sm:text-lg text-toned leading-relaxed max-w-2xl mx-auto">
+          <p class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-highlighted text-balance">
+            {{ t("home.heroHeadline") }}
+          </p>
+
+          <p class="text-sm sm:text-base text-toned leading-relaxed max-w-2xl mx-auto">
             {{ t("home.intro") }}
           </p>
 
-          <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
             <UButton
               v-for="provider in configuredProviders"
               :key="provider.id"
@@ -119,33 +118,39 @@ const features = computed(() => [
 
         <!-- Application screenshot preview -->
         <div
-          class="mt-12 sm:mt-16 mx-auto max-w-5xl"
+          class="mt-10 sm:mt-14 mx-auto max-w-5xl"
           role="region"
           :aria-label="t('home.screenshotsLabel')"
         >
           <div class="grid grid-cols-1 md:grid-cols-12 items-end gap-4">
             <div class="hidden md:block md:col-span-3 opacity-80 hover:opacity-100 transition-opacity">
-              <img
-                src="~/assets/screenshots/en-checklist.png"
-                :alt="t('home.screenshotChecklistAlt')"
-                class="w-full rounded-xl border border-default shadow-lg object-cover aspect-[4/3] object-top"
-                loading="lazy"
-              >
+              <div class="rounded-xl border border-default bg-elevated p-1 shadow-lg">
+                <img
+                  src="~/assets/screenshots/en-checklist.png"
+                  :alt="t('home.screenshotChecklistAlt')"
+                  class="w-full rounded-lg object-cover aspect-[4/3] object-top"
+                  loading="lazy"
+                >
+              </div>
             </div>
             <div class="md:col-span-6">
-              <img
-                :src="activeEncountersScreenshot"
-                :alt="t('home.screenshotEncountersAlt')"
-                class="w-full rounded-xl border border-primary/40 shadow-2xl ring-1 ring-primary/20 object-cover aspect-[16/10] object-top"
-              >
+              <div class="rounded-2xl border border-primary/35 bg-elevated p-1.5 shadow-2xl ring-1 ring-primary/15">
+                <img
+                  :src="activeEncountersScreenshot"
+                  :alt="t('home.screenshotEncountersAlt')"
+                  class="w-full rounded-xl object-cover aspect-[16/10] object-top"
+                >
+              </div>
             </div>
             <div class="hidden md:block md:col-span-3 opacity-80 hover:opacity-100 transition-opacity">
-              <img
-                src="~/assets/screenshots/en-questlines.png"
-                :alt="t('home.screenshotQuestlinesAlt')"
-                class="w-full rounded-xl border border-default shadow-lg object-cover aspect-[4/3] object-top"
-                loading="lazy"
-              >
+              <div class="rounded-xl border border-default bg-elevated p-1 shadow-lg">
+                <img
+                  src="~/assets/screenshots/en-questlines.png"
+                  :alt="t('home.screenshotQuestlinesAlt')"
+                  class="w-full rounded-lg object-cover aspect-[4/3] object-top"
+                  loading="lazy"
+                >
+              </div>
             </div>
           </div>
         </div>
@@ -153,29 +158,29 @@ const features = computed(() => [
     </section>
 
     <!-- Features -->
-    <section id="features" class="py-16 sm:py-20 border-b border-default scroll-mt-16">
+    <section id="features" class="py-14 sm:py-18 border-b border-default scroll-mt-16">
       <UContainer>
-        <div class="max-w-2xl mb-10 space-y-2">
+        <div class="max-w-2xl mb-8 sm:mb-10 space-y-2">
           <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-highlighted">
             {{ t("home.features.heading") }}
           </h2>
-          <p class="text-toned">
+          <p class="text-sm sm:text-base text-toned">
             {{ t("home.features.subheading") }}
           </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           <UCard
             v-for="feature in features"
             :key="feature.key"
             variant="subtle"
-            class="h-full"
+            class="h-full transition-colors hover:ring-primary/40"
           >
-            <div class="flex items-start gap-4">
-              <div class="rounded-lg bg-primary/10 p-2.5 text-primary shrink-0">
+            <div class="flex items-start gap-3.5">
+              <div class="rounded-xl bg-primary/12 ring-1 ring-primary/20 p-2.5 text-primary shrink-0">
                 <UIcon :name="feature.icon" class="size-5" />
               </div>
-              <div class="space-y-1.5">
+              <div class="space-y-1">
                 <h3 class="font-semibold text-base text-highlighted">
                   {{ feature.title }}
                 </h3>
@@ -190,19 +195,19 @@ const features = computed(() => [
     </section>
 
     <!-- About -->
-    <section class="py-16 sm:py-20">
+    <section class="py-14 sm:py-18">
       <UContainer class="max-w-4xl">
-        <UCard variant="outline">
-          <div class="flex flex-col md:flex-row items-center gap-8 p-2 sm:p-4">
+        <UCard variant="outline" class="xt-card-glow">
+          <div class="flex flex-col md:flex-row items-center gap-6 sm:gap-8 p-1 sm:p-3">
             <img
               src="~/assets/img/viera.png"
               :alt="t('home.about.illustrationAlt')"
               loading="lazy"
               width="176"
               height="176"
-              class="size-36 sm:size-44 rounded-full object-cover border-2 border-primary/40 shadow-md shrink-0"
+              class="size-32 sm:size-40 rounded-full object-cover ring-4 ring-primary/20 border-2 border-primary/45 shadow-md shrink-0"
             >
-            <div class="space-y-4 text-center md:text-left">
+            <div class="space-y-3.5 text-center md:text-left">
               <h2 class="text-2xl font-bold tracking-tight text-highlighted">
                 {{ t("home.about.header") }}
               </h2>

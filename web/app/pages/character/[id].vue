@@ -138,7 +138,7 @@ useSeoMeta({
 </script>
 
 <template>
-  <UContainer v-if="data" class="py-10 max-w-6xl space-y-6">
+  <UContainer v-if="data" class="py-6 sm:py-8 max-w-6xl space-y-6">
     <!-- Shared profile banner -->
     <UAlert
       color="primary"
@@ -205,7 +205,7 @@ useSeoMeta({
       variant="link"
       color="primary"
       class="w-full"
-      :ui="{ content: 'pt-6' }"
+      :ui="{ list: 'overflow-x-auto xt-scroll-strip', content: 'pt-6' }"
     >
       <template #overview>
         <TrackerProfileOverview

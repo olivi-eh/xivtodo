@@ -17,6 +17,7 @@
     "privacy": "Privacy",
     "countdowns": "Countdowns",
     "newsUpdates": "News & updates",
+    "updatesTimers": "Timers & updates",
     "language": "Language",
     "preferredLanguage": "Preferred language",
     "translateFeedback": "Help translate on Crowdin",
@@ -68,7 +69,20 @@
     "description": "Recent updates and announcements for XIV ToDo.",
     "postedOn": "Posted on {date}"
   },
+  "updates": {
+    "title": "Timers & updates",
+    "timersTab": "Timers",
+    "newsTab": "News",
+    "resetsHeading": "Server resets",
+    "eventsHeading": "Upcoming & events",
+    "dailyReset": "Daily reset",
+    "weeklyReset": "Weekly reset",
+    "eorzeaTime": "Eorzea Time",
+    "eorzeaTimeShort": "ET",
+    "latestBadge": "Latest"
+  },
   "home": {
+    "heroHeadline": "Your cozy companion for Eorzean progression",
     "intro": "XIV ToDo provides useful dashboards, tailored checklists, and tools for Final Fantasy XIV. Whether you are a new player or a veteran, it offers customizable daily and weekly checklists alongside automated completion trackers for encounters and questlines.",
     "signInDiscord": "Sign in with Discord",
     "learnMore": "Learn more",
@@ -113,6 +127,18 @@
     "dashboard": {
       "welcome": "Welcome back, {name}",
       "subtitle": "Manage your characters and jump into your trackers.",
+      "greeting": {
+        "morning": "Good morning, {name}",
+        "afternoon": "Good afternoon, {name}",
+        "evening": "Good evening, {name}",
+        "lateNight": "Up late, {name}?"
+      },
+      "subtitles": {
+        "morning": "Fresh roulettes await — ready to pick up where you left off?",
+        "afternoon": "What's on the adventure log today?",
+        "evening": "Winding down in Eorzea? Here's what's left on your list.",
+        "lateNight": "Just one more roulette before bed?"
+      },
       "activeCharacter": "Active character",
       "manageCharacters": "Manage characters",
       "addCharacter": "Add a character",
@@ -540,6 +566,8 @@
     "hiddenTasks": "1 hidden task | {count} hidden tasks",
     "doneCustomizing": "Done",
     "moveUp": "Move up",
-    "moveDown": "Move down"
+    "moveDown": "Move down",
+    "allDailiesDone": "All dailies cleared!",
+    "allWeekliesDone": "All weeklies cleared!"
   }
 }

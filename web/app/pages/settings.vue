@@ -72,7 +72,7 @@ useSeoMeta({
 </script>
 
 <template>
-  <UContainer class="py-10 max-w-5xl space-y-8">
+  <UContainer class="py-6 sm:py-8 max-w-5xl space-y-6">
     <AppPageHeader :title="t('settings.title')" :description="t('settings.description')" />
 
     <UCard v-if="!loggedIn" variant="subtle">
@@ -91,7 +91,7 @@ useSeoMeta({
       variant="link"
       color="primary"
       class="w-full"
-      :ui="{ content: 'pt-6' }"
+      :ui="{ list: 'overflow-x-auto xt-scroll-strip', content: 'pt-6' }"
     >
       <template #characters>
         <SettingsCharactersSection />

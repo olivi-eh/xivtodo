@@ -72,3 +72,38 @@ export function formatLocalizedDate(timestampSec: number, locale: string): strin
     day: "numeric",
   });
 }
+
+export type TimeOfDayPeriod = "morning" | "afternoon" | "evening" | "lateNight";
+
+/**
+ * Maps the user's local hour to a friendly time-of-day greeting bucket.
+ */
+export function getTimeOfDayPeriod(date: Date = new Date()): TimeOfDayPeriod {
+  const hour = date.getHours();
+  if (hour >= 5 && hour < 12) return "morning";
+  if (hour >= 12 && hour < 17) return "afternoon";
+  if (hour >= 17 && hour < 22) return "evening";
+  return "lateNight";
+}
+
+const EORZEA_TIME_MULTIPLIER = 3600 / 175;
+
+export interface EorzeaTime {
+  hours: number;
+  minutes: number;
+  formatted: string;
+}
+
+/**
+ * Computes current Eorzea Time (ET), where 1 Eorzean day equals 70 Earth minutes.
+ */
+export function getEorzeaTime(nowMs: number = Date.now()): EorzeaTime {
+  const eorzeaDate = new Date(Math.floor(nowMs * EORZEA_TIME_MULTIPLIER));
+  const hours = eorzeaDate.getUTCHours();
+  const minutes = eorzeaDate.getUTCMinutes();
+  return {
+    hours,
+    minutes,
+    formatted: `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}`,
+  };
+}

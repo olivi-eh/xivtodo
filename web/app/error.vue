@@ -15,7 +15,7 @@ function handleBackHome() {
 
 <template>
   <UApp>
-    <main class="min-h-screen flex items-center justify-center p-6 bg-default text-default">
+    <main class="min-h-screen flex items-center justify-center p-6 bg-default text-default xt-hero-glow">
       <UContainer class="max-w-md w-full">
         <UCard>
           <template #header>

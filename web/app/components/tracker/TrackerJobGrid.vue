@@ -75,12 +75,12 @@ const resolvedGroups = computed(() =>
               />
 
               <span
-                class="mt-1 text-xs tabular-nums leading-none"
+                class="mt-1 font-mono text-xs tabular-nums leading-none"
                 :class="[
                   !job.unlocked
                     ? 'text-muted'
                     : job.isMaxLevel
-                      ? 'font-bold text-highlighted'
+                      ? 'font-bold text-primary'
                       : 'font-medium text-default',
                 ]"
               >
@@ -97,6 +97,11 @@ const resolvedGroups = computed(() =>
                   :style="{ width: `${job.progressPercent}%` }"
                 />
               </div>
+              <div
+                v-else-if="job.unlocked && job.isMaxLevel"
+                class="mt-1 h-0.5 w-5 rounded-full bg-primary/50"
+                aria-hidden="true"
+              />
               <div v-else class="mt-1 h-0.5 w-6" aria-hidden="true" />
             </div>
           </UTooltip>

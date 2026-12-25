@@ -17,6 +17,7 @@
     "privacy": "Datenschutzerklärung",
     "countdowns": "Countdowns",
     "newsUpdates": "Neuigkeiten & Updates",
+    "updatesTimers": "Timer & Neuigkeiten",
     "language": "Sprache",
     "preferredLanguage": "Bevorzugte Sprache",
     "translateFeedback": "Auf Crowdin übersetzen",
@@ -68,7 +69,20 @@
     "description": "Aktuelle Updates und Ankündigungen für XIV ToDo.",
     "postedOn": "Veröffentlicht am {date}"
   },
+  "updates": {
+    "title": "Timer & Neuigkeiten",
+    "timersTab": "Timer",
+    "newsTab": "Neuigkeiten",
+    "resetsHeading": "Server-Resets",
+    "eventsHeading": "Anstehend & Events",
+    "dailyReset": "Täglicher Reset",
+    "weeklyReset": "Wöchentlicher Reset",
+    "eorzeaTime": "Eorzea-Zeit",
+    "eorzeaTimeShort": "EZ",
+    "latestBadge": "Neu"
+  },
   "home": {
+    "heroHeadline": "Dein entspannter Begleiter für den Fortschritt in Eorzea",
     "intro": "XIV ToDo bietet nützliche Dashboards, maßgeschneiderte Checklisten und Tools für Final Fantasy XIV. Egal, ob du neu im Spiel bist oder ein Veteran — es bietet anpassbare tägliche und wöchentliche Checklisten sowie automatisierte Abschlussverfolgung von Inhalten und Auftragsreihen.",
     "signInDiscord": "Mit Discord anmelden",
     "learnMore": "Mehr erfahren",
@@ -113,6 +127,18 @@
     "dashboard": {
       "welcome": "Willkommen zurück, {name}",
       "subtitle": "Verwalte deine Charaktere und öffne direkt deine Tracker.",
+      "greeting": {
+        "morning": "Guten Morgen, {name}",
+        "afternoon": "Guten Tag, {name}",
+        "evening": "Guten Abend, {name}",
+        "lateNight": "Noch wach, {name}?"
+      },
+      "subtitles": {
+        "morning": "Frische Zufallsinhalte warten — bereit zum Weitermachen?",
+        "afternoon": "Was steht heute auf dem Abenteuerplan?",
+        "evening": "Feierabend in Eorzea? Hier ist deine Übersicht.",
+        "lateNight": "Nur noch ein schneller Zufallsinhalt vorm Schlafen?"
+      },
       "activeCharacter": "Aktiver Charakter",
       "manageCharacters": "Charaktere verwalten",
       "addCharacter": "Charakter hinzufügen",
@@ -540,6 +566,8 @@
     "hiddenTasks": "1 versteckte Aufgabe | {count} versteckte Aufgaben",
     "doneCustomizing": "Fertig",
     "moveUp": "Nach oben",
-    "moveDown": "Nach unten"
+    "moveDown": "Nach unten",
+    "allDailiesDone": "Alle Dailies erledigt!",
+    "allWeekliesDone": "Alle Weeklies erledigt!"
   }
 }

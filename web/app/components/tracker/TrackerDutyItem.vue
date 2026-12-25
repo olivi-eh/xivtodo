@@ -68,9 +68,9 @@ function handleActivate() {
 
 <template>
   <li
-    class="px-3 py-2 text-sm transition-colors"
+    class="px-3.5 py-2.5 sm:py-2 text-sm transition-colors"
     :class="[
-      canToggleManual && 'hover:bg-elevated/70',
+      canToggleManual && 'hover:bg-muted/70',
     ]"
     @mouseenter="isHovering = true"
     @mouseleave="isHovering = false"
@@ -150,7 +150,7 @@ function handleActivate() {
               width="32"
               height="32"
               loading="lazy"
-              class="size-8 rounded shrink-0 object-contain"
+              class="size-8 rounded-md border border-default/60 shrink-0 object-contain"
               :class="props.showCharacterStatus && props.ownedMounts.has(mountId) && 'opacity-50'"
             >
             <span class="truncate">{{ props.mountsCatalog[String(mountId)]!.name }}</span>
@@ -185,7 +185,7 @@ function handleActivate() {
               width="32"
               height="32"
               loading="lazy"
-              class="size-8 rounded shrink-0 object-contain"
+              class="size-8 rounded-md border border-default/60 shrink-0 object-contain"
               :class="props.showCharacterStatus && props.ownedMinions.has(minionId) && 'opacity-50'"
             >
             <span class="truncate">{{ props.minionsCatalog[String(minionId)]!.name }}</span>

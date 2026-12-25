@@ -70,19 +70,21 @@ test.describe("XIV ToDo v2 frontend & security smoke tests", () => {
     expect(consoleErrors).toEqual([]);
   });
 
-  test("opens countdowns and news slideovers and switches language on tracker pages", async ({ page }) => {
+  test("opens unified timers and updates popover and switches language on tracker pages", async ({ page }) => {
     await page.goto("/checklist");
 
-    await page.getByRole("button", { name: "Countdowns" }).click();
-    await expect(page.getByRole("dialog", { name: "Countdowns" })).toBeVisible();
-    await page.keyboard.press("Escape");
+    await page.getByRole("button", { name: "Timers & updates" }).click();
+    const updatesDialog = page.getByRole("dialog", { name: "Timers & updates" });
+    await expect(updatesDialog).toBeVisible();
+    await expect(updatesDialog.getByText("Daily reset")).toBeVisible();
+    await expect(updatesDialog.getByText("Weekly reset")).toBeVisible();
 
-    await page.getByRole("button", { name: "News & updates" }).click();
-    await expect(page.getByRole("dialog", { name: "News & updates" })).toBeVisible();
+    await updatesDialog.getByRole("tab", { name: "News" }).click();
+    await expect(updatesDialog.getByText("Latest")).toBeVisible();
     await page.keyboard.press("Escape");
 
     await page.getByRole("button", { name: "Language" }).click();
-    await page.getByRole("menuitem", { name: "Français" }).click();
+    await page.getByRole("menuitemcheckbox", { name: "Français" }).click();
     await expect(page.getByText("Missions aléatoires")).toBeVisible();
   });
 

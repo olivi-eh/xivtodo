@@ -17,6 +17,7 @@
     "privacy": "プライバシー",
     "countdowns": "カウントダウン",
     "newsUpdates": "ニュース&アップデート",
+    "updatesTimers": "タイマーとお知らせ",
     "language": "言語",
     "preferredLanguage": "好みの言語",
     "translateFeedback": "Crowdinで翻訳に協力",
@@ -68,7 +69,20 @@
     "description": "XIV ToDoの最新情報とお知らせ。",
     "postedOn": "{date} 投稿"
   },
+  "updates": {
+    "title": "タイマーとお知らせ",
+    "timersTab": "タイマー",
+    "newsTab": "ニュース",
+    "resetsHeading": "リセット時刻",
+    "eventsHeading": "今後の予定",
+    "dailyReset": "デイリーリセット",
+    "weeklyReset": "ウィークリーリセット",
+    "eorzeaTime": "エオルゼア時間",
+    "eorzeaTimeShort": "ET",
+    "latestBadge": "最新"
+  },
   "home": {
+    "heroHeadline": "エオルゼアでの冒険をすっきり管理するコンパニオン",
     "intro": "XIV ToDoは、ファイナルファンタジーXIVに役立つダッシュボード、カスタマイズされたチェックリスト、およびツールを提供します。初心者の方からベテランの方まで、デイリー・ウィークリーのチェックリストやコンテンツ・クエストの自動完了トラッカーをご利用いただけます。",
     "signInDiscord": "Discordでログイン",
     "learnMore": "もっと詳しく",
@@ -113,6 +127,18 @@
     "dashboard": {
       "welcome": "おかえりなさい、{name}さん",
       "subtitle": "キャラクターを管理し、各トラッカーへ移動できます。",
+      "greeting": {
+        "morning": "おはようございます、{name}さん",
+        "afternoon": "こんにちは、{name}さん",
+        "evening": "こんばんは、{name}さん",
+        "lateNight": "夜更かし中ですか、{name}さん？"
+      },
+      "subtitles": {
+        "morning": "新しいルーレットが待っています。冒険の続きを始めましょう！",
+        "afternoon": "今日の冒険の予定を確認しましょう。",
+        "evening": "エオルゼアでひと息ついていますか？残りの予定はこちらです。",
+        "lateNight": "寝る前にもう一戦だけ行きますか？"
+      },
       "activeCharacter": "アクティブなキャラクター",
       "manageCharacters": "キャラクターを管理",
       "addCharacter": "キャラクターを追加",
@@ -540,6 +566,8 @@
     "hiddenTasks": "1件の非表示タスク | {count}件の非表示タスク",
     "doneCustomizing": "完了",
     "moveUp": "上へ移動",
-    "moveDown": "下へ移動"
+    "moveDown": "下へ移動",
+    "allDailiesDone": "デイリー完了！",
+    "allWeekliesDone": "ウィークリー完了！"
   }
 }

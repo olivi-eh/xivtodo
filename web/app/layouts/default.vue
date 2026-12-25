@@ -24,8 +24,5 @@ if (loggedIn.value) {
     </UMain>
 
     <AppFooter />
-
-    <AppCountdownsSlideover />
-    <AppNewsSlideover />
   </div>
 </template>

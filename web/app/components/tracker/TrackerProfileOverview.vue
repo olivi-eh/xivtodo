@@ -117,22 +117,31 @@ const hasBio = computed(
         </UCard>
 
         <!-- Quick collection stats -->
-        <div class="grid grid-cols-3 gap-2 text-center">
-          <div class="rounded-lg border border-default bg-elevated/30 p-2.5">
-            <div class="text-[11px] text-muted">{{ t("character.achievements") }}</div>
-            <div class="text-base font-semibold text-highlighted tabular-nums">
+        <div class="grid grid-cols-3 gap-2.5 text-center">
+          <div class="rounded-xl border border-default bg-elevated/70 p-2.5">
+            <div class="flex items-center justify-center gap-1 text-[11px] text-muted">
+              <UIcon name="i-fa-solid-trophy" class="size-3 text-primary/80" />
+              <span>{{ t("character.achievements") }}</span>
+            </div>
+            <div class="mt-0.5 font-mono text-base font-semibold text-highlighted tabular-nums">
               {{ props.character.achievementsPrivate ? "—" : props.character.totalAchievements.toLocaleString(locale) }}
             </div>
           </div>
-          <div class="rounded-lg border border-default bg-elevated/30 p-2.5">
-            <div class="text-[11px] text-muted">{{ t("character.mounts") }}</div>
-            <div class="text-base font-semibold text-highlighted tabular-nums">
+          <div class="rounded-xl border border-default bg-elevated/70 p-2.5">
+            <div class="flex items-center justify-center gap-1 text-[11px] text-muted">
+              <UIcon name="i-fa-solid-horse-saddle" class="size-3 text-primary/80" />
+              <span>{{ t("character.mounts") }}</span>
+            </div>
+            <div class="mt-0.5 font-mono text-base font-semibold text-highlighted tabular-nums">
               {{ props.mountsCount.toLocaleString(locale) }}
             </div>
           </div>
-          <div class="rounded-lg border border-default bg-elevated/30 p-2.5">
-            <div class="text-[11px] text-muted">{{ t("character.minions") }}</div>
-            <div class="text-base font-semibold text-highlighted tabular-nums">
+          <div class="rounded-xl border border-default bg-elevated/70 p-2.5">
+            <div class="flex items-center justify-center gap-1 text-[11px] text-muted">
+              <UIcon name="i-fa-solid-cat-space" class="size-3 text-primary/80" />
+              <span>{{ t("character.minions") }}</span>
+            </div>
+            <div class="mt-0.5 font-mono text-base font-semibold text-highlighted tabular-nums">
               {{ props.minionsCount.toLocaleString(locale) }}
             </div>
           </div>
@@ -147,7 +156,7 @@ const hasBio = computed(
           </h2>
         </template>
 
-        <dl class="space-y-3.5 text-sm">
+        <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-x-4 gap-y-3.5 text-sm">
           <div>
             <dt class="text-xs font-semibold uppercase tracking-wide text-primary">
               {{ t("profile.world") }}

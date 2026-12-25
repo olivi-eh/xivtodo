@@ -52,14 +52,32 @@ useSeoMeta({
 </script>
 
 <template>
-  <UContainer class="py-10 max-w-5xl">
+  <UContainer class="py-6 sm:py-8 max-w-5xl">
     <AppPageHeader :title="t('help.title')" :description="t('help.description')" />
 
-    <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      <!-- Table of contents -->
-      <aside class="lg:col-span-3 lg:sticky lg:top-20">
-        <nav aria-label="Help topics" class="rounded-xl border border-default bg-elevated/30 p-4">
-          <p class="text-xs font-semibold uppercase tracking-wide text-muted mb-3">
+    <!-- Mobile horizontal topic strip -->
+    <nav
+      aria-label="Help topics"
+      class="mt-5 -mx-4 px-4 flex lg:hidden flex-nowrap gap-2 overflow-x-auto xt-scroll-strip pb-1"
+    >
+      <UButton
+        v-for="item in tocItems"
+        :key="item.id"
+        :to="`#${item.id}`"
+        color="neutral"
+        variant="soft"
+        size="xs"
+        class="rounded-full shrink-0"
+      >
+        {{ item.label }}
+      </UButton>
+    </nav>
+
+    <div class="mt-6 lg:mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+      <!-- Desktop sticky table of contents -->
+      <aside class="hidden lg:block lg:col-span-3 lg:sticky lg:top-20">
+        <nav aria-label="Help topics" class="rounded-xl border border-default bg-muted/40 p-4">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-muted mb-3">
             {{ t("help.contents") }}
           </p>
           <ul class="space-y-2 text-sm">

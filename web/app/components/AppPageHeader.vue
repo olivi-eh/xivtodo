@@ -31,15 +31,17 @@ const signInActions = computed(() =>
   <div class="space-y-4">
     <UPageHeader :title="props.title" :description="props.description">
       <template v-if="props.showCharacterContext && activeCharacter" #headline>
-        <div class="inline-flex items-center gap-2 text-sm text-primary">
+        <div class="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 pl-1.5 pr-3 py-0.5 text-xs font-medium text-primary">
           <UAvatar
             v-if="activeCharacter.avatar"
             :src="activeCharacter.avatar"
             :alt="activeCharacter.name"
-            size="2xs"
+            size="3xs"
+            class="ring-1 ring-primary/35"
           />
-          <span>{{ activeCharacter.name || `#${activeCharacter.lodestoneId}` }}</span>
-          <span v-if="activeCharacter.world" class="text-muted">· {{ activeCharacter.world }}</span>
+          <UIcon v-else name="i-fa-solid-user" class="size-3" />
+          <span class="font-semibold">{{ activeCharacter.name || `#${activeCharacter.lodestoneId}` }}</span>
+          <span v-if="activeCharacter.world" class="text-toned">· {{ activeCharacter.world }}</span>
         </div>
       </template>
 

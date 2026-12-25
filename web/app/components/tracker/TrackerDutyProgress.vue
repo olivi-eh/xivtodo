@@ -36,7 +36,7 @@ const progress = computed(() =>
       </div>
 
       <span
-        class="text-xs tabular-nums shrink-0"
+        class="font-mono text-xs tabular-nums shrink-0"
         :class="progress.percent === 100 ? 'font-bold text-primary' : 'text-muted'"
       >
         <template v-if="progress.percent === 100">

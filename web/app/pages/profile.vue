@@ -72,7 +72,7 @@ useSeoMeta({
 </script>
 
 <template>
-  <UContainer class="py-10 max-w-6xl space-y-8">
+  <UContainer class="py-6 sm:py-8 max-w-6xl space-y-6">
     <AppPageHeader
       :title="t('nav.profile')"
       :description="

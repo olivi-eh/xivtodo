@@ -64,6 +64,28 @@ const weeklies = computed(() => getMergedChecklist("weekly", nowSec.value));
 const dailies = computed(() => getMergedChecklist("daily", nowSec.value));
 const adhocs = computed(() => getMergedChecklist("adhoc", nowSec.value));
 
+const visibleWeeklies = computed(() => weeklies.value.filter((item) => !item.hidden));
+const completedWeeklies = computed(() => visibleWeeklies.value.filter((item) => item.completed).length);
+const weeklyProgress = computed(() =>
+  visibleWeeklies.value.length > 0
+    ? Math.round((completedWeeklies.value / visibleWeeklies.value.length) * 100)
+    : 0,
+);
+const allWeekliesDone = computed(
+  () => interactive.value && visibleWeeklies.value.length > 0 && completedWeeklies.value === visibleWeeklies.value.length,
+);
+
+const visibleDailies = computed(() => dailies.value.filter((item) => !item.hidden));
+const completedDailies = computed(() => visibleDailies.value.filter((item) => item.completed).length);
+const dailyProgress = computed(() =>
+  visibleDailies.value.length > 0
+    ? Math.round((completedDailies.value / visibleDailies.value.length) * 100)
+    : 0,
+);
+const allDailiesDone = computed(
+  () => interactive.value && visibleDailies.value.length > 0 && completedDailies.value === visibleDailies.value.length,
+);
+
 const hiddenCount = computed(() => countHiddenChecklistItems(dailies.value, weeklies.value));
 
 const resetUnits = computed(() => ({
@@ -155,7 +177,7 @@ useSeoMeta({
 </script>
 
 <template>
-  <UContainer class="py-10 max-w-6xl space-y-8">
+  <UContainer class="py-6 sm:py-8 max-w-6xl space-y-6">
     <AppPageHeader
       :title="t('nav.checklist')"
       :description="
@@ -179,7 +201,7 @@ useSeoMeta({
       </template>
     </AppPageHeader>
 
-    <div class="space-y-6">
+    <div class="space-y-5">
       <div class="flex flex-wrap items-baseline justify-between gap-2">
         <h2 class="text-xl font-bold tracking-tight text-highlighted">
           {{ t("checklist.thingsToDo") }}
@@ -190,25 +212,51 @@ useSeoMeta({
       </div>
 
       <!-- Weeklies & Dailies (Dailies shown first on small screens, matching v1) -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
         <!-- Weeklies -->
-        <UCard class="order-2 md:order-1" :ui="{ body: 'p-0 sm:p-0' }">
+        <UCard class="order-2 md:order-1" :ui="{ header: 'px-4 py-3.5', body: 'p-0 sm:p-0' }">
           <template #header>
-            <div class="space-y-1">
-              <div class="flex items-center justify-between gap-2">
-                <h3 class="text-base font-semibold text-highlighted">
-                  {{ t("checklist.weeklies") }}
-                </h3>
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <h3 class="text-base font-semibold text-highlighted">
+                    {{ t("checklist.weeklies") }}
+                  </h3>
+                  <UBadge
+                    v-if="allWeekliesDone"
+                    color="primary"
+                    variant="subtle"
+                    size="xs"
+                    icon="i-fa-solid-sparkles"
+                  >
+                    {{ t("checklist.allWeekliesDone") }}
+                  </UBadge>
+                  <span
+                    v-else-if="interactive && visibleWeeklies.length > 0"
+                    class="text-xs font-mono text-muted tabular-nums"
+                  >
+                    {{ completedWeeklies }} / {{ visibleWeeklies.length }}
+                  </span>
+                </div>
+
                 <ClientOnly>
-                  <span class="text-xs text-muted tabular-nums">
+                  <span class="rounded-full bg-muted px-2.5 py-0.5 font-mono text-[11px] text-toned tabular-nums">
                     {{ t("checklist.untilReset", { time: weeklyCountdown }) }}
                   </span>
                 </ClientOnly>
               </div>
 
+              <UProgress
+                v-if="interactive && visibleWeeklies.length > 0"
+                :model-value="weeklyProgress"
+                :max="100"
+                size="2xs"
+                color="primary"
+              />
+
               <form
                 v-if="customizing && interactive"
-                class="flex gap-2 pt-2"
+                class="flex gap-2 pt-1"
                 @submit.prevent="handleAddCustom('weekly')"
               >
                 <UInput
@@ -233,7 +281,7 @@ useSeoMeta({
             </div>
           </template>
 
-          <ul class="divide-y divide-default/70">
+          <ul class="divide-y divide-default/60">
             <ChecklistItemRow
               v-for="(item, index) in weeklies"
               :key="item.renderKey"
@@ -257,23 +305,49 @@ useSeoMeta({
         </UCard>
 
         <!-- Dailies -->
-        <UCard class="order-1 md:order-2" :ui="{ body: 'p-0 sm:p-0' }">
+        <UCard class="order-1 md:order-2" :ui="{ header: 'px-4 py-3.5', body: 'p-0 sm:p-0' }">
           <template #header>
-            <div class="space-y-1">
-              <div class="flex items-center justify-between gap-2">
-                <h3 class="text-base font-semibold text-highlighted">
-                  {{ t("checklist.dailies") }}
-                </h3>
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <h3 class="text-base font-semibold text-highlighted">
+                    {{ t("checklist.dailies") }}
+                  </h3>
+                  <UBadge
+                    v-if="allDailiesDone"
+                    color="primary"
+                    variant="subtle"
+                    size="xs"
+                    icon="i-fa-solid-sparkles"
+                  >
+                    {{ t("checklist.allDailiesDone") }}
+                  </UBadge>
+                  <span
+                    v-else-if="interactive && visibleDailies.length > 0"
+                    class="text-xs font-mono text-muted tabular-nums"
+                  >
+                    {{ completedDailies }} / {{ visibleDailies.length }}
+                  </span>
+                </div>
+
                 <ClientOnly>
-                  <span class="text-xs text-muted tabular-nums">
+                  <span class="rounded-full bg-muted px-2.5 py-0.5 font-mono text-[11px] text-toned tabular-nums">
                     {{ t("checklist.untilReset", { time: dailyCountdown }) }}
                   </span>
                 </ClientOnly>
               </div>
 
+              <UProgress
+                v-if="interactive && visibleDailies.length > 0"
+                :model-value="dailyProgress"
+                :max="100"
+                size="2xs"
+                color="primary"
+              />
+
               <form
                 v-if="customizing && interactive"
-                class="flex gap-2 pt-2"
+                class="flex gap-2 pt-1"
                 @submit.prevent="handleAddCustom('daily')"
               >
                 <UInput
@@ -298,7 +372,7 @@ useSeoMeta({
             </div>
           </template>
 
-          <ul class="divide-y divide-default/70">
+          <ul class="divide-y divide-default/60">
             <ChecklistItemRow
               v-for="(item, index) in dailies"
               :key="item.renderKey"
@@ -323,9 +397,12 @@ useSeoMeta({
       </div>
 
       <!-- Scratchpad (Adhoc) -->
-      <UCard v-if="interactive && (customizing || adhocs.length > 0)" :ui="{ body: 'p-0 sm:p-0' }">
+      <UCard
+        v-if="interactive && (customizing || adhocs.length > 0)"
+        :ui="{ header: 'px-4 py-3.5', body: 'p-0 sm:p-0' }"
+      >
         <template #header>
-          <div class="space-y-1">
+          <div class="space-y-2">
             <div>
               <h3 class="text-base font-semibold text-highlighted">
                 {{ t("checklist.scratchpad") }}
@@ -335,7 +412,7 @@ useSeoMeta({
 
             <form
               v-if="customizing"
-              class="flex gap-2 pt-2"
+              class="flex gap-2 pt-1"
               @submit.prevent="handleAddCustom('adhoc')"
             >
               <UInput
@@ -360,7 +437,7 @@ useSeoMeta({
           </div>
         </template>
 
-        <ul v-if="adhocs.length > 0" class="divide-y divide-default/70">
+        <ul v-if="adhocs.length > 0" class="divide-y divide-default/60">
           <ChecklistItemRow
             v-for="(item, index) in adhocs"
             :key="item.renderKey"

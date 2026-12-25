@@ -2,7 +2,32 @@ export default defineAppConfig({
   ui: {
     colors: {
       primary: "emerald",
-      neutral: "slate",
+      neutral: "neutral",
+    },
+    card: {
+      slots: {
+        root: "rounded-xl overflow-hidden",
+      },
+    },
+    pageHeader: {
+      slots: {
+        root: "relative border-b border-default py-5 sm:py-6",
+        headline: "mb-2 text-xs sm:text-sm font-medium text-primary flex items-center gap-1.5",
+        title: "font-display text-2xl sm:text-3xl font-bold tracking-tight text-highlighted",
+        description: "text-sm sm:text-base text-muted",
+      },
+      variants: {
+        title: {
+          true: {
+            description: "mt-1.5",
+          },
+        },
+      },
+    },
+    dropdownMenu: {
+      slots: {
+        item: "group relative w-full flex items-center select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75",
+      },
     },
     icons: {
       arrowDown: "i-fa-solid-arrow-down",

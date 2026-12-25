@@ -32,10 +32,10 @@ const isHovering = ref(false);
   <li
     v-if="props.customizing || !props.item.hidden"
     :draggable="props.customizing && props.interactive"
-    class="px-3.5 py-2.5 text-sm transition-colors"
+    class="px-4 py-3 sm:py-2.5 text-sm transition-colors"
     :class="[
       props.dragHovered && 'border-t-2 border-t-primary',
-      !props.customizing && props.interactive && 'hover:bg-elevated/70',
+      !props.customizing && props.interactive && 'hover:bg-muted/70',
     ]"
     @mouseenter="isHovering = true"
     @mouseleave="isHovering = false"
@@ -68,8 +68,8 @@ const isHovering = ref(false);
         class="size-4 shrink-0 text-muted/40"
       />
       <span
-        class="font-medium break-words"
-        :class="props.item.completed ? 'line-through text-success/90' : 'text-highlighted'"
+        class="font-medium break-words transition-colors"
+        :class="props.item.completed ? 'line-through text-primary/75' : 'text-highlighted'"
       >
         {{ props.item.label }}
       </span>

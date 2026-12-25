@@ -17,6 +17,7 @@
     "privacy": "Confidentialité",
     "countdowns": "Compte à rebours",
     "newsUpdates": "Nouvelles et mises à jour",
+    "updatesTimers": "Chronos et actualités",
     "language": "Langue",
     "preferredLanguage": "Langue préférée",
     "translateFeedback": "Contribuer sur Crowdin",
@@ -68,7 +69,20 @@
     "description": "Dernières nouveautés et annonces de XIV ToDo.",
     "postedOn": "Publié le {date}"
   },
+  "updates": {
+    "title": "Chronos et actualités",
+    "timersTab": "Chronos",
+    "newsTab": "Actualités",
+    "resetsHeading": "Réinitialisations",
+    "eventsHeading": "Événements à venir",
+    "dailyReset": "Reset quotidien",
+    "weeklyReset": "Reset hebdomadaire",
+    "eorzeaTime": "Heure éorzéenne",
+    "eorzeaTimeShort": "HE",
+    "latestBadge": "Récent"
+  },
   "home": {
+    "heroHeadline": "Votre compagnon de suivi pour vos aventures en Éorzéa",
     "intro": "XIV ToDo fournit des tableaux de bord utiles, des listes de contrôle sur mesure et des outils pour Final Fantasy XIV. Que vous soyez un nouveau joueur ou un vétéran, il propose des listes personnalisables pour vos activités journalières et hebdomadaires ainsi que des traqueurs automatisés de missions et de quêtes.",
     "signInDiscord": "Se connecter avec Discord",
     "learnMore": "En apprendre davantage",
@@ -113,6 +127,18 @@
     "dashboard": {
       "welcome": "Bon retour, {name}",
       "subtitle": "Gérez vos personnages et accédez rapidement à vos outils de suivi.",
+      "greeting": {
+        "morning": "Bonjour, {name}",
+        "afternoon": "Bon après-midi, {name}",
+        "evening": "Bonsoir, {name}",
+        "lateNight": "Encore debout, {name} ?"
+      },
+      "subtitles": {
+        "morning": "De nouvelles missions aléatoires vous attendent — prêt à reprendre l'aventure ?",
+        "afternoon": "Qu'y a-t-il au programme aujourd'hui ?",
+        "evening": "Une petite soirée en Éorzéa ? Voici où vous en êtes.",
+        "lateNight": "Juste une dernière mission aléatoire avant de dormir ?"
+      },
       "activeCharacter": "Personnage actif",
       "manageCharacters": "Gérer les personnages",
       "addCharacter": "Ajouter un personnage",
@@ -540,6 +566,8 @@
     "hiddenTasks": "1 tâche masquée | {count} tâches masquées",
     "doneCustomizing": "Terminé",
     "moveUp": "Monter",
-    "moveDown": "Descendre"
+    "moveDown": "Descendre",
+    "allDailiesDone": "Quotidiens terminés !",
+    "allWeekliesDone": "Hebdomadaires terminés !"
   }
 }
