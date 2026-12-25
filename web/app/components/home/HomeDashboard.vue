@@ -77,6 +77,10 @@ const nextCountdown = computed(
   () => SITE_NEWS.countdowns.find((item) => getEventStatus(item, nowSec.value) !== "ended") ?? null,
 );
 
+const nextCountdownStatus = computed(() =>
+  nextCountdown.value ? getEventStatus(nextCountdown.value, nowSec.value) : null,
+);
+
 const trackerCards = computed(() => {
   const items = [];
   if (hasCharacter.value) {
@@ -337,7 +341,7 @@ const trackerCards = computed(() => {
                 <span>{{ t("countdowns.title") }}</span>
                 <UBadge
                   v-if="nextCountdown"
-                  color="info"
+                  :color="nextCountdownStatus === 'upcoming' ? 'info' : 'success'"
                   variant="subtle"
                   size="xs"
                   class="capitalize"
@@ -348,11 +352,22 @@ const trackerCards = computed(() => {
               <p class="font-display font-semibold text-base text-highlighted">
                 {{ nextCountdown ? nextCountdown.title : t("countdowns.empty") }}
               </p>
-              <p v-if="nextCountdown?.start" class="text-xs text-muted">
-                {{ t("countdowns.available") }}
-                <span class="font-medium text-toned">
-                  {{ formatRelativeTime(nextCountdown.start, locale, nowSec) }}
-                </span>
+              <p v-if="nextCountdown" class="text-xs text-muted">
+                <template v-if="nextCountdownStatus === 'upcoming' && nextCountdown.start">
+                  {{ t("countdowns.available") }}
+                  <span class="font-medium text-toned">
+                    {{ formatRelativeTime(nextCountdown.start, locale, nowSec) }}
+                  </span>
+                </template>
+                <template v-else-if="nextCountdownStatus === 'active' && nextCountdown.end">
+                  {{ t("countdowns.ending") }}
+                  <span class="font-medium text-toned">
+                    {{ formatRelativeTime(nextCountdown.end, locale, nowSec) }}
+                  </span>
+                </template>
+                <template v-else>
+                  <span class="font-medium text-success">{{ t("countdowns.currentlyAvailable") }}</span>
+                </template>
               </p>
             </div>
             <UButton

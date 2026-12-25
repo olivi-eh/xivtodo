@@ -1,17 +1,37 @@
+/**
+ * All Worlds Maintenance window tracked by global banners and the updates popover.
+ * See `web/docs/countdowns.md` for full maintenance and countdown update instructions.
+ */
 export interface MaintenanceWindow {
+  /** Set to `false` before a patch maintenance and flip to `true` once XIV ToDo data is updated. */
   updated: boolean;
+  /** Unix timestamp in UTC seconds when maintenance begins. */
   start: number;
+  /** Unix timestamp in UTC seconds when maintenance is scheduled to end. */
   end: number;
 }
 
+/** Category icon and badge label for a countdown entry. */
 export type CountdownType = "event" | "keynote" | "patch";
 
+/**
+ * A scheduled or active FFXIV event, broadcast, or patch shown in the timers popover.
+ * All timestamps are Unix epoch seconds in UTC (never milliseconds).
+ */
 export interface CountdownItem {
+  /** Stable unique slug used as Vue list key (e.g. `"starlight-celebration-2026"`). */
   id: string;
+  /** Short display title shown in the UI (e.g. `"Patch 8.0 (Evercold) - EA"`). */
   title: string;
   type: CountdownType;
+  /** Unix timestamp in UTC seconds when the item starts or releases. */
   start?: number;
+  /**
+   * Unix timestamp in UTC seconds when the item ends.
+   * Omit for patches and open-ended items so they display "Currently available" once live.
+   */
   end?: number;
+  /** Optional official Lodestone or FFXIV site URL for the "More details" link. */
   url?: string;
 }
 
@@ -28,8 +48,10 @@ export interface NewsEntry {
 
 export interface SiteNewsData {
   maintenance: MaintenanceWindow;
+  /** Increment when updating countdowns so signed-in users see the unread indicator. */
   latestCountdownID: number;
   countdowns: CountdownItem[];
+  /** Must match `news[0].id`. */
   latestID: number;
   news: NewsEntry[];
 }
@@ -48,16 +70,55 @@ export const SITE_LINKS = {
 export const SITE_NEWS: SiteNewsData = {
   maintenance: {
     updated: true,
-    start: 1788847200,
-    end: 1788861600,
+    start: 1796637600, // 2026-12-07 10:00 UTC (02:00 PST)
+    end: 1796724000, // 2026-12-08 10:00 UTC (02:00 PST)
   },
-  latestCountdownID: 50,
+  latestCountdownID: 51,
   countdowns: [
     {
-      id: "patch-7-57",
-      title: "Patch 7.57",
+      id: "starlight-celebration-2026",
+      title: "Starlight Celebration",
+      type: "event",
+      url: "https://na.finalfantasyxiv.com/lodestone/topics/detail/e49cb16993867b4bea7624e0ffe3a94a7fd3aca8",
+      start: 1797494400, // 2026-12-17 08:00 UTC (00:00 PST)
+      end: 1798729200, // 2026-12-31 15:00 UTC (07:00 PST, rounded from 06:59)
+    },
+    {
+      id: "moogle-treasure-trove-2026-12",
+      title: "Moogle Treasure Trove",
+      type: "event",
+      url: "https://na.finalfantasyxiv.com/lodestone/special/mogmog-collection/202612/v261tbo7cq",
+      start: 1796112000, // 2026-12-01 08:00 UTC (00:00 PST)
+      end: 1799740800, // 2027-01-12 08:00 UTC (00:00 PST, rounded from Jan 11 23:59)
+    },
+    {
+      id: "keybound-brawler",
+      title: "Keybound Brawler",
+      type: "event",
+      url: "https://na.finalfantasyxiv.com/lodestone/special/keybound_brawler/",
+      start: 1793174400, // 2026-10-28 08:00 UTC (01:00 PDT)
+      end: 1803027600, // 2027-02-19 09:00 UTC (01:00 PST, until Patch 8.0 release; tighten when 8.0 maintenance is posted)
+    },
+    {
+      id: "patch-7-58",
+      title: "Patch 7.58",
       type: "patch",
-      start: 1788861600,
+      url: "https://na.finalfantasyxiv.com/lodestone/topics/detail/27a249e737d7b041332c7018949035b03d62c081",
+      start: 1794304800, // 2026-11-10 10:00 UTC (02:00 PST)
+    },
+    {
+      id: "patch-8-0-ea",
+      title: "Patch 8.0 (Evercold) - EA",
+      type: "patch",
+      url: "https://na.finalfantasyxiv.com/evercold/",
+      start: 1803027600, // 2027-02-19 09:00 UTC (01:00 PST)
+    },
+    {
+      id: "patch-8-0",
+      title: "Patch 8.0 (Evercold)",
+      type: "patch",
+      url: "https://na.finalfantasyxiv.com/evercold/",
+      start: 1803373200, // 2027-02-23 09:00 UTC (01:00 PST)
     },
   ],
   latestID: 250214,

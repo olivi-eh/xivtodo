@@ -107,4 +107,42 @@ describe("Site news data integrity", () => {
       expect(entry.segments.length).toBeGreaterThan(0);
     }
   });
+
+  it("has valid maintenance and countdown timestamps, IDs, types, and URLs", () => {
+    const validTypes = new Set(["event", "keynote", "patch"]);
+    const expectUnixSeconds = (value: number) => {
+      expect(Number.isInteger(value)).toBe(true);
+      expect(value).toBeGreaterThan(1_000_000_000);
+      expect(value).toBeLessThan(100_000_000_000);
+    };
+
+    expectUnixSeconds(SITE_NEWS.maintenance.start);
+    expectUnixSeconds(SITE_NEWS.maintenance.end);
+    expect(SITE_NEWS.maintenance.end).toBeGreaterThan(SITE_NEWS.maintenance.start);
+
+    expect(Number.isInteger(SITE_NEWS.latestCountdownID)).toBe(true);
+    expect(SITE_NEWS.latestCountdownID).toBeGreaterThan(0);
+
+    const countdownIds = SITE_NEWS.countdowns.map((item) => item.id);
+    expect(new Set(countdownIds).size).toBe(countdownIds.length);
+
+    for (const item of SITE_NEWS.countdowns) {
+      expect(item.id.trim().length).toBeGreaterThan(0);
+      expect(item.title.trim().length).toBeGreaterThan(0);
+      expect(validTypes.has(item.type)).toBe(true);
+
+      if (item.start !== undefined) {
+        expectUnixSeconds(item.start);
+      }
+      if (item.end !== undefined) {
+        expectUnixSeconds(item.end);
+      }
+      if (item.start !== undefined && item.end !== undefined) {
+        expect(item.end).toBeGreaterThan(item.start);
+      }
+      if (item.url !== undefined) {
+        expect(item.url).toMatch(/^https:\/\//);
+      }
+    }
+  });
 });
