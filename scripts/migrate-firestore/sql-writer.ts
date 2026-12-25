@@ -108,6 +108,12 @@ export const SQL_HEADERS = {
     suffix:
       "\nON CONFLICT(lodestone_id) DO UPDATE SET name = excluded.name, world = excluded.world, dc = excluded.dc, avatar = excluded.avatar, portrait = excluded.portrait, bio = excluded.bio, nameday = excluded.nameday, gender = excluded.gender, race_id = excluded.race_id, tribe_id = excluded.tribe_id, guardian_id = excluded.guardian_id, town_id = excluded.town_id, free_company_id = excluded.free_company_id, free_company_name = excluded.free_company_name, grand_company_id = excluded.grand_company_id, grand_company_rank_id = excluded.grand_company_rank_id, job_levels = excluded.job_levels, profile_public = excluded.profile_public, achievements_private = excluded.achievements_private, total_achievements = excluded.total_achievements, total_achievement_points = excluded.total_achievement_points, playing_since = COALESCE(excluded.playing_since, characters.playing_since), last_scraped_at = CASE WHEN characters.last_scraped_at IS NULL OR excluded.last_scraped_at >= characters.last_scraped_at THEN excluded.last_scraped_at ELSE characters.last_scraped_at END;",
   },
+  characterStubs: {
+    prefix:
+      "INSERT INTO characters (lodestone_id, name, world, dc, avatar, portrait, bio, nameday, gender, race_id, tribe_id, guardian_id, town_id, free_company_id, free_company_name, grand_company_id, grand_company_rank_id, job_levels, profile_public, achievements_private, total_achievements, total_achievement_points, playing_since, is_public, verified_owner_user_id, last_scraped_at, is_invalid) VALUES\n",
+    // Never overwrite characters that already exist or were already freshly scraped in v2
+    suffix: "\nON CONFLICT(lodestone_id) DO NOTHING;",
+  },
   characterCollections: {
     prefix: "INSERT INTO character_collections (lodestone_id, kind, data, updated_at) VALUES\n",
     suffix:

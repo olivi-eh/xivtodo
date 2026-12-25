@@ -114,15 +114,16 @@ export function useActiveCharacter() {
   }
 
   /**
-   * Triggers a non-blocking background refresh on visit when a tracked character is stale (>48h),
-   * matching v1's 48-hour auto-refresh while respecting server cooldowns and deduplication.
+   * Triggers a non-blocking background refresh on visit when a tracked character is stale (>48h)
+   * or is a migrated stub awaiting its first v2 scrape (`lastScrapedAt === null` with no active job),
+   * while respecting server cooldowns and deduplication.
    */
   async function maybeAutoRefreshStale(): Promise<void> {
     if (!import.meta.client) return;
     const current = detail.value;
     if (!current) return;
     const char = current.character;
-    if (!char.stale || char.isInvalid || char.lastScrapedAt === null) return;
+    if (!char.stale || char.isInvalid) return;
     if (current.activeScrapeJob || autoRefreshAttempted.has(char.lodestoneId)) return;
 
     autoRefreshAttempted.add(char.lodestoneId);

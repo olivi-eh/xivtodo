@@ -77,6 +77,7 @@ interface CliArgs {
   snapshotTime: number;
   dryRun: boolean;
   applyStaging: boolean;
+  includeCollections: boolean;
 }
 
 function parseArgs(argv: string[]): CliArgs {
@@ -85,6 +86,7 @@ function parseArgs(argv: string[]): CliArgs {
   let snapshotTime = Math.floor(Date.now() / 1000);
   let dryRun = false;
   let applyStaging = false;
+  let includeCollections = false;
 
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i]!;
@@ -98,6 +100,8 @@ function parseArgs(argv: string[]): CliArgs {
       dryRun = true;
     } else if (arg === "--apply-staging") {
       applyStaging = true;
+    } else if (arg === "--include-collections") {
+      includeCollections = true;
     } else if (arg === "--help" || arg === "-h") {
       console.log(`Usage: npx tsx scripts/migrate-firestore/cli.ts --input <users.ndjson> [options]
 
@@ -105,6 +109,8 @@ Options:
   --input <path>           Path to NDJSON export of v1 Firestore users collection (required)
   --out-dir <dir>          Directory to write chunked SQL files (01-users .. 04-checklist-items)
   --snapshot-time <unix>   Unix timestamp (seconds) of the snapshot (default: now)
+  --include-collections    Also migrate full Lodestone profiles and mounts/minions/achievements
+                           (default: user-data-only with lightweight character stubs that auto-scrape)
   --dry-run                Parse & validate everything and print summary report without writing SQL
   --apply-staging          Apply generated SQL files in FK order to xivtodo-staging D1 via Wrangler
 `);
@@ -122,7 +128,7 @@ Options:
     throw new Error("Specify either --dry-run or --out-dir <dir>");
   }
 
-  return { input, outDir, snapshotTime, dryRun, applyStaging };
+  return { input, outDir, snapshotTime, dryRun, applyStaging, includeCollections };
 }
 
 function listOrderedSqlFiles(outDir: string): string[] {
@@ -174,7 +180,10 @@ async function main() {
   const args = parseArgs(process.argv.slice(2));
 
   if (args.input) {
-    const accumulator = new FirestoreMigrationAccumulator(args.snapshotTime);
+    const accumulator = new FirestoreMigrationAccumulator({
+      snapshotSec: args.snapshotTime,
+      includeCollections: args.includeCollections,
+    });
 
     const writeFiles = !args.dryRun && args.outDir !== null;
     const writers = writeFiles
@@ -182,7 +191,14 @@ async function main() {
           users: new RotatingSqlFileWriter(join(args.outDir!, "01-users"), "users"),
           oauth: new RotatingSqlFileWriter(join(args.outDir!, "01-users"), "oauth-accounts"),
           characters: new RotatingSqlFileWriter(join(args.outDir!, "02-characters"), "characters"),
-          collections: new RotatingSqlFileWriter(join(args.outDir!, "02-characters"), "collections"),
+          ...(args.includeCollections
+            ? {
+                collections: new RotatingSqlFileWriter(
+                  join(args.outDir!, "02-characters"),
+                  "collections",
+                ),
+              }
+            : {}),
           userChars: new RotatingSqlFileWriter(
             join(args.outDir!, "03-user-characters"),
             "user-characters",
@@ -195,10 +211,14 @@ async function main() {
       : null;
 
     let statementsGenerated = 0;
+    let totalSqlBytes = 0;
     const countStatement = (writer?: RotatingSqlFileWriter) => (sql: string) => {
       statementsGenerated += 1;
+      totalSqlBytes += utf8ByteLength(sql);
       writer?.writeStatement(sql);
     };
+
+    const charHeader = args.includeCollections ? SQL_HEADERS.characters : SQL_HEADERS.characterStubs;
 
     const usersBatcher = new SqlStatementBatcher(
       SQL_HEADERS.users.prefix,
@@ -211,8 +231,8 @@ async function main() {
       countStatement(writers?.oauth),
     );
     const charsBatcher = new SqlStatementBatcher(
-      SQL_HEADERS.characters.prefix,
-      SQL_HEADERS.characters.suffix,
+      charHeader.prefix,
+      charHeader.suffix,
       countStatement(writers?.characters),
     );
     const colsBatcher = new SqlStatementBatcher(
@@ -292,6 +312,7 @@ async function main() {
         {
           ...report,
           sqlStatementsGenerated: statementsGenerated,
+          totalSqlSizeKB: Number((totalSqlBytes / 1024).toFixed(1)),
           estimatedCollectionJsonMB: Number(
             (report.estimatedCollectionJsonBytes / (1024 * 1024)).toFixed(2),
           ),

@@ -164,12 +164,92 @@ describe("Firestore -> D1 migration pipeline", () => {
     await applyD1Migrations(env.DB, env.TEST_MIGRATIONS);
   });
 
-  it("transforms v1 PascalCase docs, deduplicates shared characters, stays under 80 KB/statement, and executes idempotently twice in D1", async () => {
+  it("migrates user-data-only by default with lightweight character stubs that never overwrite fresh v2 scrapes", async () => {
+    const snapshotSec = 1_770_000_000;
+    const fixtures = buildSyntheticFixtures(snapshotSec * 1000);
+    const acc = new FirestoreMigrationAccumulator({ snapshotSec });
+
+    const statements: string[] = [];
+    const usersBatcher = new SqlStatementBatcher(SQL_HEADERS.users.prefix, SQL_HEADERS.users.suffix, (s) =>
+      statements.push(s),
+    );
+    const oauthBatcher = new SqlStatementBatcher(
+      SQL_HEADERS.oauthAccounts.prefix,
+      SQL_HEADERS.oauthAccounts.suffix,
+      (s) => statements.push(s),
+    );
+    const charsBatcher = new SqlStatementBatcher(
+      SQL_HEADERS.characterStubs.prefix,
+      SQL_HEADERS.characterStubs.suffix,
+      (s) => statements.push(s),
+    );
+    const userCharsBatcher = new SqlStatementBatcher(
+      SQL_HEADERS.userCharacters.prefix,
+      SQL_HEADERS.userCharacters.suffix,
+      (s) => statements.push(s),
+    );
+    const checklistBatcher = new SqlStatementBatcher(
+      SQL_HEADERS.checklistItems.prefix,
+      SQL_HEADERS.checklistItems.suffix,
+      (s) => statements.push(s),
+    );
+
+    for (const doc of fixtures) {
+      const batch = acc.ingestDocument(doc);
+      if (!batch) continue;
+      usersBatcher.push(formatUserTuple(batch.user));
+      oauthBatcher.push(formatOAuthAccountTuple(batch.oauthAccount));
+      for (const uc of batch.userCharacters) userCharsBatcher.push(formatUserCharacterTuple(uc));
+      for (const item of batch.checklistItems) checklistBatcher.push(formatChecklistItemTuple(item));
+    }
+
+    const { characters: stubs, collections, report } = acc.finalize();
+    expect(report.mode).toBe("user-data-only");
+    expect(collections).toHaveLength(0);
+    expect(stubs).toHaveLength(1);
+    expect(stubs[0]?.lastScrapedAt).toBeNull();
+    expect(stubs[0]?.name).toBe("Shared Warrior Fresh");
+    expect(stubs[0]?.jobLevels).toEqual({});
+
+    usersBatcher.flush();
+    oauthBatcher.flush();
+    for (const stub of stubs) charsBatcher.push(formatCharacterTuple(stub));
+    charsBatcher.flush();
+    userCharsBatcher.flush();
+    checklistBatcher.flush();
+
+    for (const sql of statements) {
+      await env.DB.prepare(sql).run();
+    }
+
+    const db = createDb(env.DB);
+    // Simulate a fresh v2 scrape happening on character 39761778
+    await db
+      .update(characters)
+      .set({ lastScrapedAt: snapshotSec + 500, jobLevels: { "19": 100 }, isPublic: true })
+      .where(eq(characters.lodestoneId, 39761778));
+
+    // Re-running stub migration must NOT overwrite fresh v2 character data
+    for (const sql of statements) {
+      await env.DB.prepare(sql).run();
+    }
+
+    const [charAfter] = await db
+      .select()
+      .from(characters)
+      .where(eq(characters.lodestoneId, 39761778));
+    expect(charAfter?.lastScrapedAt).toBe(snapshotSec + 500);
+    expect(charAfter?.jobLevels).toEqual({ "19": 100 });
+    expect(charAfter?.isPublic).toBe(true);
+    expect(await db.select().from(characterCollections)).toHaveLength(0);
+  });
+
+  it("transforms v1 PascalCase docs with --include-collections, deduplicates shared characters, stays under 80 KB/statement, and executes idempotently twice in D1", async () => {
     const snapshotSec = 1_770_000_000;
     const fixtures = buildSyntheticFixtures(snapshotSec * 1000);
 
     const runMigrationAndCollectSql = () => {
-      const acc = new FirestoreMigrationAccumulator(snapshotSec);
+      const acc = new FirestoreMigrationAccumulator({ snapshotSec, includeCollections: true });
       const stages: Record<string, string[]> = {
         users: [],
         oauth: [],

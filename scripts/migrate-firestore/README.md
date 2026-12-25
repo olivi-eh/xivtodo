@@ -2,6 +2,11 @@
 
 Streaming, idempotent migration pipeline converting XIV ToDo v1 Firestore `users/*` documents into v2's normalized Cloudflare D1 schema (`@xivtodo/db`).
 
+## Modes
+
+- **User-data-only (default):** Migrates `users`, `oauth_accounts`, `user_characters` (including manual `encounter_ids`), `checklist_items`, and lightweight `characters` stubs (`name`, `world`, `dc`, `avatar`, `last_scraped_at = NULL`, inserted with `ON CONFLICT DO NOTHING` so existing v2 scrapes are never overwritten). Returning users auto-scrape fresh Lodestone data on first visit.
+- **Full (`--include-collections`):** Also migrates full Lodestone profiles and unioned `character_collections` (mounts, minions, achievements).
+
 ## Safety guarantees
 
 - **Read-only on v1:** Never writes to Firestore or touches `https://xivtodo.com`.

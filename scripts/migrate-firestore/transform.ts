@@ -160,38 +160,55 @@ interface CharacterAggregate {
   updatedAt: number;
 }
 
+export interface FirestoreMigrationOptions {
+  snapshotSec?: number;
+  /**
+   * When false (default), migrates only user-owned data (users, oauth_accounts, user_characters +
+   * encounter_ids, checklist_items) plus lightweight `characters` stubs (`last_scraped_at = NULL`)
+   * so returning users auto-scrape fresh Lodestone data on first visit.
+   * When true, also migrates full Lodestone profiles and unioned character_collections.
+   */
+  includeCollections?: boolean;
+}
+
 /**
  * Stateful streaming accumulator converting v1 Firestore user documents into
- * normalized v2 D1 records while deduplicating shared characters and computing
- * monotonic collection unions across all users tracking the same character.
+ * normalized v2 D1 records while deduplicating shared characters.
  */
 export class FirestoreMigrationAccumulator {
   private readonly snapshotSec: number;
   private readonly snapshotMs: number;
+  private readonly includeCollections: boolean;
   private readonly characters = new Map<number, CharacterAggregate>();
   private readonly seenDiscordIds = new Set<string>();
 
-  private readonly report: MigrationReport = {
-    totalDocsRead: 0,
-    usersMigrated: 0,
-    docsSkipped: 0,
-    skipReasons: {},
-    uniqueCharacters: 0,
-    sharedCharactersMerged: 0,
-    userCharacterLinks: 0,
-    charactersSkippedIncomplete: 0,
-    checklistItemsMigrated: 0,
-    checklistDefaultsMapped: 0,
-    checklistCustomPreserved: 0,
-    totalMountIds: 0,
-    totalMinionIds: 0,
-    totalAchievementEntries: 0,
-    estimatedCollectionJsonBytes: 0,
-  };
+  private readonly report: MigrationReport;
 
-  constructor(snapshotSec: number = Math.floor(Date.now() / 1000)) {
-    this.snapshotSec = snapshotSec;
-    this.snapshotMs = snapshotSec * 1000;
+  constructor(options: number | FirestoreMigrationOptions = {}) {
+    const opts: FirestoreMigrationOptions =
+      typeof options === "number" ? { snapshotSec: options } : options;
+    this.snapshotSec = opts.snapshotSec ?? Math.floor(Date.now() / 1000);
+    this.snapshotMs = this.snapshotSec * 1000;
+    this.includeCollections = opts.includeCollections ?? false;
+
+    this.report = {
+      mode: this.includeCollections ? "full" : "user-data-only",
+      totalDocsRead: 0,
+      usersMigrated: 0,
+      docsSkipped: 0,
+      skipReasons: {},
+      uniqueCharacters: 0,
+      sharedCharactersMerged: 0,
+      userCharacterLinks: 0,
+      charactersSkippedIncomplete: 0,
+      checklistItemsMigrated: 0,
+      checklistDefaultsMapped: 0,
+      checklistCustomPreserved: 0,
+      totalMountIds: 0,
+      totalMinionIds: 0,
+      totalAchievementEntries: 0,
+      estimatedCollectionJsonBytes: 0,
+    };
   }
 
   private recordSkip(reason: string): null {
@@ -278,9 +295,24 @@ export class FirestoreMigrationAccumulator {
       if (!rawChar) continue;
       const lodestoneData = asRecord(pickField(rawChar, "LodestoneData", "lodestoneData"));
       const charData = asRecord(pickField(lodestoneData, "Character", "character"));
+      const checklistData = asRecord(pickField(rawChar, "ChecklistData", "checklistData"));
+      const rawEncounterIds = pickField(rawChar, "EncounterIDs", "encounterIDs", "encounterIds");
+
+      const encounterSet = new Set<number>();
+      if (Array.isArray(rawEncounterIds)) {
+        for (const id of rawEncounterIds) {
+          const parsed = asInt(id, -1);
+          if (parsed >= 0 && encounterSet.size < MAX_ENCOUNTER_IDS) {
+            encounterSet.add(parsed);
+          }
+        }
+      }
+
       if (!lodestoneData || !charData) {
-        this.report.charactersSkippedIncomplete += 1;
-        continue;
+        if (this.includeCollections || (!checklistData && encounterSet.size === 0)) {
+          this.report.charactersSkippedIncomplete += 1;
+          continue;
+        }
       }
 
       const updated =
@@ -292,18 +324,10 @@ export class FirestoreMigrationAccumulator {
         earliestCharTime = updated;
       }
 
-      this.mergeCharacter(lodestoneId, updated, lodestoneData, charData);
-
-      // Manual encounter overrides
-      const rawEncounterIds = pickField(rawChar, "EncounterIDs", "encounterIDs", "encounterIds");
-      const encounterSet = new Set<number>();
-      if (Array.isArray(rawEncounterIds)) {
-        for (const id of rawEncounterIds) {
-          const parsed = asInt(id, -1);
-          if (parsed >= 0 && encounterSet.size < MAX_ENCOUNTER_IDS) {
-            encounterSet.add(parsed);
-          }
-        }
+      if (this.includeCollections && lodestoneData && charData) {
+        this.mergeCharacterFull(lodestoneId, updated, lodestoneData, charData);
+      } else {
+        this.mergeCharacterStub(lodestoneId, updated, charData);
       }
 
       const position = userCharacters.length;
@@ -316,8 +340,6 @@ export class FirestoreMigrationAccumulator {
       });
       this.report.userCharacterLinks += 1;
 
-      // Checklist data
-      const checklistData = asRecord(pickField(rawChar, "ChecklistData", "checklistData"));
       if (checklistData) {
         const converted = this.convertChecklist(userId, lodestoneId, checklistData);
         checklistItems.push(...converted);
@@ -347,7 +369,69 @@ export class FirestoreMigrationAccumulator {
     };
   }
 
-  private mergeCharacter(
+  private mergeCharacterStub(
+    lodestoneId: number,
+    updatedAt: number,
+    charData: RawFirestoreRecord | null,
+  ): void {
+    const candidate: MigratedCharacterRow = {
+      lodestoneId,
+      name: asString(pickField(charData, "Name", "name")).trim(),
+      world: asString(pickField(charData, "World", "world")).trim(),
+      dc: asString(pickField(charData, "DC", "dc")).trim(),
+      avatar: asString(pickField(charData, "Avatar", "avatar")).trim(),
+      portrait: "",
+      bio: "",
+      nameday: "",
+      gender: 0,
+      raceId: null,
+      tribeId: null,
+      guardianId: null,
+      townId: null,
+      freeCompanyId: null,
+      freeCompanyName: null,
+      grandCompanyId: null,
+      grandCompanyRankId: null,
+      jobLevels: {},
+      profilePublic: true,
+      achievementsPrivate: false,
+      totalAchievements: 0,
+      totalAchievementPoints: 0,
+      playingSince: null,
+      lastScrapedAt: null, // Forces fresh v2 auto-scrape on first visit
+    };
+
+    const existing = this.characters.get(lodestoneId);
+    if (!existing) {
+      this.characters.set(lodestoneId, {
+        profile: candidate,
+        refCount: 1,
+        mounts: new Set(),
+        minions: new Set(),
+        achievements: new Map(),
+        updatedAt,
+      });
+      return;
+    }
+
+    existing.refCount += 1;
+    if (existing.refCount === 2) {
+      this.report.sharedCharactersMerged += 1;
+    }
+
+    if (updatedAt >= existing.updatedAt && candidate.name) {
+      existing.profile = {
+        ...candidate,
+        name: candidate.name || existing.profile.name,
+        world: candidate.world || existing.profile.world,
+        dc: candidate.dc || existing.profile.dc,
+        avatar: candidate.avatar || existing.profile.avatar,
+      };
+      existing.updatedAt = updatedAt;
+    }
+  }
+
+  private mergeCharacterFull(
     lodestoneId: number,
     updatedAt: number,
     lodestoneData: RawFirestoreRecord,
@@ -600,6 +684,10 @@ export class FirestoreMigrationAccumulator {
     for (const lodestoneId of sortedIds) {
       const agg = this.characters.get(lodestoneId)!;
       characters.push(agg.profile);
+
+      if (!this.includeCollections) {
+        continue;
+      }
 
       const mounts = [...agg.mounts].sort((a, b) => a - b);
       const minions = [...agg.minions].sort((a, b) => a - b);

@@ -55,7 +55,7 @@ export interface MigratedCharacterRow {
   totalAchievements: number;
   totalAchievementPoints: number;
   playingSince: number | null;
-  lastScrapedAt: number;
+  lastScrapedAt: number | null;
 }
 
 export interface MigratedCollectionRow {
@@ -93,6 +93,7 @@ export interface MigrationUserBatch {
 }
 
 export interface MigrationReport {
+  mode: "user-data-only" | "full";
   totalDocsRead: number;
   usersMigrated: number;
   docsSkipped: number;
