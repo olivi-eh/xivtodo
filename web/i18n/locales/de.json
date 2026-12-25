@@ -33,7 +33,8 @@
     "collections": "Sammlungen",
     "mounts": "Reittiere",
     "minions": "Begleiter",
-    "pricing": "Preise"
+    "pricing": "Preise",
+    "progression": "Fortschritt"
   },
   "footer": {
     "trademark": "FINAL FANTASY ist eine eingetragene Marke der Square Enix Holdings Co., Ltd.",
@@ -662,6 +663,7 @@
     "noMatchesTitle": "Keine Treffer",
     "noMatchesDescription": "Passe deinen Suchbegriff an oder setze einen aktiven Filter zurück.",
     "notObtained": "Nicht erhalten",
-    "unknownSource": "Quelle unbekannt"
+    "unknownSource": "Quelle unbekannt",
+    "dataAttribution": "Metadaten und Fundorte für Reittiere und Begleiter bereitgestellt von {source}."
   }
 }

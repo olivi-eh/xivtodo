@@ -40,22 +40,32 @@ const navItems = computed<NavigationMenuItem[]>(() => {
 
   items.push(
     {
-      label: t("nav.encounters"),
-      icon: "i-fa-solid-swords",
-      to: "/encounters",
-      active: isNavActive("/encounters"),
-    },
-    {
-      label: t("nav.questlines"),
-      icon: "i-fa-solid-scroll",
-      to: "/questlines",
-      active: isNavActive("/questlines"),
-    },
-    {
-      label: t("nav.challenges"),
-      icon: "i-fa-solid-trophy",
-      to: "/challenges",
-      active: isNavActive("/challenges"),
+      label: t("nav.progression"),
+      icon: "i-fa-solid-compass",
+      active: isNavActive("/encounters") || isNavActive("/questlines") || isNavActive("/challenges"),
+      children: [
+        {
+          label: t("nav.encounters"),
+          description: t("home.dashboard.card.encountersDesc"),
+          icon: "i-fa-solid-swords",
+          to: "/encounters",
+          active: isNavActive("/encounters"),
+        },
+        {
+          label: t("nav.questlines"),
+          description: t("home.dashboard.card.questlinesDesc"),
+          icon: "i-fa-solid-scroll",
+          to: "/questlines",
+          active: isNavActive("/questlines"),
+        },
+        {
+          label: t("nav.challenges"),
+          description: t("home.dashboard.card.challengesDesc"),
+          icon: "i-fa-solid-trophy",
+          to: "/challenges",
+          active: isNavActive("/challenges"),
+        },
+      ],
     },
     {
       label: t("nav.collections"),

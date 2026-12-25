@@ -33,7 +33,8 @@
     "collections": "コレクション",
     "mounts": "マウント",
     "minions": "ミニオン",
-    "pricing": "料金プラン"
+    "pricing": "料金プラン",
+    "progression": "進行度"
   },
   "footer": {
     "trademark": "FINAL FANTASYは、株式会社スクウェア・エニックス・ホールディングスの登録商標です。",
@@ -662,6 +663,7 @@
     "noMatchesTitle": "一致する項目がありません",
     "noMatchesDescription": "検索キーワードを変更するか、フィルターをリセットしてみてください。",
     "notObtained": "未入手",
-    "unknownSource": "入手方法不明"
+    "unknownSource": "入手方法不明",
+    "dataAttribution": "マウント・ミニオンのデータおよび入手方法は {source} の提供です。"
   }
 }

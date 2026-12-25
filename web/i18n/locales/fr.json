@@ -33,7 +33,8 @@
     "collections": "Collections",
     "mounts": "Montures",
     "minions": "Mascottes",
-    "pricing": "Tarifs"
+    "pricing": "Tarifs",
+    "progression": "Progression"
   },
   "footer": {
     "trademark": "FINAL FANTASY est une marque déposée de Square Enix Holdings Co., Ltd.",
@@ -662,6 +663,7 @@
     "noMatchesTitle": "Aucun résultat",
     "noMatchesDescription": "Essayez de modifier votre recherche ou de réinitialiser les filtres actifs.",
     "notObtained": "Non obtenu",
-    "unknownSource": "Source inconnue"
+    "unknownSource": "Source inconnue",
+    "dataAttribution": "Métadonnées et sources d'obtention des montures et mascottes fournies par {source}."
   }
 }

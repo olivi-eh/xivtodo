@@ -92,6 +92,7 @@ export const SITE_LINKS = {
   contact: "https://forms.gle/2t5nLB28xDyi3Tn6A",
   author: "https://olivi-eh.dev",
   artist: "https://bsky.app/profile/churubirb.bsky.social",
+  ffxivCollect: "https://ffxivcollect.com",
 } as const;
 
 export const SITE_NEWS: SiteNewsData = {

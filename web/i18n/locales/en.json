@@ -33,7 +33,8 @@
     "collections": "Collections",
     "mounts": "Mounts",
     "minions": "Minions",
-    "pricing": "Pricing"
+    "pricing": "Pricing",
+    "progression": "Progression"
   },
   "footer": {
     "trademark": "FINAL FANTASY is a registered trademark of Square Enix Holdings Co., Ltd.",
@@ -662,6 +663,7 @@
     "noMatchesTitle": "No matches found",
     "noMatchesDescription": "Try adjusting your search term or clearing one of the active filters.",
     "notObtained": "Not obtained",
-    "unknownSource": "Source unknown"
+    "unknownSource": "Source unknown",
+    "dataAttribution": "Mount & minion metadata and obtainment sources provided by {source}."
   }
 }

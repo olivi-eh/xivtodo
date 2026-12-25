@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { CollectionCatalog, CollectionSource } from "../../../shared/data/catalog";
+import { SITE_LINKS } from "../../../shared/data/news";
 
 interface Props {
   kind: "mounts" | "minions";
@@ -442,5 +443,19 @@ watch(
         </div>
       </li>
     </ul>
+
+    <!-- Data source attribution -->
+    <p class="pt-2 text-xs text-muted text-center sm:text-left">
+      <i18n-t keypath="collections.dataAttribution" tag="span">
+        <template #source>
+          <a
+            :href="SITE_LINKS.ffxivCollect"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-toned underline underline-offset-2 hover:text-primary transition-colors"
+          >FFXIV Collect</a>
+        </template>
+      </i18n-t>
+    </p>
   </div>
 </template>
